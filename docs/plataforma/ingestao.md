@@ -147,6 +147,40 @@ A regra: a coleção nova é barrada se qualquer métrica comparável cair mais 
 
 `python -m ingestao rollback` aponta o `ativa.json` de volta para a coleção anterior; as duas coleções continuam no disco.
 
+### Acompanhar no MLflow do Databricks
+
+Cada avaliação do portão (aprovada ou barrada) vira um run no MLflow que já vem com o workspace, gravado pela API REST com o mesmo host e token do `.env`. Não é preciso instalar o pacote `mlflow`.
+
+- **Onde ver:** no Databricks, menu **Experiments** → `/Shared/studybuddy/portao_publicacao`. O nome do experimento pode ser trocado em `DATABRICKS_MLFLOW_EXPERIMENTO`. O `publicar` também imprime o link do run no fim.
+- **Nome do run:** `<versão> aprovado` ou `<versão> barrado`.
+- **Parâmetros:** `versao`, `colecao`, `colecao_ativa`, `embedding_model`, `versao_chunker`, `chunk_size`, `chunk_overlap`, `k`, `tolerancia`, `tau_manifesto`, `chunks_gravados` e `limite` (quando a publicação foi parcial).
+- **Métricas:** `aprovado` (1 ou 0) e as métricas do portão com prefixo `nova_` (coleção avaliada) e `ativa_` (coleção que estava em uso): `acerto_tema_at_k`, `auc_separacao`, `recusa_sem_erro`, `tau_calibrado` e `d1_em_escopo_max`.
+- **Tags:** `resultado`, `motivos` (por que foi barrada), `comparadas` (métricas que entraram na comparação), `ativada` e `relatorio_json`.
+
+Para comparar versões, selecione os runs na lista do experimento e clique em **Compare**. Na tabela, filtre por `tags.resultado = "barrado"` para ver só as publicações barradas e por `params.limite` vazio para ver só as completas. Quem só tem token de leitura consegue ver os runs, mas não registrar.
+
+Se o MLflow estiver fora do ar ou o token não tiver permissão, o `publicar` avisa e segue: a decisão do portão vale do mesmo jeito, e o relatório local continua em `api/chroma_db/portoes/`. Use `--sem-mlflow` para não registrar, por exemplo em testes locais.
+
+Primeiro run real (2026-12-05, `v1 barrado`): 300 chunks da `v1` comparados com 300 da `v2`. O portão barrou porque `recusa_sem_erro` caiu de 0,4 para 0,1. Foi um teste do fluxo, com 300 chunks; não vale como avaliação das versões.
+
+## Fontes nas respostas
+
+Os chunks publicados levam título, autores, ano, revista, DOI, URL, idioma, licença e tema. Autores e revista vêm da bronze, porque a ouro não os traz. A revista só é capturada pelas fontes a partir de 2026-12-05 (antes, só no DOAJ).
+
+A resposta da API tem o campo `referencias`, com esses dados para cada fonte, na ordem de `fontes`. A interface mostra o título e o ano da fonte (com link para o DOI, ou para o PDF quando não há DOI) em vez do identificador `artigo_<hash>`.
+
+## Base legada
+
+Os 20 resumos escritos à mão, que eram a base do RAG antes da ingestão de PDFs, foram aposentados da API em 2026-12-05. Ficam em `pesquisa/dados/base_legada/`, com o código que os indexava (`pesquisa/experimentos/modelos/agentes/acervo_legado.py`), só para reproduzir os experimentos e relatórios antigos.
+
+Na API:
+
+- as técnicas padrão do Analysis (usadas quando o LLM falha) citam artigos da ouro:
+    - `artigo_43717b184f19`: Karpicke et al. (2016), *Retrieval-Based Learning*;
+    - `artigo_400535161ee2`: Ismail et al. (2022), *Pomodoro Technique Analysis in Zoom-Based Classrooms*;
+    - `artigo_79facf527fea`: Lafleur (2020), *The indirect spaced repetition concept*;
+- o Research deriva o bloco temático, a técnica e o "autor (ano)" de cada evidência a partir do `tema`, dos `autores` e do `ano` gravados no índice.
+
 ## Versões da base
 
 | Versão | Chunker | `chunk_size` / overlap | Artigos | Chunks | Publicada no Databricks |
@@ -154,12 +188,13 @@ A regra: a coleção nova é barrada se qualquer métrica comparável cair mais 
 | `v1` | `sliding-window-char-v1` | 1000 / 150 | 517 | 28.642 | 2026-12-05 |
 | `v2` | `sentence-section-v2` | 1400 / 200 | 512 | 20.707 | 2026-12-05 |
 
-As duas foram aprovadas no portão do Databricks, com `tau = 1.026` (o corte calibrado para os 20 resumos antigos). O portão local da `v2` ainda não foi rodado contra um índice completo: o teste de 2026-12-05 usou 300 chunks (`--limite 300`) só para validar o fluxo.
+As duas foram aprovadas no portão do Databricks, com `tau = 1.026` (o corte calibrado para os 20 resumos antigos). O portão local ainda não foi rodado com nenhuma das duas completas: os testes de 2026-12-05 usaram 300 chunks (`--limite 300`) só para validar o fluxo.
 
 ## Pendências
 
 - E-mail do grupo para o Unpaywall e chave do OpenAlex no `.env` da máquina coletora: sem eles, `pausas` e `planejamento` quase não têm candidatos.
 - Ampliar o gabarito com perguntas dos temas novos, escritas a partir dos artigos da base. Os `temas` das 18 perguntas em escopo foram atribuídos a partir do assunto de cada pergunta e precisam de revisão.
-- Gravar o resultado do portão também em `studybuddy.gold.manifestos` e no MLflow ([0.6]).
+- Gravar o resultado do portão também em `studybuddy.gold.manifestos` (hoje ele vai para o MLflow e para o `ativa.json`).
+- Publicar a `v2` completa (20.707 chunks) para ter o primeiro run de referência no MLflow.
 - Dashboard do Databricks SQL montado com `ingestao/sql/dashboard.sql` e compartilhado com a equipe.
 - Grants por membro e secrets do Databricks no CI ([7.7], [7.10]).
