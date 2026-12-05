@@ -93,9 +93,9 @@ make db                                              # só o Postgres (porta 543
 | `publicar` | baixa a versão aprovada da ouro, grava numa coleção nova do Chroma, passa pelo portão de regressão e ativa |
 | `rollback` | volta o índice da API para a coleção anterior, sem apagar dados |
 
-## Qualidade da bronze
+## Qualidade da bronze e da prata
 
-`python -m ingestao qualidade` lê `studybuddy.bronze.documentos_brutos` e devolve JSON com totais, metas por tema, distribuição por fonte, licença e dia, e os problemas encontrados. Sai com código 1 se houver problema, para servir de checagem.
+`python -m ingestao qualidade` lê `studybuddy.bronze.documentos_brutos` e `studybuddy.silver.documentos` e devolve JSON com totais, metas por tema, distribuição por fonte, licença e dia, e os problemas encontrados. Sai com código 1 se houver problema, para servir de checagem.
 
 | Checagem | Tipo |
 | :-- | :-- |
@@ -103,10 +103,21 @@ make db                                              # só o Postgres (porta 543
 | licença fora de CC / domínio público | problema |
 | tema do `consultas.yaml` sem documento | aviso |
 | tema na bronze que não está no `consultas.yaml` | aviso |
+| prata: hash duplicado | problema |
+| prata: PDF aprovado com menos de 1.000 caracteres extraídos (PDF só imagem) | problema |
+| prata: PDF aprovado com licença fora de CC / domínio público | problema |
+| prata: reprovados pelo portão, por motivo | informação |
+| documentos por camada (bronze, prata aprovada, ouro publicada) | informação |
 
-Com `--relevancia ARQUIVO.json` (saída de `pesquisa/metricas/relevancia/analisar.py`), cada tema ganha a precisão estimada do filtro. As mesmas consultas estão em `ingestao/sql/dashboard.sql`, prontas para virar visualizações no dashboard do Databricks SQL. As checagens da prata (PDF sem texto, seções vazias) ficam nos notebooks.
+Com `--relevancia ARQUIVO.json` (saída de `pesquisa/metricas/relevancia/analisar.py`), cada tema ganha a precisão estimada do filtro. As mesmas consultas estão em `ingestao/sql/dashboard.sql`.
 
-Resultado em 2026-12-05:
+### Dashboard
+
+`python -m ingestao dashboard` cria (ou atualiza, se já existir) o dashboard **StudyBuddy: base de artigos** no Databricks SQL, em `/Shared/studybuddy`, com uma tabela por bloco de `ingestao/sql/dashboard.sql`: documentos por camada, por tema e fonte, crescimento por dia, licenças, tamanho total, reprovados da prata por motivo, metas por tema contra o coletado, as checagens que devem voltar vazias e o histórico do portão de recuperação. O comando publica o dashboard e dá leitura ao grupo `users` do workspace. Para mudar o painel, edite o `.sql` e rode o comando de novo.
+
+A precisão estimada por tema entra no relatório (`--relevancia`) quando a amostra de `pesquisa/metricas/relevancia/` for rotulada; em 2026-12-05, nenhum dos 300 itens tinha rótulo.
+
+Resultado em 2026-12-05, antes da coleta do dia:
 
 | Tema | Coletados | Meta | % |
 | :-- | --: | --: | --: |
@@ -122,6 +133,8 @@ Resultado em 2026-12-05:
 
 Problema encontrado e corrigido: um PDF com duas linhas (`f2bf9ce5…`, a mesma revista por duas URLs), sincronizado em 2026-12-02, antes de o `MERGE` passar a casar só pelo hash. A linha extra foi apagada da bronze em 2026-12-05; a checagem passou a sair sem problemas (622 linhas, 622 PDFs).
 
+Depois de uma hora de rotina no mesmo dia, a bronze chegou a 816 PDFs (816 linhas, 554,8 MB, 5,1% da meta), sem duplicados. Na prata, 527 dos 622 já processados foram aprovados; os reprovados são licença que não permite texto completo (48), sem DOI (26) e idioma fora de português, inglês e espanhol.
+
 ## Publicação e portão de regressão
 
 `python -m ingestao publicar [--versao vN]`:
@@ -129,7 +142,7 @@ Problema encontrado e corrigido: um PDF com duas linhas (`f2bf9ce5…`, a mesma 
 1. lê o manifesto em `studybuddy.gold.manifestos` e recusa versão com `aprovado_portao = false`;
 2. baixa os chunks de `studybuddy.gold.chunks` e gera os embeddings `bge-m3` no Ollama, se a ouro não os trouxer;
 3. grava numa coleção nova do Chroma (`artigos_<versao>`), sem tocar na ativa;
-4. **portão de regressão**: roda o gabarito (`pesquisa/metricas/dataset/gabarito.json`) na coleção nova e na ativa e compara;
+4. **portão de regressão**: roda o gabarito (`pesquisa/metricas/dataset/gabarito.json` + `gabarito_temas.json`) na coleção nova e na ativa e compara;
 5. se aprovada, troca `api/chroma_db/ativa.json` atomicamente, com o tau recalibrado; se barrada, a ativa continua e o comando sai com código 1.
 
 Métricas do portão (não dependem do nome do arquivo de cada artigo, porque os 20 `.txt` antigos não existem na ouro):
@@ -141,7 +154,9 @@ Métricas do portão (não dependem do nome do arquivo de cada artigo, porque os
 | `recusa_sem_erro` | fração das fora de escopo recusadas por um corte que não recusa nenhuma em escopo |
 | `tau_calibrado` | corte do porteiro para a coleção: entre a maior distância em escopo e a primeira fora de escopo acima dela |
 
-A regra: a coleção nova é barrada se qualquer métrica comparável cair mais que a tolerância (`--tolerancia`, padrão 0,05). Métrica que a ativa não tem (a coleção legada não tem o metadado `tema`) fica fora da comparação. O relatório completo de cada avaliação fica em `api/chroma_db/portoes/<colecao>.json`, e o resumo vai para o `ativa.json`, junto com o `tau` usado pela API e o `tau_manifesto` original.
+A regra: a coleção nova é barrada se qualquer métrica comparável cair mais que a tolerância (`--tolerancia`, padrão 0,05). Métrica que a ativa não tem (a coleção legada não tem o metadado `tema`) fica fora da comparação. O relatório completo de cada avaliação fica em `api/chroma_db/portoes/<colecao>.json`, e o resumo vai para o `ativa.json`, junto com o `tau` usado pela API e o `tau_manifesto` original. Cada avaliação também vira uma linha em `studybuddy.gold.portao_recuperacao` (versão, coleções comparadas, aprovado, ativada, motivos, tau recalibrado, métricas e o run do MLflow), ao lado do manifesto da versão (`gold.manifestos`, escrito pelo job da ouro) e da auditoria por documento (`gold.portao_auditoria`).
+
+O gabarito do portão tem 42 perguntas: as 28 de `gabarito.json` e 14 de `gabarito_temas.json`, escritas por tema da ouro para que os 8 temas tenham ao menos 3 perguntas (`esgotamento` não tinha nenhuma). As perguntas por tema ficam num arquivo à parte porque o validador do gabarito antigo exige `fontes_esperadas` com os nomes dos 20 resumos legados.
 
 `--sem-portao` ativa sem comparar. Use só para recuperar um índice quebrado.
 
@@ -192,9 +207,11 @@ As duas foram aprovadas no portão do Databricks, com `tau = 1.026` (o corte cal
 
 ## Pendências
 
-- E-mail do grupo para o Unpaywall e chave do OpenAlex no `.env` da máquina coletora: sem eles, `pausas` e `planejamento` quase não têm candidatos.
-- Ampliar o gabarito com perguntas dos temas novos, escritas a partir dos artigos da base. Os `temas` das 18 perguntas em escopo foram atribuídos a partir do assunto de cada pergunta e precisam de revisão.
-- Gravar o resultado do portão também em `studybuddy.gold.manifestos` (hoje ele vai para o MLflow e para o `ativa.json`).
-- Publicar a `v2` completa (20.707 chunks) para ter o primeiro run de referência no MLflow.
-- Dashboard do Databricks SQL montado com `ingestao/sql/dashboard.sql` e compartilhado com a equipe.
-- Grants por membro e secrets do Databricks no CI ([7.7], [7.10]).
+Fora do código, com quem administra o projeto:
+
+- E-mail do grupo para o Unpaywall e chaves do OpenAlex e do Semantic Scholar no `.env` da máquina coletora: sem eles, `pausas` e `planejamento` têm poucos candidatos.
+- Meta de 10 mil PDFs: 816 em 2026-12-05, cerca de 200 por hora de rotina.
+- Rotular a amostra de relevância (`pesquisa/metricas/relevancia/rotulagem.html`) para estimar a precisão do filtro por tema.
+- Convidar para o workspace os membros que faltam (2 de 4 em 2026-12-05), tokens de leitura por membro e secrets do Databricks no CI ([7.7], [7.10]).
+- Revisar os `temas` das 18 perguntas antigas e as perguntas de `gabarito_temas.json`, escritas sem ler os artigos.
+- Publicar a `v2` completa (20.707 chunks) para ter o primeiro run de referência do portão.
