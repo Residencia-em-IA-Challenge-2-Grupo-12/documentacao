@@ -120,7 +120,7 @@ Resultado em 2026-12-05:
 | `pausas` | 1 | 2000 | 0,1 |
 | **total** | **622 PDFs (623 linhas, 423,7 MB)** | **16000** | **3,9** |
 
-Problema encontrado: um PDF com duas linhas (`f2bf9ce5…`, a mesma revista por duas URLs), sincronizado em 2026-12-02, antes de o `MERGE` passar a casar só pelo hash. A prata já deduplica pelo hash; falta apagar a linha extra da bronze.
+Problema encontrado e corrigido: um PDF com duas linhas (`f2bf9ce5…`, a mesma revista por duas URLs), sincronizado em 2026-12-02, antes de o `MERGE` passar a casar só pelo hash. A linha extra foi apagada da bronze em 2026-12-05; a checagem passou a sair sem problemas (622 linhas, 622 PDFs).
 
 ## Publicação e portão de regressão
 
