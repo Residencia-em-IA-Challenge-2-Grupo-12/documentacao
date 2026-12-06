@@ -1,7 +1,10 @@
 # ADR-0004: Embeddings agnósticos a provedor, com fallback offline
 
-- **Status:** Aceita
+- **Status:** Substituída em parte pela [ADR-0009](0009-modelos-locais-no-ollama.md)
 - **Origem:** [Chunking e Embeddings](../mecanismo-rag/chunking-e-embeddings.md); [Pipeline de Ingestão](../mecanismo-rag/pipeline-ingestao.md)
+
+!!! note "Estado atual (dezembro de 2026)"
+    O provedor escolhido é o `bge-m3` local no Ollama ([ADR-0009](0009-modelos-locais-no-ollama.md)); Gemini e OpenAI não são mais usados. Continua valendo a ideia desta ADR: o modelo é configurável (`OLLAMA_EMBEDDING_MODEL`), trocar de modelo exige reindexar, e os testes rodam com embeddings falsos determinísticos, sem Ollama. O texto abaixo é o registro original.
 
 ## Contexto
 

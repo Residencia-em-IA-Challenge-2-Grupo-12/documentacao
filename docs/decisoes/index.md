@@ -11,10 +11,15 @@ As ADRs abaixo foram escritas a partir da documentação já existente (mecanism
 | [ADR-0001](0001-rag-em-dois-pipelines.md) | RAG com ingestão offline separada da consulta online | Aceita |
 | [ADR-0002](0002-chromadb-local.md) | ChromaDB local embutido como banco vetorial | Aceita |
 | [ADR-0003](0003-chunking-recursivo-500-50.md) | Segmentação recursiva com `chunk_size=500` e `chunk_overlap=50` | Aceita |
-| [ADR-0004](0004-embeddings-agnosticos-com-fallback.md) | Embeddings agnósticos a provedor, com fallback offline | Aceita |
+| [ADR-0004](0004-embeddings-agnosticos-com-fallback.md) | Embeddings agnósticos a provedor, com fallback offline | Substituída em parte pela ADR-0009 |
 | [ADR-0005](0005-grounding-estrito-e-rastreabilidade.md) | Respostas com grounding estrito e rastreabilidade de fontes | Aceita |
 | [ADR-0006](0006-aplicacao-web-responsiva.md) | Aplicação web responsiva com Web Push | Aceita, com ponto em aberto |
 | [ADR-0007](0007-google-calendar-somente-leitura.md) | Integração com Google Calendar somente leitura | Aceita |
+| ADR-0008 | Reservada para a proposta de escrita na agenda com aprovação do estudante (épico [13]) | Proposta, ainda não registrada |
+| [ADR-0009](0009-modelos-locais-no-ollama.md) | Modelos de linguagem e embeddings locais no Ollama | Aceita |
+| [ADR-0010](0010-orquestracao-pelo-maestro.md) | Orquestração multiagente pelo Maestro, em código | Aceita |
+| [ADR-0011](0011-medalhao-no-databricks.md) | Ingestão em arquitetura medalhão no Databricks | Aceita |
+| [ADR-0012](0012-autenticacao-e-isolamento.md) | Autenticação por sessão e isolamento por estudante | Aceita |
 
 ## Status possíveis
 
@@ -31,9 +36,6 @@ As ADRs abaixo foram escritas a partir da documentação já existente (mecanism
 
 ## Decisões ainda sem ADR
 
-Os documentos atuais não trazem base suficiente para registrar:
-
-- stack de backend e frontend, autenticação (RF01) e banco relacional;
-- hospedagem e processamento assíncrono de PDFs (o SLA de 60 s está em [RNF06](../requisitos/requisitos-nao-funcionais.md#RNF06), mas sem solução definida);
-- escolha final do LLM e do provedor de embeddings (hoje a documentação lista Gemini e OpenAI como opções);
-- algoritmo de geração e recálculo de cronograma (RF04, RF09), do qual só se sabe, pelo mapa de [stakeholders](../definicao-do-projeto/stakeholders.md), que o escopo pede um algoritmo determinístico simples.
+- hospedagem fora da máquina local (hoje a aplicação roda com `make up` numa máquina com o Ollama);
+- notificações por Web Push ([RNF11](../requisitos/requisitos-nao-funcionais.md#RNF11)), ainda não implementadas;
+- as mudanças propostas pela migração do épico [13] (contrato `/api/v1`, escrita na agenda, alocação circadiana), que aguardam decisão do grupo.
