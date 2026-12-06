@@ -51,6 +51,7 @@ nav:
           - 3. Decisão: pesquisa/semana3/03-decisao.md
           - 4. Implementação: pesquisa/semana3/04-implementacao.md
           - Avaliação via API do Gemini: pesquisa/semana3/comparacao-api-gemini.md
+      - Avaliação dos Guardrails: pesquisa/guardrails.md
   - Decisões (ADR):
       - Visão Geral: decisoes/index.md
       - Modelo: decisoes/modelo.md
