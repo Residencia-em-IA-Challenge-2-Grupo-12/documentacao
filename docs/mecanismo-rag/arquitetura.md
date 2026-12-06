@@ -1,5 +1,8 @@
 # Arquitetura da Solucao — Pipeline RAG
 
+!!! note "Estado atual (dezembro de 2026)"
+    Embeddings com `bge-m3` e geração com `qwen3:8b`, ambos locais no Ollama ([ADR-0009](../decisoes/0009-modelos-locais-no-ollama.md)); recuperação com `k = 5` e porteiro de distância. A base vem da ingestão em medalhão ([Ingestão](../plataforma/ingestao.md)). O RAG agora é uma parte da aplicação: ver [Arquitetura da Aplicação](../plataforma/arquitetura.md).
+
 Esta pagina descreve a arquitetura tecnica do mecanismo RAG (*Retrieval-Augmented Generation*) desenvolvido para a orientacao de rotinas de estudo e preparacao técnica.
 
 ---
@@ -23,7 +26,7 @@ flowchart TD
         A["20 Artigos Cientificos em ./data"] --> B["Carregadores TextLoader e PyPDFLoader"]
         B --> C["RecursiveCharacterTextSplitter (chunk_size=500, overlap=50)"]
         C --> D["Enriquecimento de Metadados (source, chunk_id, topic)"]
-        D --> E["Modelo de Embeddings (text-embedding-004 / 3-small)"]
+        D --> E["Modelo de Embeddings (bge-m3 no Ollama)"]
         E --> F[("ChromaDB Local Persistente")]
     end
 
@@ -34,7 +37,7 @@ flowchart TD
         I --> J["Chunks Relevantes + Metadados de Origem"]
         J --> K["Prompt Estruturado com Restricao Estrita"]
         G --> K
-        K --> L["LLM (Gemini 2.5 Flash / GPT-4o-mini, temp=0.0)"]
+        K --> L["LLM local (qwen3:8b no Ollama, temp=0.0)"]
         L --> M["Resposta Sintetizada Fundamentada"]
     end
 
@@ -75,7 +78,7 @@ flowchart TD
 
 - **Status:** Implementado e testado.
 - **Orquestracao:** LangChain Expression Language (LCEL) com execucao paralela (`RunnableParallel`) para manter os documentos recuperados e a pergunta no dicionario de saida.
-- **Retriever:** Configuracao de `similarity_search_with_score` com parametro `k = 3`.
+- **Retriever:** Configuracao de `similarity_search_with_score` com parametro `k = 5` (`TOP_K`), seguida do porteiro de distancia.
 - **Politica de Grounding:** Prompt restritivo de sistema com temperatura `0.0`. Caso o contexto seja insuficiente, o modelo emite a recusa padrao: *"Nao encontrei informacoes suficientes na base de conhecimento para responder a essa pergunta."*
 
 ### 3.5. Auditoria e Rastreabilidade

@@ -1,5 +1,8 @@
 # Mecanismo RAG — Base de Conhecimento
 
+!!! note "Estado atual (dezembro de 2026)"
+    Os modelos são locais no Ollama (`bge-m3` e `qwen3:8b`), ver [ADR-0009](../decisoes/0009-modelos-locais-no-ollama.md) e [Arquitetura da Aplicação](../plataforma/arquitetura.md).
+
 Esta secao documenta a especificacao tecnica, a arquitetura e as estrategias adotadas no desenvolvimento do primeiro mecanismo de **Retrieval-Augmented Generation (RAG)** do projeto Challenge 2 (Residencia em IA - Grupo 12).
 
 ---
