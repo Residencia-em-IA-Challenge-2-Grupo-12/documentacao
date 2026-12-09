@@ -14,9 +14,9 @@ As ADRs abaixo foram escritas a partir da documentação já existente (mecanism
 | [ADR-0004](0004-embeddings-agnosticos-com-fallback.md) | Embeddings agnósticos a provedor, com fallback offline | Substituída em parte pela ADR-0009 |
 | [ADR-0005](0005-grounding-estrito-e-rastreabilidade.md) | Respostas com grounding estrito e rastreabilidade de fontes | Aceita |
 | [ADR-0006](0006-aplicacao-web-responsiva.md) | Aplicação web responsiva com Web Push | Aceita, com ponto em aberto |
-| [ADR-0007](0007-google-calendar-somente-leitura.md) | Integração com Google Calendar somente leitura | Aceita |
-| ADR-0008 | Reservada para a proposta de escrita na agenda com aprovação do estudante (épico [13]) | Proposta, ainda não registrada |
-| [ADR-0009](0009-modelos-locais-no-ollama.md) | Modelos de linguagem e embeddings locais no Ollama | Aceita |
+| [ADR-0007](0007-google-calendar-somente-leitura.md) | Integração com Google Calendar somente leitura | Substituída em parte pela [ADR-0008](0008-escrita-agenda-writegate.md) |
+| [ADR-0008](0008-escrita-agenda-writegate.md) | Escrita na agenda com WriteGate e aprovação do estudante | Proposta (em consolidação no épico 13) |
+| [ADR-0009](0009-modelos-locais-no-ollama.md) | Modelos de linguagem e embeddings locais no Ollama | Aceita (com emenda para ProvedorLLM DI em dev/eval) |
 | [ADR-0010](0010-orquestracao-pelo-maestro.md) | Orquestração multiagente pelo Maestro, em código | Aceita |
 | [ADR-0011](0011-medalhao-no-databricks.md) | Ingestão em arquitetura medalhão no Databricks | Aceita |
 | [ADR-0012](0012-autenticacao-e-isolamento.md) | Autenticação por sessão e isolamento por estudante | Aceita |
@@ -38,4 +38,4 @@ As ADRs abaixo foram escritas a partir da documentação já existente (mecanism
 
 - hospedagem fora da máquina local (hoje a aplicação roda com `make up` numa máquina com o Ollama);
 - notificações por Web Push ([RNF11](../requisitos/requisitos-nao-funcionais.md#RNF11)), ainda não implementadas;
-- as mudanças propostas pela migração do épico [13] (contrato `/api/v1`, escrita na agenda, alocação circadiana), que aguardam decisão do grupo.
+- as mudanças propostas pela migração do épico [13] (contrato `/api/v1` e alocação circadiana), que aguardam decisão do grupo.

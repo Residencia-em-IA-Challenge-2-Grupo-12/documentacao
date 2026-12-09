@@ -62,6 +62,7 @@ nav:
       - ADR-0005 Grounding Estrito: decisoes/0005-grounding-estrito-e-rastreabilidade.md
       - ADR-0006 Aplicação Web Responsiva: decisoes/0006-aplicacao-web-responsiva.md
       - ADR-0007 Google Calendar Somente Leitura: decisoes/0007-google-calendar-somente-leitura.md
+      - ADR-0008 Escrita na Agenda com WriteGate: decisoes/0008-escrita-agenda-writegate.md
       - ADR-0009 Modelos Locais no Ollama: decisoes/0009-modelos-locais-no-ollama.md
       - ADR-0010 Orquestração pelo Maestro: decisoes/0010-orquestracao-pelo-maestro.md
       - ADR-0011 Medalhão no Databricks: decisoes/0011-medalhao-no-databricks.md
