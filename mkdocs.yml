@@ -27,6 +27,7 @@ nav:
       - Demonstração: plataforma/demonstracao.md
       - Ingestão: plataforma/ingestao.md
       - Medalhão no Databricks: plataforma/medalhao-databricks.md
+      - Próximos Passos e Propostas: plataforma/proximos-passos.md
   - Mecanismo RAG:
       - Visão Geral: mecanismo-rag/index.md
       - Arquitetura da Solução: mecanismo-rag/arquitetura.md
