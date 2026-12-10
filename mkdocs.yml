@@ -27,6 +27,14 @@ nav:
       - Demonstração: plataforma/demonstracao.md
       - Ingestão: plataforma/ingestao.md
       - Medalhão no Databricks: plataforma/medalhao-databricks.md
+      - Próximos Passos e Propostas:
+          - Visão Executiva: plataforma/proximos-passos.md
+          - Índice e Consultas: plataforma/propostas/README.md
+          - "01 · Postgres e Tabelas": plataforma/propostas/01-reconciliacao-postgres-e-tabelas.md
+          - "02 · Cookie e Google OAuth": plataforma/propostas/02-autenticacao-cookie-e-google-oauth.md
+          - "03 · Frontend e Protótipo": plataforma/propostas/03-frontend-146-e-prototipo-e8a9982.md
+          - "04 · Spikes LLM, Vault, ORM e PDFs": plataforma/propostas/04-spikes-llm-vault-orm-e-pdfs.md
+          - "05 · Métricas e Rotas Legadas": plataforma/propostas/05-metricas-e-limpeza-legado.md
   - Mecanismo RAG:
       - Visão Geral: mecanismo-rag/index.md
       - Arquitetura da Solução: mecanismo-rag/arquitetura.md
