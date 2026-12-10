@@ -1,7 +1,7 @@
 # Arquitetura da Solucao — Pipeline RAG
 
 !!! note "Estado atual (dezembro de 2026)"
-    Embeddings com `bge-m3` e geração com `qwen3:8b`, ambos locais no Ollama ([ADR-0009](../decisoes/0009-modelos-locais-no-ollama.md)); recuperação com `k = 5` e porteiro de distância. A base vem da ingestão em medalhão ([Ingestão](../plataforma/ingestao.md)). O RAG agora é uma parte da aplicação: ver [Arquitetura da Aplicação](../plataforma/arquitetura.md).
+    Embeddings com `bge-m3` e geração com `qwen3:8b`, ambos locais no Ollama ([ADR-0009](../decisoes/0009-modelos-locais-no-ollama.md)); recuperação com `k = 5` e porteiro de distância. A persistência vetorial saiu do ChromaDB e foi para o PostgreSQL 17 com pgvector (`rag.chunks`, índice HNSW por L2; [ADR-0002](../decisoes/0002-chromadb-local.md), substituída). A base vem da ingestão em medalhão ([Ingestão](../plataforma/ingestao.md)). O RAG agora é uma parte da aplicação: ver [Arquitetura da Aplicação](../plataforma/arquitetura.md).
 
 Esta pagina descreve a arquitetura tecnica do mecanismo RAG (*Retrieval-Augmented Generation*) desenvolvido para a orientacao de rotinas de estudo e preparacao técnica.
 
@@ -27,7 +27,7 @@ flowchart TD
         B --> C["RecursiveCharacterTextSplitter (chunk_size=500, overlap=50)"]
         C --> D["Enriquecimento de Metadados (source, chunk_id, topic)"]
         D --> E["Modelo de Embeddings (bge-m3 no Ollama)"]
-        E --> F[("ChromaDB Local Persistente")]
+        E --> F[("PostgreSQL + pgvector (rag.chunks)")]
     end
 
     subgraph Recuperacao ["2. Recuperacao e Geracao Fundamentada (Online)"]
@@ -67,12 +67,13 @@ flowchart TD
 - **Carregadores:** `TextLoader` com decodificacao UTF-8 tolerante a erros e `PyPDFLoader` para suporte a documentos complementares em PDF.
 - **Segmentador:** `RecursiveCharacterTextSplitter` configurado com `chunk_size = 500` caracteres e `chunk_overlap = 50` caracteres (10% de margem).
 
-### 3.3. Persistencia Vetorial (ChromaDB)
+### 3.3. Persistencia Vetorial (PostgreSQL + pgvector)
 
-- **Status:** Implementado e persistido em disco.
-- **Engine:** ChromaDB local no diretorio `./chroma_db`, sob a colecao `residencia_ia_semana2`.
-- **Indice Vetorial:** Algoritmo HNSW (*Hierarchical Navigable Small World*) com busca por Distancia Euclidiana ($L_2$).
-- **Idempotencia:** O carregador remove IDs preexistentes antes de reinserir, evitando fragmentos duplicados em execucoes repetidas.
+- **Status:** Implementado.
+- **Engine:** PostgreSQL 17 com a extensao pgvector, tabela `rag.chunks` (migracao `scripts/sql/rag/001_schema_rag.sql`), versao padrao `residencia_ia_semana2`. A versao em uso e apontada por `rag.publicacao_ativa`.
+- **Indice Vetorial:** HNSW (*Hierarchical Navigable Small World*) com `vector_l2_ops`; a busca usa a distancia Euclidiana ao quadrado, na mesma escala do `tau` do porteiro.
+- **Idempotencia:** `make indice` grava com IDs deterministicos e remove os trechos que sairam da base, evitando fragmentos duplicados em execucoes repetidas.
+- **Historico:** nas semanas 2 e 3 a persistencia era o ChromaDB local em `./chroma_db`; os experimentos dessas paginas foram feitos nele.
 
 ### 3.4. Camada de Recuperacao e Chain RAG
 
@@ -88,5 +89,5 @@ flowchart TD
 
 ---
 
-!!! info "Decisao Arquitetural: ChromaDB Local"
-    Optou-se pelo ChromaDB embutido no processo Python nesta etapa por eliminar a necessidade de servidores ou bancos gerenciados em nuvem, mantendo a execucao totalmente reproduzivel localmente e sem custos adicionais de infraestrutura.
+!!! info "Decisao Arquitetural: de ChromaDB para pgvector"
+    Nas semanas 2 e 3 optou-se pelo ChromaDB embutido no processo Python, por dispensar servidores e manter a execucao reproduzivel localmente ([ADR-0002](../decisoes/0002-chromadb-local.md)). Com a aplicacao multiusuario, a base cientifica, os materiais de cada estudante e a auditoria passaram para o PostgreSQL com pgvector, ja usado pela ingestao (PRs #172 e #175 do repositorio da plataforma). A ADR-0002 esta marcada como substituida.

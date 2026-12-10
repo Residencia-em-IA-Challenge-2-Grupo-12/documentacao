@@ -103,21 +103,21 @@ Todas as tabelas e 100% das 87 colunas em `silver` e `gold` possuem `COMMENT` no
     * `7fd4bd6f89e998cd1da6a346f7ce643e2a361249d4c643568ed99a855f2ca36e` — `segmentacao_palavras_anomala:16.09` (palavras coladas sem espaço)
     * `166a89e577fb64911ba03bd6f540ee00395d4d21108d48a743a6a44faac69395` — `alta_duplicacao_chunks:0.6364` (alta repetição)
 
-## Publicação versionada e rollback no índice local (`api/chroma_db`)
+## Publicação versionada e rollback na base científica (Postgres + pgvector)
 
-A leitura da camada Ouro aprovada e a publicação no índice ChromaDB da API são feitas pela CLI do repositório (sem Postgres; roda direto do `.venv` da `api/`):
+A leitura da camada Ouro aprovada e a publicação na base científica da API (`rag.chunks` e o ponteiro `rag.publicacao_ativa`, no Postgres com pgvector) são feitas pela CLI do repositório, com o banco no ar (`make db` e `make migrate`):
 
 ```powershell
-# Publica a versão aprovada (ex.: v2) em uma coleção nova (`artigos_v2`), sem tocar na coleção ativa,
-# e atualiza atomicamente `api/chroma_db/ativa.json`
+# Publica a versão aprovada (ex.: v2) em rag.chunks, sem tocar na versão ativa,
+# e troca atomicamente o ponteiro rag.publicacao_ativa
 .\api\.venv\Scripts\python.exe -m ingestao publicar --versao v2
 
-# Volta atomicamente para a coleção anterior sem reiniciar os dados
+# Volta o ponteiro para a versão anterior (um UPDATE), sem apagar dados
 .\api\.venv\Scripts\python.exe -m ingestao rollback
 ```
 
-* O comando `publicar` recusa qualquer versão cujo `aprovado_portao` em `studybuddy.gold.manifestos` seja `false` e nunca sobrescreve a coleção ativa.
-* A API ([api/app/modules/rag/repository.py](https://github.com/Residencia-em-IA-Challenge-2-Grupo-12/Challenge2-project/blob/develop/api/app/modules/rag/repository.py)) lê a coleção ativa e o `tau` de `api/chroma_db/ativa.json` (com fallback para `CHROMA_COLLECTION` quando o arquivo não existe), refletindo publicação e rollback imediatamente sem reiniciar os dados.
+* O comando `publicar` recusa qualquer versão cujo `aprovado_portao` em `studybuddy.gold.manifestos` seja `false` e nunca sobrescreve a versão ativa.
+* A API ([api/app/modules/rag/repository.py](https://github.com/Residencia-em-IA-Challenge-2-Grupo-12/Challenge2-project/blob/develop/api/app/modules/rag/repository.py)) lê a versão ativa e o `tau` de `rag.publicacao_ativa` (com `RAG_VERSAO_PADRAO` quando ainda não há publicação), refletindo publicação e rollback imediatamente, sem reiniciar a API.
 * O verificador de citações ([api/app/modules/rag/verificador.py](https://github.com/Residencia-em-IA-Challenge-2-Grupo-12/Challenge2-project/blob/develop/api/app/modules/rag/verificador.py)) valida tanto os IDs legados (`artigo_01`..`artigo_20`) quanto os novos IDs da camada Ouro (`artigo_<sha256[:12]>`, ex.: `[Fonte: artigo_e5bf26a01a4f]`).
 
 ## Jobs da Prata e do Ouro no Databricks

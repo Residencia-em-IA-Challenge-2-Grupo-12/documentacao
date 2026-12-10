@@ -9,7 +9,7 @@ As ADRs abaixo foram escritas a partir da documentação já existente (mecanism
 | ADR | Decisão | Status |
 |:---|:---|:---|
 | [ADR-0001](0001-rag-em-dois-pipelines.md) | RAG com ingestão offline separada da consulta online | Aceita |
-| [ADR-0002](0002-chromadb-local.md) | ChromaDB local embutido como banco vetorial | Aceita |
+| [ADR-0002](0002-chromadb-local.md) | ChromaDB local embutido como banco vetorial | Substituída: a persistência foi para PostgreSQL + pgvector (PRs #172 e #175 do studybuddy) |
 | [ADR-0003](0003-chunking-recursivo-500-50.md) | Segmentação recursiva com `chunk_size=500` e `chunk_overlap=50` | Aceita |
 | [ADR-0004](0004-embeddings-agnosticos-com-fallback.md) | Embeddings agnósticos a provedor, com fallback offline | Substituída em parte pela ADR-0009 |
 | [ADR-0005](0005-grounding-estrito-e-rastreabilidade.md) | Respostas com grounding estrito e rastreabilidade de fontes | Aceita |

@@ -18,10 +18,10 @@ studybuddy.bronze  (Volume pdfs + tabela documentos_brutos)
    ▼  job studybuddy_medalhao_silver_gold (todo dia às 03:00)  ← notebooks no Databricks
 studybuddy.silver → studybuddy.gold (chunks + manifestos)
    ▼  python -m ingestao publicar (portão de regressão)        ← repositório da plataforma
-índice local da API (ChromaDB, api/chroma_db/ativa.json)
+base científica da API (Postgres + pgvector: rag.chunks e o ponteiro rag.publicacao_ativa)
 ```
 
-O repositório da plataforma cuida só da bronze, da conexão com o Databricks e do consumo da ouro. A API nunca consulta o Databricks para responder uma pergunta: ela lê o índice local publicado.
+O repositório da plataforma cuida só da bronze, da conexão com o Databricks e do consumo da ouro. A API nunca consulta o Databricks para responder uma pergunta: ela lê a versão publicada no schema `rag` do Postgres.
 
 ## Fontes e temas
 
@@ -90,8 +90,8 @@ make db                                              # só o Postgres (porta 543
 | `sincronizar` | envia ao Databricks a bronze que ainda não subiu |
 | `relatorio` | acompanhamento local: candidatos, notas, rejeições e execuções por tema |
 | `qualidade` | checagens e metas sobre a bronze do Databricks (ver abaixo) |
-| `publicar` | baixa a versão aprovada da ouro, grava numa coleção nova do Chroma, passa pelo portão de regressão e ativa |
-| `rollback` | volta o índice da API para a coleção anterior, sem apagar dados |
+| `publicar` | baixa a versão aprovada da ouro, grava uma versão nova em `rag.chunks`, passa pelo portão de regressão e ativa |
+| `rollback` | volta `rag.publicacao_ativa` para a versão anterior, sem apagar dados |
 
 ## Qualidade da bronze e da prata
 
@@ -141,9 +141,9 @@ Depois de uma hora de rotina no mesmo dia, a bronze chegou a 816 PDFs (816 linha
 
 1. lê o manifesto em `studybuddy.gold.manifestos` e recusa versão com `aprovado_portao = false`;
 2. baixa os chunks de `studybuddy.gold.chunks` e gera os embeddings `bge-m3` no Ollama, se a ouro não os trouxer;
-3. grava numa coleção nova do Chroma (`artigos_<versao>`), sem tocar na ativa;
-4. **portão de regressão**: roda o gabarito (`pesquisa/metricas/dataset/gabarito.json` + `gabarito_temas.json`) na coleção nova e na ativa e compara;
-5. se aprovada, troca `api/chroma_db/ativa.json` atomicamente, com o tau recalibrado; se barrada, a ativa continua e o comando sai com código 1.
+3. grava os chunks da versão em `rag.chunks` (pgvector, por `COPY`), sem tocar na versão ativa;
+4. **portão de regressão**: roda o gabarito (`pesquisa/metricas/dataset/gabarito.json` + `gabarito_temas.json`) na versão nova e na ativa e compara;
+5. se aprovada, troca o ponteiro `rag.publicacao_ativa` atomicamente, com o tau recalibrado; se barrada, a ativa continua e o comando sai com código 1.
 
 Métricas do portão (não dependem do nome do arquivo de cada artigo, porque os 20 `.txt` antigos não existem na ouro):
 
@@ -154,13 +154,13 @@ Métricas do portão (não dependem do nome do arquivo de cada artigo, porque os
 | `recusa_sem_erro` | fração das fora de escopo recusadas por um corte que não recusa nenhuma em escopo |
 | `tau_calibrado` | corte do porteiro para a coleção: entre a maior distância em escopo e a primeira fora de escopo acima dela |
 
-A regra: a coleção nova é barrada se qualquer métrica comparável cair mais que a tolerância (`--tolerancia`, padrão 0,05). Métrica que a ativa não tem (a coleção legada não tem o metadado `tema`) fica fora da comparação. O relatório completo de cada avaliação fica em `api/chroma_db/portoes/<colecao>.json`, e o resumo vai para o `ativa.json`, junto com o `tau` usado pela API e o `tau_manifesto` original. Cada avaliação também vira uma linha em `studybuddy.gold.portao_recuperacao` (versão, coleções comparadas, aprovado, ativada, motivos, tau recalibrado, métricas e o run do MLflow), ao lado do manifesto da versão (`gold.manifestos`, escrito pelo job da ouro) e da auditoria por documento (`gold.portao_auditoria`).
+A regra: a coleção nova é barrada se qualquer métrica comparável cair mais que a tolerância (`--tolerancia`, padrão 0,05). Métrica que a ativa não tem (a coleção legada não tem o metadado `tema`) fica fora da comparação. O resumo de cada avaliação fica na coluna `portao` de `rag.publicacao_ativa`, junto com o `tau` usado pela API; a versão anterior e o histórico ficam nas colunas `anterior` e `historico`. Cada avaliação também vira uma linha em `studybuddy.gold.portao_recuperacao` (versão, coleções comparadas, aprovado, ativada, motivos, tau recalibrado, métricas e o run do MLflow), ao lado do manifesto da versão (`gold.manifestos`, escrito pelo job da ouro) e da auditoria por documento (`gold.portao_auditoria`).
 
 O gabarito do portão tem 42 perguntas: as 28 de `gabarito.json` e 14 de `gabarito_temas.json`, escritas por tema da ouro para que os 8 temas tenham ao menos 3 perguntas (`esgotamento` não tinha nenhuma). As perguntas por tema ficam num arquivo à parte porque o validador do gabarito antigo exige `fontes_esperadas` com os nomes dos 20 resumos legados.
 
 `--sem-portao` ativa sem comparar. Use só para recuperar um índice quebrado.
 
-`python -m ingestao rollback` aponta o `ativa.json` de volta para a coleção anterior; as duas coleções continuam no disco.
+`python -m ingestao rollback` aponta `rag.publicacao_ativa` de volta para a versão anterior (um `UPDATE`); as duas versões continuam em `rag.chunks`.
 
 ### Acompanhar no MLflow do Databricks
 
@@ -174,7 +174,7 @@ Cada avaliação do portão (aprovada ou barrada) vira um run no MLflow que já 
 
 Para comparar versões, selecione os runs na lista do experimento e clique em **Compare**. Na tabela, filtre por `tags.resultado = "barrado"` para ver só as publicações barradas e por `params.limite` vazio para ver só as completas. Quem só tem token de leitura consegue ver os runs, mas não registrar.
 
-Se o MLflow estiver fora do ar ou o token não tiver permissão, o `publicar` avisa e segue: a decisão do portão vale do mesmo jeito, e o relatório local continua em `api/chroma_db/portoes/`. Use `--sem-mlflow` para não registrar, por exemplo em testes locais.
+Se o MLflow estiver fora do ar ou o token não tiver permissão, o `publicar` avisa e segue: a decisão do portão vale do mesmo jeito, e o resumo continua em `rag.publicacao_ativa.portao`. Use `--sem-mlflow` para não registrar, por exemplo em testes locais.
 
 Primeiro run real (2026-12-05, `v1 barrado`): 300 chunks da `v1` comparados com 300 da `v2`. O portão barrou porque `recusa_sem_erro` caiu de 0,4 para 0,1. Foi um teste do fluxo, com 300 chunks; não vale como avaliação das versões.
 

@@ -24,7 +24,9 @@ nav:
       - Stack Tecnológica: plataforma/stack.md
       - Execução e Implantação: plataforma/execucao.md
       - Contrato da Jornada: plataforma/contrato-jornada.md
+      - Métricas e Relatórios: plataforma/metricas-e-relatorios.md
       - Demonstração: plataforma/demonstracao.md
+      - Ensaio e Estabilidade: plataforma/ensaio-e-estabilidade.md
       - Ingestão: plataforma/ingestao.md
       - Medalhão no Databricks: plataforma/medalhao-databricks.md
       - Próximos Passos e Propostas:
@@ -72,7 +74,7 @@ nav:
       - Visão Geral: decisoes/index.md
       - Modelo: decisoes/modelo.md
       - ADR-0001 RAG em Dois Pipelines: decisoes/0001-rag-em-dois-pipelines.md
-      - ADR-0002 ChromaDB Local: decisoes/0002-chromadb-local.md
+      - ADR-0002 ChromaDB Local (substituída): decisoes/0002-chromadb-local.md
       - ADR-0003 Chunking Recursivo: decisoes/0003-chunking-recursivo-500-50.md
       - ADR-0004 Embeddings com Fallback: decisoes/0004-embeddings-agnosticos-com-fallback.md
       - ADR-0005 Grounding Estrito: decisoes/0005-grounding-estrito-e-rastreabilidade.md
