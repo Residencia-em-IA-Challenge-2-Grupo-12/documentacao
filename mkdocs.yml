@@ -83,6 +83,7 @@ nav:
       - ADR-0010 Orquestração pelo Maestro: decisoes/0010-orquestracao-pelo-maestro.md
       - ADR-0011 Medalhão no Databricks: decisoes/0011-medalhao-no-databricks.md
       - ADR-0012 Autenticação e Isolamento: decisoes/0012-autenticacao-e-isolamento.md
+      - ADR-0013 Arquitetura em Camadas: decisoes/0013-arquitetura-em-camadas.md
   - Contribuição:
       - Guia de Contribuição: contribuicao/guia-de-contribuicao.md
       - Convenções de Documentação: contribuicao/convencoes.md
