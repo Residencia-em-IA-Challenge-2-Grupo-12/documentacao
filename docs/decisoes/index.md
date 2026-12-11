@@ -39,6 +39,6 @@ As ADRs abaixo foram escritas a partir da documentação já existente (mecanism
 
 ## Decisões ainda sem ADR
 
-- hospedagem fora da máquina local (hoje a aplicação roda com `make up` numa máquina com o Ollama; há uma [proposta](../plataforma/producao-e-cicd.md#estratégia-de-deploy-proposta));
+- hospedagem fora da máquina local (hoje a aplicação roda com `make up` numa máquina com o Ollama; há uma [proposta](../plataforma/producao-e-cicd.md#estratégia-de-deploy-proposta) e um [estudo de cenários](../plataforma/estudo-de-producao.md));
 - notificações por Web Push ([RNF11](../requisitos/requisitos-nao-funcionais.md#RNF11)), ainda não implementadas;
 - qual superfície HTTP fica: a web usa `/fluxo/*`, e `/api/v1/*` também está implementada.

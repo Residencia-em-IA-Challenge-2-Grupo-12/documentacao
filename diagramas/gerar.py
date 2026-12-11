@@ -58,14 +58,13 @@ def implantacao_cicd():
     d = Diagrama(1180, 610, "deployment", "Integração contínua e entrega")
     d.no(35, 85, 190, 230, "external", "GitHub")
     d.comp(50, 140, 160, 64, "pull request", "", "artifact"); d.comp(50, 232, 160, 64, "develop / main", "", "artifact")
-    d.no(310, 85, 520, 330, "executionEnvironment", "GitHub Actions")
-    js = [("Backend", "pytest com Postgres real,\nmigrações e lint-imports"), ("Ingestao", "pytest, ruff e build das\nimagens api, web e ingestao"),
-          ("Pesquisa", "fórmulas das métricas"), ("Frontend", "tsc e next build")]
+    d.no(310, 85, 520, 250, "executionEnvironment", "GitHub Actions")
+    js = [("Backend", "pytest com Postgres real,\nmigrações e lint-imports"), ("Ingestão", "pytest, ruff e build das\nimagens api, web e ingestao"),
+          ("Pesquisa", "métricas e harness de modelos"), ("Frontend", "mocks, tsc e next build")]
     for i, (n, s) in enumerate(js):
         d.comp(328 + (i % 2) * 248, 138 + (i // 2) * 98, 234, 84, n, s, "job")
-    d.comp(452, 340, 234, 62, "Pronto para merge", "aguarda merge", "job", True)
     d.linha([(210, 172), (310, 172)], "dep", "dispara", (272, 160))
-    d.linha([(452, 372), (262, 372), (262, 264), (210, 264)], "plano", "exigido\nno merge", (266, 335))
+    d.linha([(310, 264), (210, 264)], "dep", "libera\no merge", (262, 240))
     d.no(920, 85, 210, 130, "external", "Registry de imagens", "não existe", True)
     d.no(920, 310, 210, 250, "device", "VM com GPU", trac=True)
     d.comp(937, 360, 176, 70, "docker compose", "api, web, db", "artifact", True); d.comp(937, 445, 176, 60, "Ollama", "", "artifact", True)
@@ -73,7 +72,25 @@ def implantacao_cicd():
     d.linha([(842, 160), (920, 160)], "plano", "publica", (880, 148)); d.linha([(1025, 215), (1025, 298)], "plano", "CD", (1025, 255))
     d.no(310, 470, 520, 90, "device", "Máquina local (hoje)", "make up, make migrate e make indice, à mão")
     d.linha([(130, 315), (130, 515), (310, 515)], "dep", "git pull", (215, 515))
-    d.txt(40, 584, "Cinza tracejado: ainda não existe. Hoje só Backend e Frontend são exigidos para o merge.", 12, "start", ital=True)
+    d.txt(40, 584, "Cinza tracejado: ainda não existe. Os quatro jobs são exigidos para o merge na develop e na main.", 12, "start", ital=True)
+    return d
+
+
+def implantacao_piloto():
+    d = Diagrama(1180, 610, "deployment", "Piloto em produção (proposta)")
+    d.no(35, 215, 150, 90, "device", "Navegador", "do estudante")
+    d.no(270, 85, 560, 400, "device", "VM em São Paulo, sem GPU", "docker compose")
+    d.comp(290, 215, 130, 90, "proxy", "Caddy, TLS :443", "artifact")
+    d.comp(480, 150, 150, 76, "web :3000", "Next.js", "artifact"); d.comp(480, 290, 150, 76, "api :8000", "FastAPI", "artifact")
+    d.comp(670, 290, 145, 76, "db :5432", "PostgreSQL, pgvector", "artifact"); d.comp(480, 395, 150, 72, "ollama :11434", "bge-m3 em CPU", "artifact")
+    d.no(940, 85, 200, 80, "external", "Registro de imagens", "GHCR"); d.no(940, 225, 200, 80, "external", "Google", "login e agenda")
+    d.no(940, 355, 200, 90, "external", "LLM remoto", "só papéis de texto"); d.no(670, 520, 160, 66, "external", "Backup cifrado")
+    d.linha([(197, 260), (290, 260)], "dep", "HTTPS", (238, 248)); d.linha([(420, 235), (450, 235), (450, 188), (480, 188)], "dep", "app.", (450, 212))
+    d.linha([(420, 285), (450, 285), (450, 328), (480, 328)], "dep", "api.", (450, 307)); d.linha([(630, 328), (670, 328)], "dep", "SQL", (650, 316))
+    d.linha([(555, 366), (555, 395)], "dep"); d.linha([(940, 125), (842, 125)], "dep", "imagens", (890, 113))
+    d.linha([(600, 290), (600, 262), (940, 262)], "dep", "OAuth 2.0", (890, 250)); d.linha([(615, 366), (615, 381), (940, 381)], "dep", "HTTPS", (890, 369))
+    d.linha([(742, 366), (742, 508)], "dep", "pg_dump", (742, 455))
+    d.txt(40, 584, "Só o proxy fica exposto à internet. Nada deste desenho está no ar.", 12, "start", ital=True)
     return d
 
 
@@ -263,6 +280,26 @@ def atividade_avaliacao_geracao():
     return _etapas("Avaliar a geração", ["pergunta", ("1. Busca", "bge-m3"), "trechos", ("2. Geração", "qwen3:8b"), "resposta", ("3. Avaliação", "regras em Python", "e juiz gemma3:12b")])
 
 
+def atividade_rodada_gold():
+    d = Diagrama(1250, 560, "activity", "Rodada de testes: da mensagem à comparação das três versões")
+    # entrada
+    d.inicio(45, 250); d.decisao(100, 250)
+    d.acao(230, 130, "Sintetiza a fala\nlimpa ou com ruído", 160); d.acao(425, 130, "Transcreve\ngemma4:e4b", 130); d.objeto(425, 250, "mensagem", 110)
+    d.linha([(53, 250), (85, 250)]); d.linha([(100, 235), (100, 130), (150, 130)], rot="[voz]", em=(100, 185)); d.linha([(115, 250), (370, 250)], rot="[texto]", em=(240, 237))
+    d.linha([(310, 130), (360, 130)]); d.linha([(425, 155), (425, 230)])
+    # barreira
+    d.acao(580, 250, "Guardrails\nregras e qwen3:4b", 140); d.decisao(700, 250); d.acao(700, 420, "Devolve a mensagem\nfixa da categoria", 160); d.fim(700, 515)
+    d.linha([(480, 250), (510, 250)]); d.linha([(650, 250), (685, 250)]); d.linha([(700, 265), (700, 395)], rot="[bloqueada]", em=(700, 330)); d.linha([(700, 445), (700, 504)])
+    # três versões
+    for y, t in ((110, "LLM único\nsó o qwen3:8b"), (200, "RAG\nbusca e 1 chamada"), (290, "Multiagente\nbusca, triagem e plano"), (380, "Pedido de plano\nMaestro e agentes")):
+        d.acao(880, y, t, 170); d.linha([(715, 250), (755, 250), (755, y), (795, y)])
+        d.linha([(965, y), (1010, y), (1010, 250), (1045, 250)])
+    d.acao(1115, 250, "Mede e compara", 140); d.linha([(1115, 275), (1115, 349)]); d.fim(1115, 360)
+    d.nota(1030, 80, 190, "As três versões respondem às\nmesmas 110 perguntas. O plano\né medido à parte.", [(1115, 140), (1115, 225)])
+    d.nota(60, 390, 400, "Cada chamada de modelo passa por um proxy que grava tokens e\ntempos. A GPU é amostrada a cada segundo.")
+    return d
+
+
 def atividade_jornada_web():
     d = Diagrama(1060, 270, "activity", "Jornada na web e o que cada passo produz")
     passos = [("Onboarding", "contexto: cronotipo,\nsono, refeições, agenda"), ("Check-in", "CheckIn"), ("Materiais", "Material[]"), ("Plano", "PropostaGrade e\nMensagemFinal"), ("Confirmar e\nsincronizar", "escrita na agenda")]
@@ -299,7 +336,7 @@ def atividade_branches_pr():
     d.linha([(700, 245), (700, 90), (370, 90), (370, 120)], rot="[falhou]", em=(700, 170)); d.linha([(700, 275), (700, 355)], rot="[passou]", em=(700, 298))
     d.linha([(770, y3), (815, y3)]); d.linha([(995, y3), (1069, y3)])
     d.nota(850, 85, 285, "Regra do grupo: um assunto por PR, branch\natualizada com a develop e seções Resumo,\nArquivos modificados e Testes feitos.")
-    d.nota(850, 222, 285, "A proteção exige Backend e Frontend verdes,\nbranch atualizada e conversas resolvidas, sem\nexigir aprovação de outra pessoa.", [(715, 260), (850, 254)])
+    d.nota(850, 222, 285, "A proteção exige os quatro jobs verdes,\nbranch atualizada e conversas resolvidas, sem\nexigir aprovação de outra pessoa.", [(715, 260), (850, 254)])
     return d
 
 
@@ -367,9 +404,9 @@ def sequencia_ingestao_semana2():
 
 
 TODOS = {f.__name__.replace("_", "-"): f for f in (
-    contexto, implantacao_containers, implantacao_cicd, componentes_backend, classes_schemas, classes_medalhao, pacotes_repositorio, componentes_research,
+    contexto, implantacao_containers, implantacao_cicd, implantacao_piloto, componentes_backend, classes_schemas, classes_medalhao, pacotes_repositorio, componentes_research,
     atividade_plano, atividade_dados_indice, atividade_rag, atividade_rag_ideia,
-    atividade_avaliacao_geracao, atividade_jornada_web, atividade_porteiro, estados_plano, atividade_branches_pr,
+    atividade_avaliacao_geracao, atividade_rodada_gold, atividade_jornada_web, atividade_porteiro, estados_plano, atividade_branches_pr,
     sequencia_pergunta, sequencia_plano, sequencia_checkin, sequencia_ingestao_semana2)}
 
 

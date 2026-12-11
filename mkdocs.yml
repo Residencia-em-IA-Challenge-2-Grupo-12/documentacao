@@ -27,6 +27,7 @@ nav:
       - Contrato HTTP /api/v1: plataforma/contrato-http-api-v1.md
       - Métricas e Relatórios: plataforma/metricas-e-relatorios.md
       - Produção e CI/CD: plataforma/producao-e-cicd.md
+      - Estudo de Produção: plataforma/estudo-de-producao.md
       - Monitoramento e Drift: plataforma/monitoramento-e-drift.md
       - Segurança e Privacidade: plataforma/seguranca-e-privacidade.md
       - Custos: plataforma/custos.md
@@ -82,6 +83,7 @@ nav:
           - Avaliação via API do Gemini: pesquisa/semana3/comparacao-api-gemini.md
       - Escolha de Modelos: pesquisa/escolha-de-modelos.md
       - Avaliação dos Guardrails: pesquisa/guardrails.md
+      - Rodada de Testes com a Gold: pesquisa/rodada-gold.md
       - Research:
           - Relatório Final: plataforma/research-final-report.md
           - Métricas: plataforma/research-metrics.md

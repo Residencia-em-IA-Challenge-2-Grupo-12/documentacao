@@ -3,12 +3,12 @@
 O que o CI verifica, como a aplicação é empacotada e qual é a estratégia de deploy proposta. O passo a passo para subir na sua máquina está em [Execução e Implantação](execucao.md); as regras de branch e pull request, em [Fluxo de Desenvolvimento](../engenharia/fluxo-de-desenvolvimento.md).
 
 !!! info "Estado"
-    - **Implementado:** CI com quatro jobs, imagens Docker, `docker-compose.yml` com healthchecks, publicação automática deste site.
+    - **Implementado:** CI com quatro jobs e conferência de origem na `main`, imagens Docker, `docker-compose.yml` com healthchecks, publicação automática deste site.
     - **Planejado:** entrega contínua (CD), registro de imagens, ambiente de homologação e hospedagem. A aplicação roda hoje em uma máquina local.
 
 ## Visão geral
 
-[![Diagrama de implantação: o pull request dispara os quatro jobs do GitHub Actions e a máquina local é atualizada à mão; o job Pronto para merge, o registro de imagens e a máquina virtual com GPU aparecem tracejados porque ainda não existem](../assets/diagramas/implantacao-cicd.png)](../assets/diagramas/implantacao-cicd.png)
+[![Diagrama de implantação: o pull request dispara os quatro jobs do GitHub Actions e a máquina local é atualizada à mão; o registro de imagens e a máquina virtual com GPU aparecem tracejados porque ainda não existem](../assets/diagramas/implantacao-cicd.png)](../assets/diagramas/implantacao-cicd.png)
 
 *Do commit à produção. Tracejado é o que ainda não existe.*
 
@@ -18,10 +18,10 @@ O [workflow](https://github.com/Residencia-em-IA-Challenge-2-Grupo-12/studybuddy
 
 | Job | O que verifica | Duração |
 | :-- | :-- | --: |
-| `Backend (FastAPI)` | aplica as migrações `rag`, `app` e `auditoria` em um Postgres 17 real; ChromaDB ausente; sintaxe e imports; `lint-imports`; testes unitários e de integração | 55 a 113 s |
-| `Ingestao (bronze)` | aplica todas as migrações; `ruff`; testes; `docker compose config`; build das imagens da ingestão, da API e da web | 84 a 100 s |
-| `Pesquisa (metricas)` | testes das fórmulas das métricas | 7 a 15 s |
-| `Frontend (Next.js)` | `npm ci`, `tsc --noEmit` e `next build` | 39 a 56 s |
+| `Backend (FastAPI)` | aplica as migrações `rag`, `app` e `auditoria` em um Postgres 17 real; ChromaDB ausente; sintaxe e imports; `lint-imports`; testes unitários e de integração; mocks da web contra os contratos da API | 55 a 113 s |
+| `Ingestão (dados e imagens Docker)` | aplica todas as migrações; `ruff`; testes; `docker compose config`; build das imagens da ingestão, da API e da web | 84 a 100 s |
+| `Pesquisa (métricas e modelos)` | os 103 testes de `pesquisa/`: fórmulas das métricas, agentes e harness de modelos | 23 a 24 s |
+| `Frontend (Next.js)` | `npm ci`, mocks em sincronia com as fixtures, `tsc --noEmit` e `next build` | 39 a 56 s |
 
 Nas 90 execuções registradas até 2026-12-11, 89 terminaram com sucesso. Nenhum job chama um LLM: os testes usam modelos falsos.
 
@@ -31,17 +31,18 @@ Nas 90 execuções registradas até 2026-12-11, 89 terminaram com sucesso. Nenhu
 | :-- | :-: | :-: |
 | `Backend (FastAPI)` | sim | sim |
 | `Frontend (Next.js)` | sim | sim |
-| `Ingestao (bronze)` | sim | **não** |
-| `Pesquisa (metricas)` | sim | **não** |
+| `Ingestão (dados e imagens Docker)` | sim | sim |
+| `Pesquisa (métricas e modelos)` | sim | sim |
+| `Origem (só a develop entra na main)` | só em PR para a `main` | sim, na `main` |
 
-Quem decide isso é a proteção da branch, no GitHub, e não o `ci.yml`. A branch `chore/ci-checks-obrigatorios`, ainda não mesclada, prepara a correção:
+Os quatro primeiros valem para a `develop` e a `main`, desde 2026-12-11. Até essa data, só `Backend` e `Frontend` bloqueavam o merge.
 
-- job novo `Pronto para merge`, que depende dos outros quatro e falha se algum não terminar em `success`;
-- `Pesquisa` passa a rodar os 103 testes da pasta, e não só parte deles;
-- `Backend` e `Frontend` passam a conferir se os mocks da web seguem os contratos da API;
-- `Ingestao (bronze)` passa a se chamar `Ingestão (dados e imagens Docker)`, e `Pesquisa (metricas)`, `Pesquisa (métricas e modelos)`.
+O job `Origem` fica em um workflow separado, `main.yml`, e reprova o PR se:
 
-Depois do merge, a proteção passa a exigir o `Pronto para merge`. Um job futuro só precisa entrar na lista de dependências dele. A proteção identifica o check pelo nome: renomear um job exigido trava os PRs até a regra ser atualizada.
+- a origem não for a `develop` deste repositório;
+- a `main`, depois do merge, ficar com algum conteúdo diferente da `develop`.
+
+Quem decide o que bloqueia é a proteção da branch, no GitHub, e não o `ci.yml`. Ela identifica o check pelo nome do job. Ao criar ou renomear um job, é preciso atualizar a proteção: sem isso, o job novo não bloqueia o merge, e um job renomeado deixa os PRs à espera de um check que não existe mais.
 
 ### CI/CD desta documentação
 
@@ -69,6 +70,8 @@ O repositório da documentação tem CI e CD:
 
 !!! warning "Planejado"
     Nada desta seção está em operação. A escolha parte do que o código já exige: modelos locais ([ADR-0009](../decisoes/0009-modelos-locais-no-ollama.md)), um banco só e tráfego pequeno no piloto.
+
+    O [Estudo de Produção](estudo-de-producao.md) compara esta proposta com outros quatro cenários e recomenda uma máquina sem GPU com LLM remoto. Enquanto o grupo não decidir, vale o ADR-0009 e a proposta abaixo.
 
 **Onde:** uma máquina virtual com GPU, com o mesmo `docker-compose.yml` e o Ollama instalado no host. A memória vem dos modelos carregados juntos ([Custos](custos.md#memoria-por-modelo)).
 

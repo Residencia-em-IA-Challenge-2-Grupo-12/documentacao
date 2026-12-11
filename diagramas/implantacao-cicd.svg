@@ -13,8 +13,8 @@
 <path d="M191 239h8l5 5v11h-13Zm8 0v5h5" fill="none" stroke="#1A1A1A"/>
 <text x="130.0" y="260.2" font-size="12" text-anchor="middle" fill="#1A1A1A">«artifact»</text>
 <text x="130.0" y="276.6" font-size="13" text-anchor="middle" fill="#1A1A1A" font-weight="bold">develop / main</text>
-<path d="M310 85l12 -12h520v330l-12 12M830 85l12 -12" fill="#fff" stroke="#1A1A1A" stroke-width="1.2"/>
-<rect x="310" y="85" width="520" height="330" rx="0" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
+<path d="M310 85l12 -12h520v250l-12 12M830 85l12 -12" fill="#fff" stroke="#1A1A1A" stroke-width="1.2"/>
+<rect x="310" y="85" width="520" height="250" rx="0" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
 <text x="570.0" y="106.2" font-size="12" text-anchor="middle" fill="#1A1A1A">«executionEnvironment»</text>
 <text x="570.0" y="122.5" font-size="13" text-anchor="middle" fill="#1A1A1A" font-weight="bold">GitHub Actions</text>
 <rect x="328" y="138" width="234" height="84" rx="0" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
@@ -24,30 +24,26 @@
 <text x="445.0" y="209.7" font-size="12" text-anchor="middle" fill="#1A1A1A">migrações e lint-imports</text>
 <rect x="576" y="138" width="234" height="84" rx="0" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
 <text x="693.0" y="161.2" font-size="12" text-anchor="middle" fill="#1A1A1A">«job»</text>
-<text x="693.0" y="177.6" font-size="13" text-anchor="middle" fill="#1A1A1A" font-weight="bold">Ingestao</text>
+<text x="693.0" y="177.6" font-size="13" text-anchor="middle" fill="#1A1A1A" font-weight="bold">Ingestão</text>
 <text x="693.0" y="194.7" font-size="12" text-anchor="middle" fill="#1A1A1A">pytest, ruff e build das</text>
 <text x="693.0" y="209.7" font-size="12" text-anchor="middle" fill="#1A1A1A">imagens api, web e ingestao</text>
 <rect x="328" y="236" width="234" height="84" rx="0" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
 <text x="445.0" y="266.7" font-size="12" text-anchor="middle" fill="#1A1A1A">«job»</text>
 <text x="445.0" y="283.1" font-size="13" text-anchor="middle" fill="#1A1A1A" font-weight="bold">Pesquisa</text>
-<text x="445.0" y="300.2" font-size="12" text-anchor="middle" fill="#1A1A1A">fórmulas das métricas</text>
+<text x="445.0" y="300.2" font-size="12" text-anchor="middle" fill="#1A1A1A">métricas e harness de modelos</text>
 <rect x="576" y="236" width="234" height="84" rx="0" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
 <text x="693.0" y="266.7" font-size="12" text-anchor="middle" fill="#1A1A1A">«job»</text>
 <text x="693.0" y="283.1" font-size="13" text-anchor="middle" fill="#1A1A1A" font-weight="bold">Frontend</text>
-<text x="693.0" y="300.2" font-size="12" text-anchor="middle" fill="#1A1A1A">tsc e next build</text>
-<rect x="452" y="340" width="234" height="62" rx="0" fill="#FFFFFF" stroke="#8C8C8C" stroke-width="1.2" stroke-dasharray="6 4"/>
-<text x="569.0" y="359.7" font-size="12" text-anchor="middle" fill="#1A1A1A">«job»</text>
-<text x="569.0" y="376.1" font-size="13" text-anchor="middle" fill="#1A1A1A" font-weight="bold">Pronto para merge</text>
-<text x="569.0" y="393.2" font-size="12" text-anchor="middle" fill="#1A1A1A">aguarda merge</text>
+<text x="693.0" y="300.2" font-size="12" text-anchor="middle" fill="#1A1A1A">mocks, tsc e next build</text>
 <polyline points="210,172 310,172" fill="none" stroke="#1A1A1A" stroke-width="1.2" stroke-dasharray="8 4"/>
 <polyline points="297.0,167.0 310,172 297.0,177.0" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
 <rect x="249.26" y="152.5" width="45.48" height="15.0" fill="#fff"/>
 <text x="272" y="164.2" font-size="12" text-anchor="middle" fill="#1A1A1A">dispara</text>
-<polyline points="452,372 262,372 262,264 210,264" fill="none" stroke="#8C8C8C" stroke-width="1.2" stroke-dasharray="8 4"/>
-<polyline points="223.0,269.0 210,264 223.0,259.0" fill="none" stroke="#8C8C8C" stroke-width="1.2"/>
-<rect x="240.44" y="320.0" width="51.12" height="30.0" fill="#fff"/>
-<text x="266" y="331.7" font-size="12" text-anchor="middle" fill="#1A1A1A">exigido</text>
-<text x="266" y="346.7" font-size="12" text-anchor="middle" fill="#1A1A1A">no merge</text>
+<polyline points="310,264 210,264" fill="none" stroke="#1A1A1A" stroke-width="1.2" stroke-dasharray="8 4"/>
+<polyline points="223.0,269.0 210,264 223.0,259.0" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<rect x="239.26" y="225.0" width="45.48" height="30.0" fill="#fff"/>
+<text x="262" y="236.7" font-size="12" text-anchor="middle" fill="#1A1A1A">libera</text>
+<text x="262" y="251.7" font-size="12" text-anchor="middle" fill="#1A1A1A">o merge</text>
 <path d="M920 85l12 -12h210v130l-12 12M1130 85l12 -12" fill="#fff" stroke="#8C8C8C" stroke-width="1.2" stroke-dasharray="6 4"/>
 <rect x="920" y="85" width="210" height="130" rx="0" fill="#FFFFFF" stroke="#8C8C8C" stroke-width="1.2" stroke-dasharray="6 4"/>
 <text x="1025.0" y="106.2" font-size="12" text-anchor="middle" fill="#1A1A1A">«external»</text>
@@ -84,4 +80,4 @@
 <polyline points="297.0,510.0 310,515 297.0,520.0" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
 <rect x="189.44" y="507.5" width="51.12" height="15.0" fill="#fff"/>
 <text x="215" y="519.2" font-size="12" text-anchor="middle" fill="#1A1A1A">git pull</text>
-<text x="40" y="588.2" font-size="12" text-anchor="start" fill="#1A1A1A" font-style="italic">Cinza tracejado: ainda não existe. Hoje só Backend e Frontend são exigidos para o merge.</text></svg>
+<text x="40" y="588.2" font-size="12" text-anchor="start" fill="#1A1A1A" font-style="italic">Cinza tracejado: ainda não existe. Os quatro jobs são exigidos para o merge na develop e na main.</text></svg>

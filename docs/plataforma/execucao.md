@@ -107,7 +107,7 @@ Para testar sem login, use `AUTH_OBRIGATORIA=false` no `api/.env`: as rotas acei
 
 ## Modo mock
 
-A web sobe sem API nenhuma com `NEXT_PUBLIC_API_MODE=mock` (o padrão é `real`). As respostas vêm das fixtures em `web/src/mocks`. Para conferir se elas seguem os contratos da API, rode `node web/scripts/sincronizar-mocks.mjs --check` e `python web/scripts/validar-mocks.py`; o CI ainda não faz isso ([Produção e CI/CD](producao-e-cicd.md#checks-obrigatorios)). Serve para trabalhar nas telas; não serve para a demonstração.
+A web sobe sem API nenhuma com `NEXT_PUBLIC_API_MODE=mock` (o padrão é `real`). As respostas vêm das fixtures em `web/src/mocks`. Para conferir se elas seguem os contratos da API, rode `node web/scripts/sincronizar-mocks.mjs --check` e `python web/scripts/validar-mocks.py`; o CI roda os dois ([Produção e CI/CD](producao-e-cicd.md#checks-obrigatorios)). Serve para trabalhar nas telas; não serve para a demonstração.
 
 ## Testes
 
