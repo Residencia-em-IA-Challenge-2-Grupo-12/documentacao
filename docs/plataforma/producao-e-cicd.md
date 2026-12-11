@@ -71,6 +71,8 @@ O repositório da documentação tem CI e CD:
 !!! warning "Planejado"
     Nada desta seção está em operação. A escolha parte do que o código já exige: modelos locais ([ADR-0009](../decisoes/0009-modelos-locais-no-ollama.md)), um banco só e tráfego pequeno no piloto.
 
+    O [Estudo de Produção](estudo-de-producao.md) compara esta proposta com outros quatro cenários e recomenda uma máquina sem GPU com LLM remoto. Enquanto o grupo não decidir, vale o ADR-0009 e a proposta abaixo.
+
 **Onde:** uma máquina virtual com GPU, com o mesmo `docker-compose.yml` e o Ollama instalado no host. A memória vem dos modelos carregados juntos ([Custos](custos.md#memoria-por-modelo)).
 
 | Etapa | Como |

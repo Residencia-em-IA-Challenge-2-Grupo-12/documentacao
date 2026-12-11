@@ -76,6 +76,24 @@ def implantacao_cicd():
     return d
 
 
+def implantacao_piloto():
+    d = Diagrama(1180, 610, "deployment", "Piloto em produção (proposta)")
+    d.no(35, 215, 150, 90, "device", "Navegador", "do estudante")
+    d.no(270, 85, 560, 400, "device", "VM em São Paulo, sem GPU", "docker compose")
+    d.comp(290, 215, 130, 90, "proxy", "Caddy, TLS :443", "artifact")
+    d.comp(480, 150, 150, 76, "web :3000", "Next.js", "artifact"); d.comp(480, 290, 150, 76, "api :8000", "FastAPI", "artifact")
+    d.comp(670, 290, 145, 76, "db :5432", "PostgreSQL, pgvector", "artifact"); d.comp(480, 395, 150, 72, "ollama :11434", "bge-m3 em CPU", "artifact")
+    d.no(940, 85, 200, 80, "external", "Registro de imagens", "GHCR"); d.no(940, 225, 200, 80, "external", "Google", "login e agenda")
+    d.no(940, 355, 200, 90, "external", "LLM remoto", "só papéis de texto"); d.no(670, 520, 160, 66, "external", "Backup cifrado")
+    d.linha([(197, 260), (290, 260)], "dep", "HTTPS", (238, 248)); d.linha([(420, 235), (450, 235), (450, 188), (480, 188)], "dep", "app.", (450, 212))
+    d.linha([(420, 285), (450, 285), (450, 328), (480, 328)], "dep", "api.", (450, 307)); d.linha([(630, 328), (670, 328)], "dep", "SQL", (650, 316))
+    d.linha([(555, 366), (555, 395)], "dep"); d.linha([(940, 125), (842, 125)], "dep", "imagens", (890, 113))
+    d.linha([(600, 290), (600, 262), (940, 262)], "dep", "OAuth 2.0", (890, 250)); d.linha([(615, 366), (615, 381), (940, 381)], "dep", "HTTPS", (890, 369))
+    d.linha([(742, 366), (742, 508)], "dep", "pg_dump", (742, 455))
+    d.txt(40, 584, "Só o proxy fica exposto à internet. Nada deste desenho está no ar.", 12, "start", ital=True)
+    return d
+
+
 def componentes_backend():
     d = Diagrama(1100, 690, "pkg", "Camadas do backend (api/app)")
     camadas = [("Apresentação", ["router.py", "schemas HTTP", "middlewares"], "recebe HTTP, valida, chama o service e traduz erro em status"),
@@ -366,7 +384,7 @@ def sequencia_ingestao_semana2():
 
 
 TODOS = {f.__name__.replace("_", "-"): f for f in (
-    contexto, implantacao_containers, implantacao_cicd, componentes_backend, classes_schemas, classes_medalhao, pacotes_repositorio, componentes_research,
+    contexto, implantacao_containers, implantacao_cicd, implantacao_piloto, componentes_backend, classes_schemas, classes_medalhao, pacotes_repositorio, componentes_research,
     atividade_plano, atividade_dados_indice, atividade_rag, atividade_rag_ideia,
     atividade_avaliacao_geracao, atividade_jornada_web, atividade_porteiro, estados_plano, atividade_branches_pr,
     sequencia_pergunta, sequencia_plano, sequencia_checkin, sequencia_ingestao_semana2)}

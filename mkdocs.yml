@@ -27,6 +27,7 @@ nav:
       - Contrato HTTP /api/v1: plataforma/contrato-http-api-v1.md
       - Métricas e Relatórios: plataforma/metricas-e-relatorios.md
       - Produção e CI/CD: plataforma/producao-e-cicd.md
+      - Estudo de Produção: plataforma/estudo-de-producao.md
       - Monitoramento e Drift: plataforma/monitoramento-e-drift.md
       - Segurança e Privacidade: plataforma/seguranca-e-privacidade.md
       - Custos: plataforma/custos.md

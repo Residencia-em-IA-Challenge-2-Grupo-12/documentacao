@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="610" viewBox="0 0 1180 610" font-family="Liberation Sans, Arial, Helvetica, sans-serif"><rect width="100%" height="100%" fill="#fff"/><rect x="10" y="10" width="1160" height="590" rx="0" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
+<path d="M10 10h316.8v16.5l-13.5 13.5H10Z" fill="#fff" stroke="#1A1A1A" stroke-width="1.2"/>
+<text x="22" y="30" font-size="14" fill="#1A1A1A"><tspan font-weight="bold">deployment</tspan><tspan dx="5">Piloto em produção (proposta)</tspan></text>
+<path d="M35 215l12 -12h150v90l-12 12M185 215l12 -12" fill="#fff" stroke="#1A1A1A" stroke-width="1.2"/>
+<rect x="35" y="215" width="150" height="90" rx="0" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
+<text x="110.0" y="236.2" font-size="12" text-anchor="middle" fill="#1A1A1A">«device»</text>
+<text x="110.0" y="252.6" font-size="13" text-anchor="middle" fill="#1A1A1A" font-weight="bold">Navegador</text>
+<text x="110.0" y="285.2" font-size="12" text-anchor="middle" fill="#1A1A1A">do estudante</text>
+<path d="M270 85l12 -12h560v400l-12 12M830 85l12 -12" fill="#fff" stroke="#1A1A1A" stroke-width="1.2"/>
+<rect x="270" y="85" width="560" height="400" rx="0" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
+<text x="550.0" y="106.2" font-size="12" text-anchor="middle" fill="#1A1A1A">«device»</text>
+<text x="550.0" y="122.5" font-size="13" text-anchor="middle" fill="#1A1A1A" font-weight="bold">VM em São Paulo, sem GPU</text>
+<text x="550.0" y="310.2" font-size="12" text-anchor="middle" fill="#1A1A1A">docker compose</text>
+<rect x="290" y="215" width="130" height="90" rx="0" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
+<path d="M401 222h8l5 5v11h-13Zm8 0v5h5" fill="none" stroke="#1A1A1A"/>
+<text x="355.0" y="248.7" font-size="12" text-anchor="middle" fill="#1A1A1A">«artifact»</text>
+<text x="355.0" y="265.1" font-size="13" text-anchor="middle" fill="#1A1A1A" font-weight="bold">proxy</text>
+<text x="355.0" y="282.2" font-size="12" text-anchor="middle" fill="#1A1A1A">Caddy, TLS :443</text>
+<rect x="480" y="150" width="150" height="76" rx="0" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
+<path d="M611 157h8l5 5v11h-13Zm8 0v5h5" fill="none" stroke="#1A1A1A"/>
+<text x="555.0" y="176.7" font-size="12" text-anchor="middle" fill="#1A1A1A">«artifact»</text>
+<text x="555.0" y="193.1" font-size="13" text-anchor="middle" fill="#1A1A1A" font-weight="bold">web :3000</text>
+<text x="555.0" y="210.2" font-size="12" text-anchor="middle" fill="#1A1A1A">Next.js</text>
+<rect x="480" y="290" width="150" height="76" rx="0" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
+<path d="M611 297h8l5 5v11h-13Zm8 0v5h5" fill="none" stroke="#1A1A1A"/>
+<text x="555.0" y="316.7" font-size="12" text-anchor="middle" fill="#1A1A1A">«artifact»</text>
+<text x="555.0" y="333.1" font-size="13" text-anchor="middle" fill="#1A1A1A" font-weight="bold">api :8000</text>
+<text x="555.0" y="350.2" font-size="12" text-anchor="middle" fill="#1A1A1A">FastAPI</text>
+<rect x="670" y="290" width="145" height="76" rx="0" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
+<path d="M796 297h8l5 5v11h-13Zm8 0v5h5" fill="none" stroke="#1A1A1A"/>
+<text x="742.5" y="316.7" font-size="12" text-anchor="middle" fill="#1A1A1A">«artifact»</text>
+<text x="742.5" y="333.1" font-size="13" text-anchor="middle" fill="#1A1A1A" font-weight="bold">db :5432</text>
+<text x="742.5" y="350.2" font-size="12" text-anchor="middle" fill="#1A1A1A">PostgreSQL, pgvector</text>
+<rect x="480" y="395" width="150" height="72" rx="0" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
+<path d="M611 402h8l5 5v11h-13Zm8 0v5h5" fill="none" stroke="#1A1A1A"/>
+<text x="555.0" y="419.7" font-size="12" text-anchor="middle" fill="#1A1A1A">«artifact»</text>
+<text x="555.0" y="436.1" font-size="13" text-anchor="middle" fill="#1A1A1A" font-weight="bold">ollama :11434</text>
+<text x="555.0" y="453.2" font-size="12" text-anchor="middle" fill="#1A1A1A">bge-m3 em CPU</text>
+<path d="M940 85l12 -12h200v80l-12 12M1140 85l12 -12" fill="#fff" stroke="#1A1A1A" stroke-width="1.2"/>
+<rect x="940" y="85" width="200" height="80" rx="0" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
+<text x="1040.0" y="106.2" font-size="12" text-anchor="middle" fill="#1A1A1A">«external»</text>
+<text x="1040.0" y="122.5" font-size="13" text-anchor="middle" fill="#1A1A1A" font-weight="bold">Registro de imagens</text>
+<text x="1040.0" y="150.2" font-size="12" text-anchor="middle" fill="#1A1A1A">GHCR</text>
+<path d="M940 225l12 -12h200v80l-12 12M1140 225l12 -12" fill="#fff" stroke="#1A1A1A" stroke-width="1.2"/>
+<rect x="940" y="225" width="200" height="80" rx="0" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
+<text x="1040.0" y="246.2" font-size="12" text-anchor="middle" fill="#1A1A1A">«external»</text>
+<text x="1040.0" y="262.6" font-size="13" text-anchor="middle" fill="#1A1A1A" font-weight="bold">Google</text>
+<text x="1040.0" y="290.2" font-size="12" text-anchor="middle" fill="#1A1A1A">login e agenda</text>
+<path d="M940 355l12 -12h200v90l-12 12M1140 355l12 -12" fill="#fff" stroke="#1A1A1A" stroke-width="1.2"/>
+<rect x="940" y="355" width="200" height="90" rx="0" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
+<text x="1040.0" y="376.2" font-size="12" text-anchor="middle" fill="#1A1A1A">«external»</text>
+<text x="1040.0" y="392.6" font-size="13" text-anchor="middle" fill="#1A1A1A" font-weight="bold">LLM remoto</text>
+<text x="1040.0" y="425.2" font-size="12" text-anchor="middle" fill="#1A1A1A">só papéis de texto</text>
+<path d="M670 520l12 -12h160v66l-12 12M830 520l12 -12" fill="#fff" stroke="#1A1A1A" stroke-width="1.2"/>
+<rect x="670" y="520" width="160" height="66" rx="0" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
+<text x="750.0" y="541.2" font-size="12" text-anchor="middle" fill="#1A1A1A">«external»</text>
+<text x="750.0" y="557.5" font-size="13" text-anchor="middle" fill="#1A1A1A" font-weight="bold">Backup cifrado</text>
+<polyline points="197,260 290,260" fill="none" stroke="#1A1A1A" stroke-width="1.2" stroke-dasharray="8 4"/>
+<polyline points="277.0,255.0 290,260 277.0,265.0" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<rect x="220.9" y="240.5" width="34.2" height="15.0" fill="#fff"/>
+<text x="238" y="252.2" font-size="12" text-anchor="middle" fill="#1A1A1A">HTTPS</text>
+<polyline points="420,235 450,235 450,188 480,188" fill="none" stroke="#1A1A1A" stroke-width="1.2" stroke-dasharray="8 4"/>
+<polyline points="467.0,183.0 480,188 467.0,193.0" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<rect x="435.72" y="204.5" width="28.56" height="15.0" fill="#fff"/>
+<text x="450" y="216.2" font-size="12" text-anchor="middle" fill="#1A1A1A">app.</text>
+<polyline points="420,285 450,285 450,328 480,328" fill="none" stroke="#1A1A1A" stroke-width="1.2" stroke-dasharray="8 4"/>
+<polyline points="467.0,323.0 480,328 467.0,333.0" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<rect x="435.72" y="299.5" width="28.56" height="15.0" fill="#fff"/>
+<text x="450" y="311.2" font-size="12" text-anchor="middle" fill="#1A1A1A">api.</text>
+<polyline points="630,328 670,328" fill="none" stroke="#1A1A1A" stroke-width="1.2" stroke-dasharray="8 4"/>
+<polyline points="657.0,323.0 670,328 657.0,333.0" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<rect x="638.54" y="308.5" width="22.919999999999998" height="15.0" fill="#fff"/>
+<text x="650" y="320.2" font-size="12" text-anchor="middle" fill="#1A1A1A">SQL</text>
+<polyline points="555,366 555,395" fill="none" stroke="#1A1A1A" stroke-width="1.2" stroke-dasharray="8 4"/>
+<polyline points="560.0,382.0 555,395 550.0,382.0" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<polyline points="940,125 842,125" fill="none" stroke="#1A1A1A" stroke-width="1.2" stroke-dasharray="8 4"/>
+<polyline points="855.0,130.0 842,125 855.0,120.0" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<rect x="867.26" y="105.5" width="45.48" height="15.0" fill="#fff"/>
+<text x="890" y="117.2" font-size="12" text-anchor="middle" fill="#1A1A1A">imagens</text>
+<polyline points="600,290 600,262 940,262" fill="none" stroke="#1A1A1A" stroke-width="1.2" stroke-dasharray="8 4"/>
+<polyline points="927.0,257.0 940,262 927.0,267.0" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<rect x="861.62" y="242.5" width="56.76" height="15.0" fill="#fff"/>
+<text x="890" y="254.2" font-size="12" text-anchor="middle" fill="#1A1A1A">OAuth 2.0</text>
+<polyline points="615,366 615,381 940,381" fill="none" stroke="#1A1A1A" stroke-width="1.2" stroke-dasharray="8 4"/>
+<polyline points="927.0,376.0 940,381 927.0,386.0" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<rect x="872.9" y="361.5" width="34.2" height="15.0" fill="#fff"/>
+<text x="890" y="373.2" font-size="12" text-anchor="middle" fill="#1A1A1A">HTTPS</text>
+<polyline points="742,366 742,508" fill="none" stroke="#1A1A1A" stroke-width="1.2" stroke-dasharray="8 4"/>
+<polyline points="747.0,495.0 742,508 737.0,495.0" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<rect x="719.26" y="447.5" width="45.48" height="15.0" fill="#fff"/>
+<text x="742" y="459.2" font-size="12" text-anchor="middle" fill="#1A1A1A">pg_dump</text>
+<text x="40" y="588.2" font-size="12" text-anchor="start" fill="#1A1A1A" font-style="italic">Só o proxy fica exposto à internet. Nada deste desenho está no ar.</text></svg>
