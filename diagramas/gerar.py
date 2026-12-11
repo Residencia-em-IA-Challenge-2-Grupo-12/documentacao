@@ -58,14 +58,13 @@ def implantacao_cicd():
     d = Diagrama(1180, 610, "deployment", "Integração contínua e entrega")
     d.no(35, 85, 190, 230, "external", "GitHub")
     d.comp(50, 140, 160, 64, "pull request", "", "artifact"); d.comp(50, 232, 160, 64, "develop / main", "", "artifact")
-    d.no(310, 85, 520, 330, "executionEnvironment", "GitHub Actions")
-    js = [("Backend", "pytest com Postgres real,\nmigrações e lint-imports"), ("Ingestao", "pytest, ruff e build das\nimagens api, web e ingestao"),
-          ("Pesquisa", "fórmulas das métricas"), ("Frontend", "tsc e next build")]
+    d.no(310, 85, 520, 250, "executionEnvironment", "GitHub Actions")
+    js = [("Backend", "pytest com Postgres real,\nmigrações e lint-imports"), ("Ingestão", "pytest, ruff e build das\nimagens api, web e ingestao"),
+          ("Pesquisa", "métricas e harness de modelos"), ("Frontend", "mocks, tsc e next build")]
     for i, (n, s) in enumerate(js):
         d.comp(328 + (i % 2) * 248, 138 + (i // 2) * 98, 234, 84, n, s, "job")
-    d.comp(452, 340, 234, 62, "Pronto para merge", "aguarda merge", "job", True)
     d.linha([(210, 172), (310, 172)], "dep", "dispara", (272, 160))
-    d.linha([(452, 372), (262, 372), (262, 264), (210, 264)], "plano", "exigido\nno merge", (266, 335))
+    d.linha([(310, 264), (210, 264)], "dep", "libera\no merge", (262, 240))
     d.no(920, 85, 210, 130, "external", "Registry de imagens", "não existe", True)
     d.no(920, 310, 210, 250, "device", "VM com GPU", trac=True)
     d.comp(937, 360, 176, 70, "docker compose", "api, web, db", "artifact", True); d.comp(937, 445, 176, 60, "Ollama", "", "artifact", True)
@@ -73,7 +72,7 @@ def implantacao_cicd():
     d.linha([(842, 160), (920, 160)], "plano", "publica", (880, 148)); d.linha([(1025, 215), (1025, 298)], "plano", "CD", (1025, 255))
     d.no(310, 470, 520, 90, "device", "Máquina local (hoje)", "make up, make migrate e make indice, à mão")
     d.linha([(130, 315), (130, 515), (310, 515)], "dep", "git pull", (215, 515))
-    d.txt(40, 584, "Cinza tracejado: ainda não existe. Hoje só Backend e Frontend são exigidos para o merge.", 12, "start", ital=True)
+    d.txt(40, 584, "Cinza tracejado: ainda não existe. Os quatro jobs são exigidos para o merge na develop.", 12, "start", ital=True)
     return d
 
 
@@ -299,7 +298,7 @@ def atividade_branches_pr():
     d.linha([(700, 245), (700, 90), (370, 90), (370, 120)], rot="[falhou]", em=(700, 170)); d.linha([(700, 275), (700, 355)], rot="[passou]", em=(700, 298))
     d.linha([(770, y3), (815, y3)]); d.linha([(995, y3), (1069, y3)])
     d.nota(850, 85, 285, "Regra do grupo: um assunto por PR, branch\natualizada com a develop e seções Resumo,\nArquivos modificados e Testes feitos.")
-    d.nota(850, 222, 285, "A proteção exige Backend e Frontend verdes,\nbranch atualizada e conversas resolvidas, sem\nexigir aprovação de outra pessoa.", [(715, 260), (850, 254)])
+    d.nota(850, 222, 285, "A proteção exige os quatro jobs verdes,\nbranch atualizada e conversas resolvidas, sem\nexigir aprovação de outra pessoa.", [(715, 260), (850, 254)])
     return d
 
 

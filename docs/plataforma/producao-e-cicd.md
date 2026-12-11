@@ -8,7 +8,7 @@ O que o CI verifica, como a aplicação é empacotada e qual é a estratégia de
 
 ## Visão geral
 
-[![Diagrama de implantação: o pull request dispara os quatro jobs do GitHub Actions e a máquina local é atualizada à mão; o job Pronto para merge, o registro de imagens e a máquina virtual com GPU aparecem tracejados porque ainda não existem](../assets/diagramas/implantacao-cicd.png)](../assets/diagramas/implantacao-cicd.png)
+[![Diagrama de implantação: o pull request dispara os quatro jobs do GitHub Actions e a máquina local é atualizada à mão; o registro de imagens e a máquina virtual com GPU aparecem tracejados porque ainda não existem](../assets/diagramas/implantacao-cicd.png)](../assets/diagramas/implantacao-cicd.png)
 
 *Do commit à produção. Tracejado é o que ainda não existe.*
 
@@ -18,10 +18,10 @@ O [workflow](https://github.com/Residencia-em-IA-Challenge-2-Grupo-12/studybuddy
 
 | Job | O que verifica | Duração |
 | :-- | :-- | --: |
-| `Backend (FastAPI)` | aplica as migrações `rag`, `app` e `auditoria` em um Postgres 17 real; ChromaDB ausente; sintaxe e imports; `lint-imports`; testes unitários e de integração | 55 a 113 s |
-| `Ingestao (bronze)` | aplica todas as migrações; `ruff`; testes; `docker compose config`; build das imagens da ingestão, da API e da web | 84 a 100 s |
-| `Pesquisa (metricas)` | testes das fórmulas das métricas | 7 a 15 s |
-| `Frontend (Next.js)` | `npm ci`, `tsc --noEmit` e `next build` | 39 a 56 s |
+| `Backend (FastAPI)` | aplica as migrações `rag`, `app` e `auditoria` em um Postgres 17 real; ChromaDB ausente; sintaxe e imports; `lint-imports`; testes unitários e de integração; mocks da web contra os contratos da API | 55 a 113 s |
+| `Ingestão (dados e imagens Docker)` | aplica todas as migrações; `ruff`; testes; `docker compose config`; build das imagens da ingestão, da API e da web | 84 a 100 s |
+| `Pesquisa (métricas e modelos)` | os 103 testes de `pesquisa/`: fórmulas das métricas, agentes e harness de modelos | 23 a 24 s |
+| `Frontend (Next.js)` | `npm ci`, mocks em sincronia com as fixtures, `tsc --noEmit` e `next build` | 39 a 56 s |
 
 Nas 90 execuções registradas até 2026-12-11, 89 terminaram com sucesso. Nenhum job chama um LLM: os testes usam modelos falsos.
 
@@ -31,17 +31,12 @@ Nas 90 execuções registradas até 2026-12-11, 89 terminaram com sucesso. Nenhu
 | :-- | :-: | :-: |
 | `Backend (FastAPI)` | sim | sim |
 | `Frontend (Next.js)` | sim | sim |
-| `Ingestao (bronze)` | sim | **não** |
-| `Pesquisa (metricas)` | sim | **não** |
+| `Ingestão (dados e imagens Docker)` | sim | sim |
+| `Pesquisa (métricas e modelos)` | sim | sim |
 
-Quem decide isso é a proteção da branch, no GitHub, e não o `ci.yml`. A branch `chore/ci-checks-obrigatorios`, ainda não mesclada, prepara a correção:
+Vale para a `develop`, desde 2026-12-11. Até essa data, só `Backend` e `Frontend` bloqueavam o merge. A `main` ainda exige só esses dois, porque o workflow dela tem os nomes antigos; os outros entram quando ela receber a `develop`.
 
-- job novo `Pronto para merge`, que depende dos outros quatro e falha se algum não terminar em `success`;
-- `Pesquisa` passa a rodar os 103 testes da pasta, e não só parte deles;
-- `Backend` e `Frontend` passam a conferir se os mocks da web seguem os contratos da API;
-- `Ingestao (bronze)` passa a se chamar `Ingestão (dados e imagens Docker)`, e `Pesquisa (metricas)`, `Pesquisa (métricas e modelos)`.
-
-Depois do merge, a proteção passa a exigir o `Pronto para merge`. Um job futuro só precisa entrar na lista de dependências dele. A proteção identifica o check pelo nome: renomear um job exigido trava os PRs até a regra ser atualizada.
+Quem decide isso é a proteção da branch, no GitHub, e não o `ci.yml`. Ela identifica o check pelo nome do job. Ao criar ou renomear um job, é preciso atualizar a proteção: sem isso, o job novo não bloqueia o merge, e um job renomeado deixa os PRs à espera de um check que não existe mais.
 
 ### CI/CD desta documentação
 

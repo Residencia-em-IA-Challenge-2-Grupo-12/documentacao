@@ -43,10 +43,10 @@ Uma regra que o CI verifica não depende de alguém lembrar dela na revisão.
 | Nenhum módulo importa um router, exceto `app.main` | `lint-imports` | Backend |
 | Routers não importam uns aos outros | `lint-imports` | Backend |
 | `app.core` e `app.infra` não importam FastAPI nem o container de dependências | `lint-imports` | Backend |
-| ChromaDB não volta para a API nem para a ingestão | `grep` | Backend, Ingestao |
-| Migrações aplicam do zero em um Postgres 17 | `psql` com `ON_ERROR_STOP` | Backend, Ingestao |
-| Sem erro de sintaxe ou nome indefinido na ingestão | `ruff` (`E9`, `F`) | Ingestao |
-| As três imagens constroem | `docker build` e `docker compose build` | Ingestao |
+| ChromaDB não volta para a API nem para a ingestão | `grep` | Backend, Ingestão |
+| Migrações aplicam do zero em um Postgres 17 | `psql` com `ON_ERROR_STOP` | Backend, Ingestão |
+| Sem erro de sintaxe ou nome indefinido na ingestão | `ruff` (`E9`, `F`) | Ingestão |
+| As três imagens constroem | `docker build` e `docker compose build` | Ingestão |
 | Tipos do frontend corretos e build de produção | `tsc`, `next build` | Frontend |
 
 Os quatro contratos de import ficam em `api/.importlinter`. Regra nova entra como contrato novo.
@@ -87,9 +87,9 @@ Os quatro contratos de import ficam em `api/.importlinter`. Regra nova entra com
 | :-- | --: | --: |
 | API | 918 | 25 |
 | Ingestão | 171 | não registrado |
-| Pesquisa | 40 | não registrado |
+| Pesquisa | 103 | não registrado |
 
-O job `Pesquisa` roda só parte da suíte: são 103 testes no total, e a mudança que inclui todos está pronta, mas não mesclada. O que exige modelo real fica fora do CI, porque o executor do GitHub não tem GPU. Por isso, trocar um prompt ou modelo exige rodar a harness à mão e registrar o relatório. A cobertura de linhas não é medida, e o frontend não tem teste automatizado de componente nem de navegação.
+O que exige modelo real fica fora do CI, porque o executor do GitHub não tem GPU. Por isso, trocar um prompt ou modelo exige rodar a harness à mão e registrar o relatório. A cobertura de linhas não é medida, e o frontend não tem teste automatizado de componente nem de navegação.
 
 ## Dependências
 

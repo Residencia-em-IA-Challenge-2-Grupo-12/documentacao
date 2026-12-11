@@ -58,7 +58,7 @@
 <text x="860" y="119.7" font-size="12" text-anchor="start" fill="#1A1A1A">atualizada com a develop e seções Resumo,</text>
 <text x="860" y="134.7" font-size="12" text-anchor="start" fill="#1A1A1A">Arquivos modificados e Testes feitos.</text>
 <path d="M850 222h272l13 13v48h-285Zm272 0v13h13" fill="#fff" stroke="#1A1A1A" stroke-width="1.2"/>
-<text x="860" y="241.7" font-size="12" text-anchor="start" fill="#1A1A1A">A proteção exige Backend e Frontend verdes,</text>
+<text x="860" y="241.7" font-size="12" text-anchor="start" fill="#1A1A1A">A proteção exige os quatro jobs verdes,</text>
 <text x="860" y="256.7" font-size="12" text-anchor="start" fill="#1A1A1A">branch atualizada e conversas resolvidas, sem</text>
 <text x="860" y="271.7" font-size="12" text-anchor="start" fill="#1A1A1A">exigir aprovação de outra pessoa.</text>
 <polyline points="715,260 850,254" fill="none" stroke="#1A1A1A" stroke-width="1.2" stroke-dasharray="8 4"/></svg>
