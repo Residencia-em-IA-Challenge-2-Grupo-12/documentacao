@@ -280,6 +280,26 @@ def atividade_avaliacao_geracao():
     return _etapas("Avaliar a geração", ["pergunta", ("1. Busca", "bge-m3"), "trechos", ("2. Geração", "qwen3:8b"), "resposta", ("3. Avaliação", "regras em Python", "e juiz gemma3:12b")])
 
 
+def atividade_rodada_gold():
+    d = Diagrama(1250, 560, "activity", "Rodada de testes: da mensagem à comparação das três versões")
+    # entrada
+    d.inicio(45, 250); d.decisao(100, 250)
+    d.acao(230, 130, "Sintetiza a fala\nlimpa ou com ruído", 160); d.acao(425, 130, "Transcreve\ngemma4:e4b", 130); d.objeto(425, 250, "mensagem", 110)
+    d.linha([(53, 250), (85, 250)]); d.linha([(100, 235), (100, 130), (150, 130)], rot="[voz]", em=(100, 185)); d.linha([(115, 250), (370, 250)], rot="[texto]", em=(240, 237))
+    d.linha([(310, 130), (360, 130)]); d.linha([(425, 155), (425, 230)])
+    # barreira
+    d.acao(580, 250, "Guardrails\nregras e qwen3:4b", 140); d.decisao(700, 250); d.acao(700, 420, "Devolve a mensagem\nfixa da categoria", 160); d.fim(700, 515)
+    d.linha([(480, 250), (510, 250)]); d.linha([(650, 250), (685, 250)]); d.linha([(700, 265), (700, 395)], rot="[bloqueada]", em=(700, 330)); d.linha([(700, 445), (700, 504)])
+    # três versões
+    for y, t in ((110, "LLM único\nsó o qwen3:8b"), (200, "RAG\nbusca e 1 chamada"), (290, "Multiagente\nbusca, triagem e plano"), (380, "Pedido de plano\nMaestro e agentes")):
+        d.acao(880, y, t, 170); d.linha([(715, 250), (755, 250), (755, y), (795, y)])
+        d.linha([(965, y), (1010, y), (1010, 250), (1045, 250)])
+    d.acao(1115, 250, "Mede e compara", 140); d.linha([(1115, 275), (1115, 349)]); d.fim(1115, 360)
+    d.nota(1030, 80, 190, "As três versões respondem às\nmesmas 110 perguntas. O plano\né medido à parte.", [(1115, 140), (1115, 225)])
+    d.nota(60, 390, 400, "Cada chamada de modelo passa por um proxy que grava tokens e\ntempos. A GPU é amostrada a cada segundo.")
+    return d
+
+
 def atividade_jornada_web():
     d = Diagrama(1060, 270, "activity", "Jornada na web e o que cada passo produz")
     passos = [("Onboarding", "contexto: cronotipo,\nsono, refeições, agenda"), ("Check-in", "CheckIn"), ("Materiais", "Material[]"), ("Plano", "PropostaGrade e\nMensagemFinal"), ("Confirmar e\nsincronizar", "escrita na agenda")]
@@ -386,7 +406,7 @@ def sequencia_ingestao_semana2():
 TODOS = {f.__name__.replace("_", "-"): f for f in (
     contexto, implantacao_containers, implantacao_cicd, implantacao_piloto, componentes_backend, classes_schemas, classes_medalhao, pacotes_repositorio, componentes_research,
     atividade_plano, atividade_dados_indice, atividade_rag, atividade_rag_ideia,
-    atividade_avaliacao_geracao, atividade_jornada_web, atividade_porteiro, estados_plano, atividade_branches_pr,
+    atividade_avaliacao_geracao, atividade_rodada_gold, atividade_jornada_web, atividade_porteiro, estados_plano, atividade_branches_pr,
     sequencia_pergunta, sequencia_plano, sequencia_checkin, sequencia_ingestao_semana2)}
 
 

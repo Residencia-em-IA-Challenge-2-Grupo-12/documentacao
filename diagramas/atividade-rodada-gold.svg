@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1250" height="560" viewBox="0 0 1250 560" font-family="Liberation Sans, Arial, Helvetica, sans-serif"><rect width="100%" height="100%" fill="#fff"/><rect x="10" y="10" width="1230" height="540" rx="0" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
+<path d="M10 10h516.8v16.5l-13.5 13.5H10Z" fill="#fff" stroke="#1A1A1A" stroke-width="1.2"/>
+<text x="22" y="30" font-size="14" fill="#1A1A1A"><tspan font-weight="bold">activity</tspan><tspan dx="5">Rodada de testes: da mensagem à comparação das três versões</tspan></text>
+<circle cx="45" cy="250" r="8" fill="#1A1A1A"/>
+<path d="M100 235L115 250L100 265L85 250Z" fill="#fff" stroke="#1A1A1A" stroke-width="1.2"/>
+<rect x="150.0" y="105.0" width="160" height="50" rx="12" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
+<text x="230" y="126.4" font-size="13" text-anchor="middle" fill="#1A1A1A">Sintetiza a fala</text>
+<text x="230" y="142.7" font-size="13" text-anchor="middle" fill="#1A1A1A">limpa ou com ruído</text>
+<rect x="360.0" y="105.0" width="130" height="50" rx="12" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
+<text x="425" y="126.4" font-size="13" text-anchor="middle" fill="#1A1A1A">Transcreve</text>
+<text x="425" y="142.7" font-size="13" text-anchor="middle" fill="#1A1A1A">gemma4:e4b</text>
+<rect x="370.0" y="230.0" width="110" height="40" rx="0" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
+<text x="425" y="254.6" font-size="13" text-anchor="middle" fill="#1A1A1A">mensagem</text>
+<polyline points="53,250 85,250" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<polyline points="72.0,245.0 85,250 72.0,255.0" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<polyline points="100,235 100,130 150,130" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<polyline points="137.0,125.0 150,130 137.0,135.0" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<rect x="82.9" y="177.5" width="34.2" height="15.0" fill="#fff"/>
+<text x="100" y="189.2" font-size="12" text-anchor="middle" fill="#1A1A1A">[voz]</text>
+<polyline points="115,250 370,250" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<polyline points="357.0,245.0 370,250 357.0,255.0" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<rect x="217.26" y="229.5" width="45.48" height="15.0" fill="#fff"/>
+<text x="240" y="241.2" font-size="12" text-anchor="middle" fill="#1A1A1A">[texto]</text>
+<polyline points="310,130 360,130" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<polyline points="347.0,125.0 360,130 347.0,135.0" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<polyline points="425,155 425,230" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<polyline points="430.0,217.0 425,230 420.0,217.0" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<rect x="510.0" y="225.0" width="140" height="50" rx="12" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
+<text x="580" y="246.4" font-size="13" text-anchor="middle" fill="#1A1A1A">Guardrails</text>
+<text x="580" y="262.7" font-size="13" text-anchor="middle" fill="#1A1A1A">regras e qwen3:4b</text>
+<path d="M700 235L715 250L700 265L685 250Z" fill="#fff" stroke="#1A1A1A" stroke-width="1.2"/>
+<rect x="620.0" y="395.0" width="160" height="50" rx="12" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
+<text x="700" y="416.4" font-size="13" text-anchor="middle" fill="#1A1A1A">Devolve a mensagem</text>
+<text x="700" y="432.7" font-size="13" text-anchor="middle" fill="#1A1A1A">fixa da categoria</text>
+<circle cx="700" cy="515" r="11" fill="#fff" stroke="#1A1A1A" stroke-width="1.2"/><circle cx="700" cy="515" r="7" fill="#1A1A1A"/>
+<polyline points="480,250 510,250" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<polyline points="497.0,245.0 510,250 497.0,255.0" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<polyline points="650,250 685,250" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<polyline points="672.0,245.0 685,250 672.0,255.0" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<polyline points="700,265 700,395" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<polyline points="705.0,382.0 700,395 695.0,382.0" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<rect x="665.98" y="322.5" width="68.03999999999999" height="15.0" fill="#fff"/>
+<text x="700" y="334.2" font-size="12" text-anchor="middle" fill="#1A1A1A">[bloqueada]</text>
+<polyline points="700,445 700,504" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<polyline points="705.0,491.0 700,504 695.0,491.0" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<rect x="795.0" y="85.0" width="170" height="50" rx="12" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
+<text x="880" y="106.4" font-size="13" text-anchor="middle" fill="#1A1A1A">LLM único</text>
+<text x="880" y="122.7" font-size="13" text-anchor="middle" fill="#1A1A1A">só o qwen3:8b</text>
+<polyline points="715,250 755,250 755,110 795,110" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<polyline points="782.0,105.0 795,110 782.0,115.0" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<polyline points="965,110 1010,110 1010,250 1045,250" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<polyline points="1032.0,245.0 1045,250 1032.0,255.0" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<rect x="795.0" y="175.0" width="170" height="50" rx="12" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
+<text x="880" y="196.4" font-size="13" text-anchor="middle" fill="#1A1A1A">RAG</text>
+<text x="880" y="212.7" font-size="13" text-anchor="middle" fill="#1A1A1A">busca e 1 chamada</text>
+<polyline points="715,250 755,250 755,200 795,200" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<polyline points="782.0,195.0 795,200 782.0,205.0" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<polyline points="965,200 1010,200 1010,250 1045,250" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<polyline points="1032.0,245.0 1045,250 1032.0,255.0" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<rect x="795.0" y="265.0" width="170" height="50" rx="12" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
+<text x="880" y="286.4" font-size="13" text-anchor="middle" fill="#1A1A1A">Multiagente</text>
+<text x="880" y="302.7" font-size="13" text-anchor="middle" fill="#1A1A1A">busca, triagem e plano</text>
+<polyline points="715,250 755,250 755,290 795,290" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<polyline points="782.0,285.0 795,290 782.0,295.0" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<polyline points="965,290 1010,290 1010,250 1045,250" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<polyline points="1032.0,245.0 1045,250 1032.0,255.0" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<rect x="795.0" y="355.0" width="170" height="50" rx="12" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
+<text x="880" y="376.4" font-size="13" text-anchor="middle" fill="#1A1A1A">Pedido de plano</text>
+<text x="880" y="392.7" font-size="13" text-anchor="middle" fill="#1A1A1A">Maestro e agentes</text>
+<polyline points="715,250 755,250 755,380 795,380" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<polyline points="782.0,375.0 795,380 782.0,385.0" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<polyline points="965,380 1010,380 1010,250 1045,250" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<polyline points="1032.0,245.0 1045,250 1032.0,255.0" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<rect x="1045.0" y="225.0" width="140" height="50" rx="12" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
+<text x="1115" y="254.6" font-size="13" text-anchor="middle" fill="#1A1A1A">Mede e compara</text>
+<polyline points="1115,275 1115,349" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<polyline points="1120.0,336.0 1115,349 1110.0,336.0" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<circle cx="1115" cy="360" r="11" fill="#fff" stroke="#1A1A1A" stroke-width="1.2"/><circle cx="1115" cy="360" r="7" fill="#1A1A1A"/>
+<path d="M1030 80h177l13 13v48h-190Zm177 0v13h13" fill="#fff" stroke="#1A1A1A" stroke-width="1.2"/>
+<text x="1040" y="99.7" font-size="12" text-anchor="start" fill="#1A1A1A">As três versões respondem às</text>
+<text x="1040" y="114.7" font-size="12" text-anchor="start" fill="#1A1A1A">mesmas 110 perguntas. O plano</text>
+<text x="1040" y="129.7" font-size="12" text-anchor="start" fill="#1A1A1A">é medido à parte.</text>
+<polyline points="1115,140 1115,225" fill="none" stroke="#1A1A1A" stroke-width="1.2" stroke-dasharray="8 4"/>
+<path d="M60 390h387l13 13v33h-400Zm387 0v13h13" fill="#fff" stroke="#1A1A1A" stroke-width="1.2"/>
+<text x="70" y="409.7" font-size="12" text-anchor="start" fill="#1A1A1A">Cada chamada de modelo passa por um proxy que grava tokens e</text>
+<text x="70" y="424.7" font-size="12" text-anchor="start" fill="#1A1A1A">tempos. A GPU é amostrada a cada segundo.</text></svg>

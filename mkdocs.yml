@@ -83,6 +83,7 @@ nav:
           - Avaliação via API do Gemini: pesquisa/semana3/comparacao-api-gemini.md
       - Escolha de Modelos: pesquisa/escolha-de-modelos.md
       - Avaliação dos Guardrails: pesquisa/guardrails.md
+      - Rodada de Testes com a Gold: pesquisa/rodada-gold.md
       - Research:
           - Relatório Final: plataforma/research-final-report.md
           - Métricas: plataforma/research-metrics.md
