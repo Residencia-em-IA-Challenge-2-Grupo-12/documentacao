@@ -21,6 +21,7 @@ As ADRs abaixo foram escritas a partir da documentação já existente (mecanism
 | [ADR-0011](0011-medalhao-no-databricks.md) | Ingestão em arquitetura medalhão no Databricks | Aceita |
 | [ADR-0012](0012-autenticacao-e-isolamento.md) | Autenticação por sessão e isolamento por estudante | Aceita |
 | [ADR-0013](0013-arquitetura-em-camadas.md) | Arquitetura em camadas do backend, com regra de dependência verificada no CI | Proposta |
+| [ADR-0014](0014-sessao-e-agendador-do-maestro.md) | Sessão da conversa no Postgres e agendador no processo da API | Aceita |
 
 ## Status possíveis
 

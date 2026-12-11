@@ -60,7 +60,7 @@ O schema oficial são as migrações em `scripts/sql/`, aplicadas por `make migr
 | Schema | Migrações | Tabelas principais | Quem escreve |
 | :-- | :-- | :-- | :-- |
 | `rag` | `scripts/sql/rag/` | `rag.chunks` (trechos com `embedding vector(1024)`, índice HNSW por L2), `rag.publicacao_ativa` (ponteiro da versão publicada, `tau`, relatório do portão, histórico) | `make indice` e `python -m ingestao publicar` |
-| `app` | `scripts/sql/app/` | `estudantes`, `contas`, `sessoes`, `materiais`, `metas_estudo`, `checkins`, `historico_estudo`, `compromissos_fixos`, `contextos_snapshot`, `credenciais_agenda`, `planos_confirmados`, `documentos`, `documento_materiais`, `material_trechos` (pgvector dos materiais enviados) | API |
+| `app` | `scripts/sql/app/` | `estudantes`, `contas`, `sessoes`, `materiais`, `metas_estudo`, `checkins`, `historico_estudo`, `compromissos_fixos`, `contextos_snapshot`, `credenciais_agenda`, `planos_confirmados`, `maestro_sessoes`, `maestro_mensagens`, `notificacoes`, `documentos`, `documento_materiais`, `material_trechos` (pgvector dos materiais enviados) | API |
 | `auditoria` | `scripts/sql/auditoria/` | `chamadas_llm` (chamadas a LLM com dados mascarados), `parametros` (sal da pseudonimização) | API |
 | `bronze` | `scripts/sql/bronze/` | fila de candidatos, cursores, documentos brutos e execuções da ingestão | `ingestao` |
 
@@ -93,6 +93,7 @@ infraestrutura repositorio_pg.py, app/infra/              Postgres/pgvector, Oll
 | `fluxo` | Rotas da jornada: perfil, check-in, materiais, compromissos, prazos, agenda, plano, recálculo, confirmação |
 | `guardrails` | Pipeline de barreiras: injection, limite clínico e escopo por regras, depois o gatekeeper com LLM |
 | `agentes` | Maestro, Research, Analysis, Validation, Communication, contratos; Triagem e Planejador do assistente |
+| `maestro` | Sessão da conversa, classificação da mensagem no assistente, notificações e agendador do check-in matinal ([1.1], [1.4]) |
 | `assistente` | Perguntas do estudante (pipeline clássico ou de agentes), sobre os artigos ou os materiais enviados |
 | `multimodal` | Guardrails de arquivo, leitura de PDF, imagem, DOCX, PPTX e texto, extração dos materiais, revisão e confirmação |
 | `rag` | Busca no pgvector (`rag.chunks`), porteiro de distância, verificador de citações, pipeline clássico, `make indice` |
@@ -101,7 +102,7 @@ Fora dos módulos: `app/core/` (configuração, cifra, rastreio e as portas do d
 
 ## Fluxo do plano
 
-O pedido de plano (`POST /fluxo/plano`) passa pelo Maestro, que é código, sem LLM ([ADR-0010](../decisoes/0010-orquestracao-pelo-maestro.md)). O plano só vira compromisso quando o estudante confirma, e a confirmação grava apenas no StudyBuddy.
+O pedido de plano (`POST /fluxo/plano`) passa pelo Maestro, que substitui o pipeline Triagem + Planejador no planejamento. A orquestração é código ([ADR-0010](../decisoes/0010-orquestracao-pelo-maestro.md)): a ordem dos agentes, o limite do loop e o que pode ser entregue não dependem de LLM. Um modelo pequeno só classifica o texto do pedido, quando há um, e as regras assumem se ele falhar. O plano só vira compromisso quando o estudante confirma, e a confirmação grava apenas no StudyBuddy.
 
 ```mermaid
 flowchart TD
@@ -109,7 +110,8 @@ flowchart TD
     T -->|sim| G["Guardrails<br/>regras + gatekeeper"]
     T -->|não| R
     G -->|bloqueado| B(["Veredito com a<br/>resposta fixa da categoria"])
-    G -->|permitido| R["Research<br/>monta o ContextoEstudante"]
+    G -->|permitido| CL["Maestro<br/>classifica intenção e rota<br/>(LLM pequeno ou regras)"]
+    CL --> R["Research<br/>monta o ContextoEstudante"]
     R --> M["Maestro<br/>diretiva: planejar, reajustar<br/>ou reducao_danos"]
     M --> AN["Analysis<br/>propõe a PropostaGrade"]
     AN --> V["Validation<br/>CONFLITO_AGENDA, INTEGRIDADE_CIRCADIANA,<br/>SOBRECARGA"]
@@ -126,7 +128,9 @@ flowchart TD
 - Nada é escrito no Google Calendar: a integração é somente leitura ([ADR-0007](../decisoes/0007-google-calendar-somente-leitura.md)). A escrita com aprovação do estudante ([ADR-0008](../decisoes/0008-escrita-agenda-writegate.md), WriteGate) é uma proposta e não está implementada na `develop`.
 - Um plano que termina o loop reprovado volta com `aprovado = false` e uma mensagem honesta, sem LLM, com as violações; nunca é apresentado como aprovado.
 - Se o Communication falhar (Ollama fora), a mensagem sai só com a grade e a rota não cai.
-- `MAESTRO_LLM=false` desliga as três partes com LLM (gatekeeper, justificativa e abertura da mensagem) e o plano sai só com regras.
+- `MAESTRO_LLM=false` desliga todas as partes com LLM (gatekeeper, classificação do pedido, justificativa e abertura da mensagem) e o plano sai só com regras.
+- Plano pedido no meio da semana só usa o tempo que ainda falta. Ao trocar um plano já confirmado, as sessões dos dias passados ficam no plano, e o que já foi estudado é descontado.
+- O check-in manda mais que o texto: exaustão no check-in leva a `reducao_danos` mesmo que o pedido seja um plano normal.
 - O recálculo (`POST /fluxo/plano/recalcular`) usa o mesmo Maestro com a rota `reajustar` e devolve uma proposta com a lista de mudanças; nada é gravado sem confirmação.
 
 ### Sequência
@@ -150,10 +154,11 @@ sequenceDiagram
         M->>G: verificar(pedido)
         G-->>M: Veredito
         Note over M: bloqueado: devolve só o veredito
+        M->>M: classificar intenção e rota
     end
     M->>R: montar_contexto
     R-->>M: ContextoEstudante
-    Note over M: diretiva: planejar ou reducao_danos (fadiga 5/5)
+    Note over M: diretiva: planejar, reajustar ou reducao_danos (exaustão)
     M->>AN: propor(contexto, diretiva)
     AN-->>M: PropostaGrade
     loop até aprovar ou MAESTRO_MAX_REAJUSTES (3)
@@ -171,6 +176,33 @@ sequenceDiagram
     W->>A: POST /fluxo/confirmar (grava só no StudyBuddy)
 ```
 
+## Check-in matinal
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant AG as Agendador (API)
+    participant M as Maestro
+    participant DB as app.notificacoes
+    participant W as Web
+    actor E as Estudante
+    loop a cada minuto
+        AG->>AG: quem acordou agora, no próprio fuso?
+        AG->>M: evento de sistema
+        M-->>AG: DiretivaMaestro(intencao = "check-in")
+        AG->>DB: cria o aviso (um por dia)
+    end
+    W->>DB: GET /estudantes/{id}/notificacoes (pela API)
+    W-->>E: "Como você está hoje?"
+    alt responde
+        E->>W: check-in: o aviso some e o plano pode ser recalculado
+    else não responde
+        Note over E,W: o plano do dia segue como estava
+    end
+```
+
+O horário é o de acordar do perfil. O aviso sai até quatro horas depois, caso a API estivesse fora do ar, e não sai para quem já fez o check-in do dia. Ele aparece com a web aberta; não há Web Push. Decisão em [ADR-0014](../decisoes/0014-sessao-e-agendador-do-maestro.md).
+
 ## Matriz de operações dos agentes
 
 O que cada agente faz no código atual (`api/app/modules/agentes/`, `guardrails/` e `multimodal/`). "Na rota" indica se a parte é chamada pela API hoje ou só existe como módulo avaliado nas métricas.
@@ -178,7 +210,7 @@ O que cada agente faz no código atual (`api/app/modules/agentes/`, `guardrails/
 | Agente | Entradas | Processamento | Saídas | LLM |
 | :-- | :-- | :-- | :-- | :-- |
 | Guardrails (`guardrails/pipeline.py`) | texto livre do estudante (pedido do plano ou pergunta ao assistente) | da barreira mais barata para a mais cara, parando no primeiro bloqueio: injection (regex), limite clínico (regex), escopo (regex) e uma chamada ao gatekeeper para ódio, saúde e escopo; em falha do classificador, `GUARDRAILS_EM_FALHA=bloquear` (padrão) ou `liberar` | `Veredito` (`permitido`, `categoria` entre `OK`, `PROMPT_INJECTION`, `HATE_SPEECH`, `MEDICAL_ADVICE`, `OUT_OF_SCOPE`, `resposta_bloqueio` fixa); motivo interno só no log e no rastro | gatekeeper `qwen3:4b-q8_0` (reserva `phi4-mini`); `GUARDRAILS_LLM=false` deixa só as regras |
-| Maestro (`maestro.py`) | estudante, semana, pedido opcional, escalas do check-in | roda os guardrails se há texto; pede o contexto ao Research; escolhe a rota (`reducao_danos` com fadiga 5/5 ou índice de capacidade abaixo de `MAESTRO_INDICE_REDUCAO_DANOS` = 0,2; senão `planejar` ou `reajustar`); conduz o loop Analysis e Validation até `MAESTRO_MAX_REAJUSTES` = 3; pede a justificativa só se aprovado; chama o Communication ou a mensagem padrão | `DiretivaMaestro`, `ResultadoPlano` (veredito, contexto, proposta, validação, mensagem, iterações) e o `rastro` | não |
+| Maestro (`maestro.py`) | estudante, semana, pedido opcional, escalas do check-in | roda os guardrails se há texto e classifica a intenção (`intencao.py`); pede o contexto ao Research; escolhe a rota (`reducao_danos` com fadiga 5/5 ou índice de capacidade abaixo de `MAESTRO_INDICE_REDUCAO_DANOS` = 0,2; senão `planejar` ou `reajustar`); conduz o loop Analysis e Validation até `MAESTRO_MAX_REAJUSTES` = 3; pede a justificativa só se aprovado; chama o Communication ou a mensagem padrão | `DiretivaMaestro`, `ResultadoPlano` (veredito, contexto, proposta, validação, mensagem, iterações) e o `rastro` | só para classificar o texto do pedido (`OLLAMA_MAESTRO_MODEL`); regras se falhar |
 | Research (`research/`) | perfil, check-in, materiais e compromissos do repositório; `ProvedorAgenda` (Google Calendar somente leitura ou `AgendaLocal`) | expande sono e refeições sem cruzar a meia-noite; deriva picos e vales pelo cronotipo; calcula o índice de capacidade pelo check-in; deriva as janelas livres; na rota do plano, não chama LLM | `ContextoEstudante` (livres, ocupados, picos, vales, sono, refeições, materiais, check-in, `indice_capacidade`) | a curadoria de evidências (`curar_recomendacao`, `llama3.1:8b`) existe e é avaliada nas métricas, mas não é chamada pela rota do plano |
 | Analysis (`analysis/`) | `ContextoEstudante`, `DiretivaMaestro`; no reajuste, as `Violacao` | ritmo do Pomodoro pelo índice de capacidade (50/10 com energia alta, 25/5 normal, 25/10 em fadiga); prioridade por prazo (até 3 dias é urgente) e dificuldade; aloca alta carga no pico ou em horário neutro, nunca no vale, e baixa carga de preferência no vale, só antes do prazo; na redução de danos, só baixa carga, pausas de 15 min e até 3 blocos por dia; reajuste refaz só os blocos e dias apontados | `PropostaGrade` (blocos, `fora_da_grade`, `modo`, `iteracao`) | só a justificativa da técnica, depois da aprovação (`llama3.1:8b`), citando trechos da base; em falha fica a técnica padrão |
 | Validation (`validation.py`) | `PropostaGrade`, `ContextoEstudante`, opcionalmente um `ProvedorAgenda` | `CONFLITO_AGENDA` (sobreposição com ocupados), `INTEGRIDADE_CIRCADIANA` (sono, margem de higiene do sono de 60 min, refeições, vales para alta carga), `SOBRECARGA` (240 min por dia, bloco contínuo de 90 min, corte de até 30% com estresse ≥ 4 ou sono < 6 h) | `ResultadoValidacao` (`APROVADO` ou `REPROVADO` com `Violacao`: regra, dia, bloco, mensagem, `excesso_min`) | não |
@@ -215,16 +247,22 @@ sequenceDiagram
     participant T as Triagem
     participant P as Planejador
     participant RAG as pgvector
+    participant S as Sessão
     participant VF as Verificador
-    E->>A: pergunta
+    E->>A: pergunta (sessao_id)
+    A->>S: última pergunta, se esta for continuação
     A->>G: verificar(pergunta)
     A->>RAG: busca k=5 + porteiro (rag.chunks ou app.material_trechos do estudante)
     A->>T: diagnóstico (pipeline de agentes)
     A->>P: resposta com citações [Fonte: ...]
     P-->>A: texto
     A->>VF: confere as citações (regras)
+    A->>A: classifica a intenção (Maestro)
+    A->>S: guarda pergunta, resposta e intenção
     A-->>E: resposta, fontes, rastro
 ```
+
+A conversa volta quando o estudante reabre a página. Mensagem bloqueada pelos guardrails não é guardada. Pergunta sobre o que o estudante cadastrou ("quais materiais eu tenho e qual vence primeiro?") é respondida direto do banco, sem LLM.
 
 No pipeline clássico (`PIPELINE=classico`) a Triagem e o Planejador são substituídos por uma única geração com o mesmo prompt de grounding ([ADR-0005](../decisoes/0005-grounding-estrito-e-rastreabilidade.md)). O `docker-compose.yml` sobe a API com `PIPELINE=agentes`.
 
@@ -233,6 +271,7 @@ No pipeline clássico (`PIPELINE=classico`) a Triagem e o Planejador são substi
 | Onde | O quê | Apagado na exclusão da conta |
 | :-- | :-- | :-- |
 | `app.*` (repositório do estudante) | perfil, check-ins, materiais, metas, histórico, compromissos, snapshots do contexto, credencial cifrada da agenda, planos confirmados | sim |
+| `app.maestro_sessoes`, `app.maestro_mensagens`, `app.notificacoes` | conversa com o assistente, último plano aprovado e avisos de check-in | sim |
 | `app.contas`, `app.sessoes` | conta (e-mail, hash scrypt da senha, versão do termo), sessões (hash do token) | sim |
 | `app.documentos`, `app.material_trechos` | documentos enviados e trechos dos materiais com embedding | sim |
 | `auditoria.chamadas_llm` | modelo, latência, prompt e resposta mascarados | sim, pelo pseudônimo |
@@ -279,7 +318,7 @@ Entregue no épico 11 (issues [11.1], [11.2] e [11.4]).
 | Orquestração e limite do loop ([1]) | Maestro em código; no máximo `MAESTRO_MAX_REAJUSTES` = 3 reajustes; redução de danos abaixo de `MAESTRO_INDICE_REDUCAO_DANOS` = 0,2 ou com fadiga 5/5; LLM só depois da aprovação | [ADR-0010](../decisoes/0010-orquestracao-pelo-maestro.md) |
 | Limiares do Validation ([4]) | `VALIDATION_CARGA_MAX_DIARIA_MIN` = 240, `VALIDATION_BLOCO_CONTINUO_MAX_MIN` = 90, `VALIDATION_PERCENTUAL_CORTE` = 0,30, `VALIDATION_MARGEM_SONO_MIN` = 60 | `api/app/core/config.py`, [ADR-0010](../decisoes/0010-orquestracao-pelo-maestro.md) |
 | Agenda | Google Calendar somente leitura (`calendar.readonly`); sem agenda conectada, a `AgendaLocal` deriva as janelas do perfil e dos compromissos; a confirmação grava só no produto | [ADR-0007](../decisoes/0007-google-calendar-somente-leitura.md); escrita proposta em [ADR-0008](../decisoes/0008-escrita-agenda-writegate.md) |
-| Check-in matinal agendado | ainda não implementado (issue [1.4] do épico 1): hoje o check-in é feito quando o estudante abre a tela; a web pode registrar que a tela foi exibida em `POST /metricas/eventos` | [ADR-0006](../decisoes/0006-aplicacao-web-responsiva.md) (Web Push segue não implementado) |
+| Sessão e check-in matinal ([1.1], [1.4]) | conversa em `app.maestro_*`; agendador no processo da API, uma conferência por minuto e um aviso por dia; sem Web Push | [ADR-0014](../decisoes/0014-sessao-e-agendador-do-maestro.md) |
 | Multimodal ([6]) | guardrails de arquivo antes de qualquer modelo; nada entra no acervo sem confirmação do estudante; campo sem evidência no documento é descartado ou marcado para confirmação | [Contrato da jornada](contrato-jornada.md) |
 | Conta e isolamento ([8]) | sessão Bearer, consentimento versionado, exclusão total da conta | [ADR-0012](../decisoes/0012-autenticacao-e-isolamento.md) |
 | Ingestão ([7]) | medalhão no Databricks; a publicação grava uma versão nova em `rag.chunks`, passa pelo portão de regressão e troca o ponteiro `rag.publicacao_ativa`; rollback é um `UPDATE` | [ADR-0011](../decisoes/0011-medalhao-no-databricks.md), [Ingestão](ingestao.md) |
