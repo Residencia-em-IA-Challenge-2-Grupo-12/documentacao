@@ -1,6 +1,6 @@
 # ADR-0013: Arquitetura em camadas do backend
 
-- **Status:** Proposta (em revisão na branch `refactor/arquitetura-camadas` do repositório studybuddy)
+- **Status:** Aceita (na `develop` do repositório studybuddy, com os contratos verificados no CI)
 - **Origem:** [ADR-0010](0010-orquestracao-pelo-maestro.md), [ADR-0012](0012-autenticacao-e-isolamento.md); `AGENTS.md` e `api/README.md` do repositório studybuddy
 
 ## Contexto
