@@ -38,15 +38,16 @@ O **Docling** superou o GROBID nos critérios de maior impacto para o RAG (**mai
 
 A chave única de documento (`doc_id`) nas três camadas é `content_sha256` (hash SHA-256 do PDF original):
 
-```text
-studybuddy.bronze.documentos_brutos (+ Volume /Volumes/studybuddy/bronze/pdfs/<2chars>/<content_sha256>.pdf)
-    │  portão bronze → silver (deduplicação, Docling, limpeza científica, metadados, idioma, licença)
-    ▼
-studybuddy.silver.documentos  ──  studybuddy.silver.secoes (pagina, secao_id, titulo_secao, versao_extrator)
-    │  portão silver → gold (qualidade textual, segmentação, duplicação, linhagem, manifesto)
-    ▼
-studybuddy.gold.chunks (chunk_id, versao_publicacao, versao_chunker)  ──  studybuddy.gold.manifestos
-```
+[![Diagrama de classes com as tabelas de bronze, silver e gold no Databricks e os dois portões entre as camadas](../assets/diagramas/classes-medalhao.png)](../assets/diagramas/classes-medalhao.png)
+
+*Tabelas de cada camada e os portões entre elas.*
+
+| Portão | O que confere |
+| :-- | :-- |
+| bronze → silver | deduplicação, extração com Docling, limpeza científica, metadados, idioma e licença |
+| silver → gold | qualidade textual, segmentação, duplicação, linhagem e manifesto |
+
+O PDF fica em `/Volumes/studybuddy/bronze/pdfs/<2chars>/<content_sha256>.pdf`.
 
 Qualquer chunk publicado na camada Ouro pode ser rastreado até a seção/página na Prata (`secao_id`, `pagina`) e até o arquivo PDF bruto e a licença original na Bronze (`content_sha256`, `caminho_volume`, `licenca`).
 

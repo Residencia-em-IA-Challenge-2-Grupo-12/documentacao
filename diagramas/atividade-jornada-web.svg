@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="270" viewBox="0 0 1060 270" font-family="Liberation Sans, Arial, Helvetica, sans-serif"><rect width="100%" height="100%" fill="#fff"/><rect x="10" y="10" width="1040" height="250" rx="0" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
+<path d="M10 10h380.0v16.5l-13.5 13.5H10Z" fill="#fff" stroke="#1A1A1A" stroke-width="1.2"/>
+<text x="22" y="30" font-size="14" fill="#1A1A1A"><tspan font-weight="bold">activity</tspan><tspan dx="5">Jornada na web e o que cada passo produz</tspan></text>
+<circle cx="45" cy="100" r="8" fill="#1A1A1A"/>
+<rect x="85.0" y="75.0" width="130" height="50" rx="12" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
+<text x="150" y="104.5" font-size="13" text-anchor="middle" fill="#1A1A1A">Onboarding</text>
+<rect x="67.5" y="182.0" width="165" height="46" rx="0" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
+<text x="150" y="201.4" font-size="13" text-anchor="middle" fill="#1A1A1A">contexto: cronotipo,</text>
+<text x="150" y="217.7" font-size="13" text-anchor="middle" fill="#1A1A1A">sono, refeições, agenda</text>
+<polyline points="150,125 150,182" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<polyline points="155.0,169.0 150,182 145.0,169.0" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<polyline points="53,100 85,100" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<polyline points="72.0,95.0 85,100 72.0,105.0" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<rect x="275.0" y="75.0" width="130" height="50" rx="12" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
+<text x="340" y="104.5" font-size="13" text-anchor="middle" fill="#1A1A1A">Check-in</text>
+<rect x="257.5" y="182.0" width="165" height="46" rx="0" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
+<text x="340" y="209.6" font-size="13" text-anchor="middle" fill="#1A1A1A">CheckIn</text>
+<polyline points="340,125 340,182" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<polyline points="345.0,169.0 340,182 335.0,169.0" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<polyline points="215,100 275,100" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<polyline points="262.0,95.0 275,100 262.0,105.0" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<rect x="465.0" y="75.0" width="130" height="50" rx="12" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
+<text x="530" y="104.5" font-size="13" text-anchor="middle" fill="#1A1A1A">Materiais</text>
+<rect x="447.5" y="182.0" width="165" height="46" rx="0" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
+<text x="530" y="209.6" font-size="13" text-anchor="middle" fill="#1A1A1A">Material[]</text>
+<polyline points="530,125 530,182" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<polyline points="535.0,169.0 530,182 525.0,169.0" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<polyline points="405,100 465,100" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<polyline points="452.0,95.0 465,100 452.0,105.0" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<rect x="655.0" y="75.0" width="130" height="50" rx="12" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
+<text x="720" y="104.5" font-size="13" text-anchor="middle" fill="#1A1A1A">Plano</text>
+<rect x="637.5" y="182.0" width="165" height="46" rx="0" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
+<text x="720" y="201.4" font-size="13" text-anchor="middle" fill="#1A1A1A">PropostaGrade e</text>
+<text x="720" y="217.7" font-size="13" text-anchor="middle" fill="#1A1A1A">MensagemFinal</text>
+<polyline points="720,125 720,182" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<polyline points="725.0,169.0 720,182 715.0,169.0" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<polyline points="595,100 655,100" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<polyline points="642.0,95.0 655,100 642.0,105.0" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<rect x="845.0" y="75.0" width="130" height="50" rx="12" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
+<text x="910" y="96.4" font-size="13" text-anchor="middle" fill="#1A1A1A">Confirmar e</text>
+<text x="910" y="112.7" font-size="13" text-anchor="middle" fill="#1A1A1A">sincronizar</text>
+<rect x="827.5" y="182.0" width="165" height="46" rx="0" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
+<text x="910" y="209.6" font-size="13" text-anchor="middle" fill="#1A1A1A">escrita na agenda</text>
+<polyline points="910,125 910,182" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<polyline points="915.0,169.0 910,182 905.0,169.0" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<polyline points="785,100 845,100" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<polyline points="832.0,95.0 845,100 832.0,105.0" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<polyline points="975,100 1009,100" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<polyline points="996.0,95.0 1009,100 996.0,105.0" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<circle cx="1020" cy="100" r="11" fill="#fff" stroke="#1A1A1A" stroke-width="1.2"/><circle cx="1020" cy="100" r="7" fill="#1A1A1A"/></svg>

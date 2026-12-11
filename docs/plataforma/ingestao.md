@@ -7,19 +7,17 @@ Como a base de artigos do StudyBuddy é coletada, filtrada, guardada e publicada
 
 ## Visão geral
 
-```text
-APIs (Europe PMC, OpenAlex, DOAJ, Semantic Scholar; Unpaywall para achar o PDF)
-   │  busca por tema → nota de relevância (bge-m3) → fila local (Postgres: bronze.candidatos)
-   ▼
-download e validação (PDF real, licença CC, SHA-256)          ← repositório da plataforma
-   │  python -m ingestao sincronizar
-   ▼
-studybuddy.bronze  (Volume pdfs + tabela documentos_brutos)
-   ▼  job studybuddy_medalhao_silver_gold (todo dia às 03:00)  ← notebooks no Databricks
-studybuddy.silver → studybuddy.gold (chunks + manifestos)
-   ▼  python -m ingestao publicar (portão de regressão)        ← repositório da plataforma
-base científica da API (Postgres + pgvector: rag.chunks e o ponteiro rag.publicacao_ativa)
-```
+[![Diagrama de atividade em três raias: a ingestão busca e baixa os artigos, o Databricks processa bronze, prata e ouro, e a publicação passa pelo portão de regressão antes de trocar o ponteiro](../assets/diagramas/atividade-dados-indice.png)](../assets/diagramas/atividade-dados-indice.png)
+
+*Da busca do artigo até a base que a API consulta.*
+
+| Etapa | Onde roda | O que faz |
+| :-- | :-- | :-- |
+| Busca | repositório da plataforma | busca por tema, nota de relevância (`bge-m3`) e fila em `bronze.candidatos` no Postgres; o Unpaywall ajuda a achar o PDF |
+| Download e validação | repositório da plataforma | confere PDF real, licença CC e SHA-256 |
+| `python -m ingestao sincronizar` | repositório da plataforma | envia para `studybuddy.bronze` (Volume `pdfs` e tabela `documentos_brutos`) |
+| Job `studybuddy_medalhao_silver_gold` | notebooks no Databricks, todo dia às 03:00 | gera `studybuddy.silver` e `studybuddy.gold` (chunks e manifestos) |
+| `python -m ingestao publicar` | repositório da plataforma | passa pelo portão de regressão e grava `rag.chunks` e o ponteiro `rag.publicacao_ativa` |
 
 O repositório da plataforma cuida só da bronze, da conexão com o Databricks e do consumo da ouro. A API nunca consulta o Databricks para responder uma pergunta: ela lê a versão publicada no schema `rag` do Postgres.
 

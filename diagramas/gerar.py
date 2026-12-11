@@ -78,18 +78,36 @@ def implantacao_cicd():
 
 
 def componentes_backend():
-    d = Diagrama(1040, 500, "cmp", "Camadas do backend (api/app)")
-    d.comp(50, 110, 220, 80, "Apresentação", "router.py e schemas HTTP"); d.comp(400, 110, 220, 80, "Aplicação", "service.py (casos de uso)")
-    d.comp(760, 110, 220, 80, "Composição", "dependencias.py"); d.comp(400, 310, 220, 90, "Domínio", "agentes, guardrails,\ncontratos e regras")
-    d.comp(760, 310, 220, 90, "Infraestrutura", "repositorio_pg, app/infra\n(Ollama, Google, auditoria)")
-    d.linha([(270, 150), (400, 150)], "dep", "«use»", (335, 138)); d.linha([(510, 190), (510, 310)], "dep", "«use»", (510, 245))
-    d.linha([(160, 110), (160, 78), (870, 78), (870, 110)], "dep", "Depends()", (510, 78)); d.linha([(870, 190), (870, 310)], "dep", "«create»", (870, 245))
-    # bola e soquete: a infraestrutura fornece a interface que o domínio exige
-    d.linha([(620, 355), (678, 355)], "assoc"); d.linha([(698, 355), (760, 355)], "assoc")
-    d.s.append('<path d="M691 344a12 12 0 1 0 0 22" fill="none" stroke="#1A1A1A" stroke-width="1.2"/><circle cx="693" cy="355" r="6" fill="#fff" stroke="#1A1A1A" stroke-width="1.2"/>')
-    d.txt(690, 327, "Protocol", 12); d.txt(690, 392, "RepositorioEstudante,\nProvedorAgenda...", 12)
-    d.nota(50, 310, 250, "O domínio não importa fastapi,\npsycopg nem app.infra. O lint-imports\nconfere isso no CI (4 contratos).", [(300, 345), (400, 345)])
-    d.txt(40, 462, "main.py monta os routers. Só dependencias.py escolhe a implementação concreta: Postgres, memória ou dublê de teste.", 12, "start", ital=True)
+    d = Diagrama(1100, 690, "pkg", "Camadas do backend (api/app)")
+    camadas = [("Apresentação", ["router.py", "schemas HTTP", "middlewares"], "recebe HTTP, valida, chama o service e traduz erro em status"),
+               ("Aplicação", ["service.py"], "casos de uso: orquestra domínio e repositórios"),
+               ("Domínio", ["agentes", "guardrails", "contratos e regras"], "regras puras: não conhece HTTP, banco, LLM nem Google"),
+               ("Infraestrutura", ["repositorio_pg.py", "app/infra"], "Postgres/pgvector, Ollama, Google Agenda, MLflow e cifra")]
+    for k, (nome, partes, papel) in enumerate(camadas):
+        y = 65 + k * 148
+        d.pacote(50, y, 610, 104, nome); d.txt(355, y + 86, papel, 12)
+        x0 = 355 - (len(partes) * 190 - 15) / 2
+        for n, parte in enumerate(partes):
+            d.ret(x0 + n * 190, y + 34, 175, 32); d.txt(x0 + n * 190 + 87.5, y + 50, parte, bold=True)
+    d.linha([(355, 169), (355, 235)], "dep", "«use»", (355, 196)); d.linha([(355, 317), (355, 383)], "dep", "«use»", (355, 344))
+    d.linha([(355, 531), (355, 465)], "real"); d.txt(372, 488, "implementa as interfaces do domínio", 12, "start")
+    d.comp(790, 213, 250, 104, "dependencias.py", "único lugar que escolhe\na implementação concreta")
+    d.pacote(790, 361, 250, 104, "Portas (app/core)", "modelos_llm.py\nbusca_cientifica.py")
+    d.linha([(660, 127), (915, 127), (915, 213)], "dep", "Depends()", (790, 115)); d.linha([(660, 425), (790, 425)], "dep", "«use»", (722, 413))
+    d.linha([(1040, 265), (1065, 265), (1065, 565), (660, 565)], "dep", "«create»", (930, 565)); d.linha([(985, 317), (985, 383)], "dep", "liga às portas", (985, 344))
+    d.txt(40, 655, "O lint-imports confere no CI que o domínio não importa fastapi, psycopg nem app.infra.", 12, "start", ital=True)
+    return d
+
+
+def classes_medalhao():
+    d = Diagrama(1180, 400, "class", "Medalhão no Databricks (catálogo studybuddy)")
+    for x, n in ((40, "bronze"), (440, "silver"), (840, "gold")):
+        d.pacote(x, 65, 300, 270, n)
+    d.comp(65, 105, 250, 70, "pdfs", "um arquivo por content_sha256", "volume"); d.tabela(65, 195, 250, "documentos_brutos", ["content_sha256 «PK»", "fonte, doi, licenca", "caminho_volume"])
+    d.tabela(465, 100, 250, "documentos", ["content_sha256 «PK»", "idioma, status_portao"]); d.tabela(465, 210, 250, "secoes", ["secao_id, content_sha256", "pagina, titulo_secao", "versao_extrator"])
+    d.tabela(865, 110, 250, "chunks", ["chunk_id", "versao_publicacao", "versao_chunker"]); d.tabela(865, 250, 250, "manifestos")
+    d.linha([(590, 180), (590, 210)], "comp"); d.linha([(340, 200), (440, 200)], "dep", "portão", (385, 188)); d.linha([(740, 200), (840, 200)], "dep", "portão", (785, 188))
+    d.txt(40, 362, "Cada chunk volta à seção e à página na prata e ao PDF original e à licença na bronze, pelo content_sha256.", 12, "start", ital=True)
     return d
 
 
@@ -220,6 +238,43 @@ def atividade_porteiro():
     return d
 
 
+def _etapas(nome, passos, w=None):
+    """Sequência simples: objetos (texto) e ações (texto, detalhe) ligados por setas."""
+    x, pos = 40, []
+    for p in passos:
+        larg = 175 if isinstance(p, tuple) else 110
+        pos.append((x + larg / 2, larg, p)); x += larg + 38
+    d = Diagrama(round(x - 38 + 40), 175, "activity", nome)
+    for k, (cx, larg, p) in enumerate(pos):
+        if isinstance(p, tuple):
+            d.acao(cx, 105, "\n".join(p), larg, 64)
+        else:
+            d.objeto(cx, 105, p, larg)
+        if k:
+            d.linha([(pos[k - 1][0] + pos[k - 1][1] / 2, 105), (cx - larg / 2, 105)])
+    return d
+
+
+def atividade_rag_ideia():
+    return _etapas("A ideia do RAG", ["pergunta", ("1. Recuperação", "busca no banco vetorial"), "trechos", ("2. Geração", "o LLM lê os trechos", "e escreve a resposta"), "resposta\ne fonte"])
+
+
+def atividade_avaliacao_geracao():
+    return _etapas("Avaliar a geração", ["pergunta", ("1. Busca", "bge-m3"), "trechos", ("2. Geração", "qwen3:8b"), "resposta", ("3. Avaliação", "regras em Python", "e juiz gemma3:12b")])
+
+
+def atividade_jornada_web():
+    d = Diagrama(1060, 270, "activity", "Jornada na web e o que cada passo produz")
+    passos = [("Onboarding", "contexto: cronotipo,\nsono, refeições, agenda"), ("Check-in", "CheckIn"), ("Materiais", "Material[]"), ("Plano", "PropostaGrade e\nMensagemFinal"), ("Confirmar e\nsincronizar", "escrita na agenda")]
+    d.inicio(45, 100)
+    for k, (a, o) in enumerate(passos):
+        x = 150 + k * 190
+        d.acao(x, 100, a, 130); d.objeto(x, 205, o, 165, 46); d.linha([(x, 125), (x, 182)])
+        d.linha([(x - 125 if k else 53, 100), (x - 65, 100)])
+    d.linha([(975, 100), (1009, 100)]); d.fim(1020, 100)
+    return d
+
+
 def estados_plano():
     d = Diagrama(1120, 500, "stm", "Plano da semana")
     d.inicio(50, 250); d.decisao(105, 250); d.estado(175, 222, 160, 56, "Proposto", "ainda não gravado"); d.estado(175, 90, 160, 56, "Reprovado", "explica o que impediu")
@@ -312,8 +367,9 @@ def sequencia_ingestao_semana2():
 
 
 TODOS = {f.__name__.replace("_", "-"): f for f in (
-    contexto, implantacao_containers, implantacao_cicd, componentes_backend, classes_schemas, pacotes_repositorio, componentes_research,
-    atividade_plano, atividade_dados_indice, atividade_rag, atividade_porteiro, estados_plano, atividade_branches_pr,
+    contexto, implantacao_containers, implantacao_cicd, componentes_backend, classes_schemas, classes_medalhao, pacotes_repositorio, componentes_research,
+    atividade_plano, atividade_dados_indice, atividade_rag, atividade_rag_ideia,
+    atividade_avaliacao_geracao, atividade_jornada_web, atividade_porteiro, estados_plano, atividade_branches_pr,
     sequencia_pergunta, sequencia_plano, sequencia_checkin, sequencia_ingestao_semana2)}
 
 

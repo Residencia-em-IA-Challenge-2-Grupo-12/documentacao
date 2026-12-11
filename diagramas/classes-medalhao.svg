@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="400" viewBox="0 0 1180 400" font-family="Liberation Sans, Arial, Helvetica, sans-serif"><rect width="100%" height="100%" fill="#fff"/><rect x="10" y="10" width="1160" height="380" rx="0" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
+<path d="M10 10h384.8v16.5l-13.5 13.5H10Z" fill="#fff" stroke="#1A1A1A" stroke-width="1.2"/>
+<text x="22" y="30" font-size="14" fill="#1A1A1A"><tspan font-weight="bold">class</tspan><tspan dx="5">Medalhão no Databricks (catálogo studybuddy)</tspan></text>
+<rect x="40" y="65" width="67.6" height="22" rx="0" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
+<rect x="40" y="87" width="300" height="248" rx="0" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
+<text x="50" y="80.5" font-size="13" text-anchor="start" fill="#1A1A1A" font-weight="bold">bronze</text>
+<rect x="440" y="65" width="67.6" height="22" rx="0" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
+<rect x="440" y="87" width="300" height="248" rx="0" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
+<text x="450" y="80.5" font-size="13" text-anchor="start" fill="#1A1A1A" font-weight="bold">silver</text>
+<rect x="840" y="65" width="52.4" height="22" rx="0" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
+<rect x="840" y="87" width="300" height="248" rx="0" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
+<text x="850" y="80.5" font-size="13" text-anchor="start" fill="#1A1A1A" font-weight="bold">gold</text>
+<rect x="65" y="105" width="250" height="70" rx="0" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
+<text x="190.0" y="128.7" font-size="12" text-anchor="middle" fill="#1A1A1A">«volume»</text>
+<text x="190.0" y="145.1" font-size="13" text-anchor="middle" fill="#1A1A1A" font-weight="bold">pdfs</text>
+<text x="190.0" y="162.2" font-size="12" text-anchor="middle" fill="#1A1A1A">um arquivo por content_sha256</text>
+<rect x="65" y="195" width="250" height="96" rx="0" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
+<polyline points="65,233 315,233" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<text x="190.0" y="210.8" font-size="11" text-anchor="middle" fill="#1A1A1A">«table»</text>
+<text x="190.0" y="226.2" font-size="12" text-anchor="middle" fill="#1A1A1A" font-weight="bold">documentos_brutos</text>
+<text x="73" y="250.2" font-size="12" text-anchor="start" fill="#1A1A1A">content_sha256 «PK»</text>
+<text x="73" y="266.2" font-size="12" text-anchor="start" fill="#1A1A1A">fonte, doi, licenca</text>
+<text x="73" y="282.2" font-size="12" text-anchor="start" fill="#1A1A1A">caminho_volume</text>
+<rect x="465" y="100" width="250" height="80" rx="0" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
+<polyline points="465,138 715,138" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<text x="590.0" y="115.8" font-size="11" text-anchor="middle" fill="#1A1A1A">«table»</text>
+<text x="590.0" y="131.2" font-size="12" text-anchor="middle" fill="#1A1A1A" font-weight="bold">documentos</text>
+<text x="473" y="155.2" font-size="12" text-anchor="start" fill="#1A1A1A">content_sha256 «PK»</text>
+<text x="473" y="171.2" font-size="12" text-anchor="start" fill="#1A1A1A">idioma, status_portao</text>
+<rect x="465" y="210" width="250" height="96" rx="0" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
+<polyline points="465,248 715,248" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<text x="590.0" y="225.8" font-size="11" text-anchor="middle" fill="#1A1A1A">«table»</text>
+<text x="590.0" y="241.2" font-size="12" text-anchor="middle" fill="#1A1A1A" font-weight="bold">secoes</text>
+<text x="473" y="265.2" font-size="12" text-anchor="start" fill="#1A1A1A">secao_id, content_sha256</text>
+<text x="473" y="281.2" font-size="12" text-anchor="start" fill="#1A1A1A">pagina, titulo_secao</text>
+<text x="473" y="297.2" font-size="12" text-anchor="start" fill="#1A1A1A">versao_extrator</text>
+<rect x="865" y="110" width="250" height="96" rx="0" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
+<polyline points="865,148 1115,148" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<text x="990.0" y="125.8" font-size="11" text-anchor="middle" fill="#1A1A1A">«table»</text>
+<text x="990.0" y="141.2" font-size="12" text-anchor="middle" fill="#1A1A1A" font-weight="bold">chunks</text>
+<text x="873" y="165.2" font-size="12" text-anchor="start" fill="#1A1A1A">chunk_id</text>
+<text x="873" y="181.2" font-size="12" text-anchor="start" fill="#1A1A1A">versao_publicacao</text>
+<text x="873" y="197.2" font-size="12" text-anchor="start" fill="#1A1A1A">versao_chunker</text>
+<rect x="865" y="250" width="250" height="28" rx="0" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
+<text x="990.0" y="268.2" font-size="12" text-anchor="middle" fill="#1A1A1A" font-weight="bold">manifestos</text>
+<polyline points="590,180 590,210" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<path d="M590 180L595.0 189.0L590.0 198.0L585.0 189.0Z" fill="#1A1A1A"/>
+<polyline points="340,200 440,200" fill="none" stroke="#1A1A1A" stroke-width="1.2" stroke-dasharray="8 4"/>
+<polyline points="427.0,195.0 440,200 427.0,205.0" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<rect x="365.08" y="180.5" width="39.839999999999996" height="15.0" fill="#fff"/>
+<text x="385" y="192.2" font-size="12" text-anchor="middle" fill="#1A1A1A">portão</text>
+<polyline points="740,200 840,200" fill="none" stroke="#1A1A1A" stroke-width="1.2" stroke-dasharray="8 4"/>
+<polyline points="827.0,195.0 840,200 827.0,205.0" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<rect x="765.08" y="180.5" width="39.839999999999996" height="15.0" fill="#fff"/>
+<text x="785" y="192.2" font-size="12" text-anchor="middle" fill="#1A1A1A">portão</text>
+<text x="40" y="366.2" font-size="12" text-anchor="start" fill="#1A1A1A" font-style="italic">Cada chunk volta à seção e à página na prata e ao PDF original e à licença na bronze, pelo content_sha256.</text></svg>

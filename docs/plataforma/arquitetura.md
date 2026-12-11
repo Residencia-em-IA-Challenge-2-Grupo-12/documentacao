@@ -49,21 +49,18 @@ Sem `DATABASE_URL`, a API sobe com repositórios em memória. Isso serve só par
 
 ## Camadas do backend
 
-[![Diagrama de componentes das camadas: apresentação usa aplicação, que usa o domínio; a infraestrutura fornece as interfaces que o domínio exige](../assets/diagramas/componentes-backend.png)](../assets/diagramas/componentes-backend.png)
+[![Diagrama de pacotes com as quatro camadas do backend: apresentação usa aplicação, que usa o domínio; a infraestrutura implementa as interfaces do domínio e dependencias.py liga as portas às implementações](../assets/diagramas/componentes-backend.png)](../assets/diagramas/componentes-backend.png)
 
 *Camadas do backend ([ADR-0013](../decisoes/0013-arquitetura-em-camadas.md)).*
 
 O backend (`api/app`) é organizado em camadas, por módulo de negócio. As regras e o estudo que levou a elas estão na [ADR-0013](../decisoes/0013-arquitetura-em-camadas.md), no `AGENTS.md` (seção "Arquitetura do backend") e no `api/README.md` do repositório da plataforma.
 
-```text
-apresentação   router.py, schemas HTTP, middlewares       recebe HTTP, valida, chama o service, traduz erro em status
-     ↓
-aplicação      service.py                                 casos de uso: orquestra domínio e repositórios
-     ↓
-domínio        agentes/, contratos, regras, validation    regras puras; não conhece HTTP, banco, LLM nem Google
-     ↑ (implementa as interfaces do domínio)
-infraestrutura repositorio_pg.py, app/infra/              Postgres/pgvector, Ollama, Google Agenda, MLflow, cifra
-```
+| Camada | Onde fica | Responsabilidade |
+| :-- | :-- | :-- |
+| Apresentação | `router.py`, schemas HTTP, middlewares | recebe HTTP, valida, chama o service e traduz erro em status |
+| Aplicação | `service.py` | casos de uso: orquestra domínio e repositórios |
+| Domínio | `agentes/`, `guardrails/`, contratos, regras, `validation` | regras puras; não conhece HTTP, banco, LLM nem Google |
+| Infraestrutura | `repositorio_pg.py`, `app/infra/` | Postgres/pgvector, Ollama, Google Agenda, MLflow e cifra |
 
 - A dependência só aponta para baixo. O domínio pede o LLM e a busca às portas de `app/core/` (`modelos_llm.py`, `busca_cientifica.py`); quem liga essas portas ao Ollama e ao pgvector é `app/dependencias.py`, o único lugar que escolhe implementações concretas.
 - Os repositórios têm uma versão Postgres (`repositorio_pg.py`) e uma em memória (`repositorio_memoria.py`), com o mesmo teste de contrato.

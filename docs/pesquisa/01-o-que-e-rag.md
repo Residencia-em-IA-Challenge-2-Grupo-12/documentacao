@@ -12,11 +12,9 @@ Um LLM sabe muita coisa, mas:
 
 **RAG** significa *Retrieval-Augmented Generation*, ou "geração aumentada por recuperação". Em vez de perguntar direto ao LLM, primeiro **buscamos** os trechos relevantes nos nossos documentos e entregamos esses trechos junto com a pergunta. O LLM passa a responder **com base no que recebeu**, como numa prova com consulta.
 
-```text
-pergunta ──► [1] RECUPERAÇÃO ──► trechos ──► [2] GERAÇÃO (LLM) ──► resposta + fonte
-             busca no banco                  o LLM lê os trechos
-             vetorial                        e escreve a resposta
-```
+[![Diagrama de atividade: a pergunta passa pela recuperação no banco vetorial, que entrega trechos à geração pelo LLM, que devolve resposta e fonte](../assets/diagramas/atividade-rag-ideia.png)](../assets/diagramas/atividade-rag-ideia.png)
+
+*Os dois passos do RAG.*
 
 ## As peças
 

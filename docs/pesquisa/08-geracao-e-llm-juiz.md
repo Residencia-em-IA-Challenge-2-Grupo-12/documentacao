@@ -2,11 +2,9 @@
 
 A camada de busca responde se **os trechos certos chegaram ao LLM**. A camada de geração responde se **o LLM usou bem o que recebeu**: ele se manteve fiel aos trechos? cobriu o que a pergunta pedia? citou a fonte certa? recusou quando não havia resposta?
 
-```text
-pergunta ──► [1] BUSCA ──► trechos ──► [2] GERAÇÃO ──► resposta ──► [3] AVALIAÇÃO
-             bge-m3                    qwen3:8b                     regras (Python)
-                                                                    + juiz (gemma3:12b)
-```
+[![Diagrama de atividade: busca com bge-m3, geração com qwen3:8b e avaliação por regras em Python e pelo juiz gemma3:12b](../assets/diagramas/atividade-avaliacao-geracao.png)](../assets/diagramas/atividade-avaliacao-geracao.png)
+
+*O que entra e sai de cada etapa avaliada.*
 
 ## Configuração
 

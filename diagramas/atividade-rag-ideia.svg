@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="912" height="175" viewBox="0 0 912 175" font-family="Liberation Sans, Arial, Helvetica, sans-serif"><rect width="100%" height="100%" fill="#fff"/><rect x="10" y="10" width="892" height="155" rx="0" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
+<path d="M10 10h192.8v16.5l-13.5 13.5H10Z" fill="#fff" stroke="#1A1A1A" stroke-width="1.2"/>
+<text x="22" y="30" font-size="14" fill="#1A1A1A"><tspan font-weight="bold">activity</tspan><tspan dx="5">A ideia do RAG</tspan></text>
+<rect x="40.0" y="85.0" width="110" height="40" rx="0" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
+<text x="95.0" y="109.5" font-size="13" text-anchor="middle" fill="#1A1A1A">pergunta</text>
+<rect x="188.0" y="73.0" width="175" height="64" rx="12" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
+<text x="275.5" y="101.4" font-size="13" text-anchor="middle" fill="#1A1A1A">1. Recuperação</text>
+<text x="275.5" y="117.7" font-size="13" text-anchor="middle" fill="#1A1A1A">busca no banco vetorial</text>
+<polyline points="150.0,105 188.0,105" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<polyline points="175.0,100.0 188.0,105 175.0,110.0" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<rect x="401.0" y="85.0" width="110" height="40" rx="0" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
+<text x="456.0" y="109.5" font-size="13" text-anchor="middle" fill="#1A1A1A">trechos</text>
+<polyline points="363.0,105 401.0,105" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<polyline points="388.0,100.0 401.0,105 388.0,110.0" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<rect x="549.0" y="73.0" width="175" height="64" rx="12" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
+<text x="636.5" y="93.3" font-size="13" text-anchor="middle" fill="#1A1A1A">2. Geração</text>
+<text x="636.5" y="109.5" font-size="13" text-anchor="middle" fill="#1A1A1A">o LLM lê os trechos</text>
+<text x="636.5" y="125.8" font-size="13" text-anchor="middle" fill="#1A1A1A">e escreve a resposta</text>
+<polyline points="511.0,105 549.0,105" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<polyline points="536.0,100.0 549.0,105 536.0,110.0" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<rect x="762.0" y="85.0" width="110" height="40" rx="0" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
+<text x="817.0" y="101.4" font-size="13" text-anchor="middle" fill="#1A1A1A">resposta</text>
+<text x="817.0" y="117.7" font-size="13" text-anchor="middle" fill="#1A1A1A">e fonte</text>
+<polyline points="724.0,105 762.0,105" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<polyline points="749.0,100.0 762.0,105 749.0,110.0" fill="none" stroke="#1A1A1A" stroke-width="1.2"/></svg>

@@ -40,15 +40,16 @@ No StudyBuddy, o "Model" junta coisas muito diferentes: agentes com LLM, Postgre
 
 Quatro camadas, com a dependência apontando só para baixo:
 
-```text
-apresentação   router.py, schemas HTTP, middlewares       recebe HTTP, valida, chama o service, traduz erro em status
-     ↓
-aplicação      service.py                                 casos de uso: orquestra domínio e repositórios
-     ↓
-domínio        agentes/, guardrails/, estudante/modelos   regras puras; não conhece HTTP, banco, LLM nem Google
-     ↑ (implementa as interfaces do domínio)
-infraestrutura repositorio_pg.py, app/infra/              Postgres/pgvector, Ollama, Google Agenda, MLflow
-```
+[![Diagrama de pacotes com as quatro camadas do backend: apresentação usa aplicação, que usa o domínio; a infraestrutura implementa as interfaces do domínio e dependencias.py liga as portas às implementações](../assets/diagramas/componentes-backend.png)](../assets/diagramas/componentes-backend.png)
+
+*As quatro camadas, as portas e a composição.*
+
+| Camada | Onde fica | Responsabilidade |
+| :-- | :-- | :-- |
+| Apresentação | `router.py`, schemas HTTP, middlewares | recebe HTTP, valida, chama o service e traduz erro em status |
+| Aplicação | `service.py` | casos de uso: orquestra domínio e repositórios |
+| Domínio | `agentes/`, `guardrails/`, `estudante/modelos` | regras puras; não conhece HTTP, banco, LLM nem Google |
+| Infraestrutura | `repositorio_pg.py`, `app/infra/` | Postgres/pgvector, Ollama, Google Agenda, MLflow |
 
 **Regras:**
 

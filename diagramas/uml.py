@@ -41,9 +41,9 @@ class Diagrama:
 
     def linha(self, pts, tipo="fluxo", rot=None, em=None, anc="middle"):
         """fluxo: seta aberta; dep: tracejada com seta aberta; plano: idem, em cinza; assoc: sem seta; nota: tracejada sem seta;
-        comp: losango cheio na origem."""
+        comp: losango cheio na origem; real: realização, tracejada com triângulo vazado."""
         cor = CINZA if tipo == "plano" else PRETO
-        trac = ' stroke-dasharray="8 4"' if tipo in ("dep", "plano", "nota") else ""
+        trac = ' stroke-dasharray="8 4"' if tipo in ("dep", "plano", "nota", "real") else ""
         self.s.append(f'<polyline points="{" ".join(f"{a},{b}" for a, b in pts)}" fill="none" stroke="{cor}" stroke-width="1.2"{trac}/>')
         if tipo == "comp":
             (x2, y2), (x1, y1) = pts[0], pts[1]
@@ -54,7 +54,8 @@ class Diagrama:
             (x1, y1), (x2, y2) = pts[-2], pts[-1]
             n = ((x2 - x1) ** 2 + (y2 - y1) ** 2) ** .5 or 1; ux, uy = (x2 - x1) / n, (y2 - y1) / n
             a = (x2 - 13 * ux + 5 * uy, y2 - 13 * uy - 5 * ux); b = (x2 - 13 * ux - 5 * uy, y2 - 13 * uy + 5 * ux)
-            self.s.append(f'<polyline points="{a[0]},{a[1]} {x2},{y2} {b[0]},{b[1]}" fill="none" stroke="{cor}" stroke-width="1.2"/>')
+            forma = f'<polygon points="{a[0]},{a[1]} {x2},{y2} {b[0]},{b[1]}" fill="#fff"' if tipo == "real" else f'<polyline points="{a[0]},{a[1]} {x2},{y2} {b[0]},{b[1]}" fill="none"'
+            self.s.append(f'{forma} stroke="{cor}" stroke-width="1.2"/>')
         if rot:
             x, y = em or ((pts[0][0] + pts[1][0]) / 2, (pts[0][1] + pts[1][1]) / 2)
             self.txt(x, y, rot, 12, anc, fundo=True)
@@ -120,6 +121,9 @@ class Diagrama:
     # ---- atividade e estados
     def acao(self, cx, cy, t, w=140, h=50):
         self.ret(cx - w / 2, cy - h / 2, w, h, r=12); self.txt(cx, cy, t)
+
+    def objeto(self, cx, cy, t, w=100, h=40):
+        self.ret(cx - w / 2, cy - h / 2, w, h); self.txt(cx, cy, t)
 
     def dados(self, cx, cy, t, w=140, h=50):
         """Nó de objeto («datastore»)."""
