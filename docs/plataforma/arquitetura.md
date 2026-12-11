@@ -3,7 +3,7 @@
 Visão de alto nível do StudyBuddy como está no repositório da plataforma ([studybuddy](https://github.com/Residencia-em-IA-Challenge-2-Grupo-12/studybuddy)): a `develop`, com a persistência em PostgreSQL 17 + pgvector (PRs #172 e #175), e a reorganização do backend em camadas da branch `refactor/arquitetura-camadas` ([ADR-0013](../decisoes/0013-arquitetura-em-camadas.md)). Atende à issue [1.8]. Todas as chamadas a modelos de linguagem vão para modelos locais no Ollama; nenhuma parte do sistema chama serviço externo de IA.
 
 !!! info "Migração em andamento"
-    O épico [13] (Study Atlas, branch `feat/migracao-study-atlas`) propõe um contrato `/api/v1/*`, gravação na agenda com aprovação do estudante e outro alocador circadiano. Enquanto o grupo não decidir, esta página descreve o que roda na `develop`.
+    O épico [13] (Study Atlas, branch `feat/migracao-study-atlas`) propôs um contrato `/api/v1/*`, gravação na agenda com aprovação do estudante e outro alocador circadiano. As rotas [`/api/v1/*`](contrato-http-api-v1.md) e a gravação na agenda (PR #228) já estão na `develop`; a web usa as rotas `/fluxo/*`. Esta página descreve o que roda na `develop`.
 
 ## Contexto
 
@@ -13,7 +13,7 @@ flowchart LR
     W -->|HTTP + Bearer| A["StudyBuddy API<br/>FastAPI"]
     A -->|modelos locais| O["Ollama<br/>(host)"]
     A -->|SQL + busca vetorial| P[("PostgreSQL 17<br/>+ pgvector")]
-    A -.->|somente leitura, opcional| G["Google Calendar"]
+    A -.->|leitura; escrita só com aprovação<br/>opcional| G["Google Calendar"]
     I["Ingestão<br/>(CLI)"] -->|bronze| D["Databricks<br/>bronze, prata, ouro"]
     I -->|publicar em rag.*| P
     F["APIs científicas<br/>Europe PMC, OpenAlex, DOAJ,<br/>Semantic Scholar, Unpaywall"] --> I
@@ -21,7 +21,7 @@ flowchart LR
 
 - O estudante só fala com a web; a web só fala com a API.
 - A API nunca consulta o Databricks para responder: ela lê a base científica publicada pela ingestão no schema `rag` do Postgres ([Ingestão](ingestao.md)).
-- O Google Calendar é lido, nunca escrito ([ADR-0007](../decisoes/0007-google-calendar-somente-leitura.md)).
+- Os agentes só leem o Google Calendar ([ADR-0007](../decisoes/0007-google-calendar-somente-leitura.md)). A API grava nele apenas o plano que o estudante confirmou e pediu para sincronizar ([ADR-0008](../decisoes/0008-escrita-agenda-writegate.md)).
 
 ## Containers
 
@@ -60,7 +60,7 @@ O schema oficial são as migrações em `scripts/sql/`, aplicadas por `make migr
 | Schema | Migrações | Tabelas principais | Quem escreve |
 | :-- | :-- | :-- | :-- |
 | `rag` | `scripts/sql/rag/` | `rag.chunks` (trechos com `embedding vector(1024)`, índice HNSW por L2), `rag.publicacao_ativa` (ponteiro da versão publicada, `tau`, relatório do portão, histórico) | `make indice` e `python -m ingestao publicar` |
-| `app` | `scripts/sql/app/` | `estudantes`, `contas`, `sessoes`, `materiais`, `metas_estudo`, `checkins`, `historico_estudo`, `compromissos_fixos`, `contextos_snapshot`, `credenciais_agenda`, `planos_confirmados`, `maestro_sessoes`, `maestro_mensagens`, `notificacoes`, `documentos`, `documento_materiais`, `material_trechos` (pgvector dos materiais enviados) | API |
+| `app` | `scripts/sql/app/` | `estudantes`, `contas`, `sessoes`, `materiais`, `metas_estudo`, `checkins`, `historico_estudo`, `compromissos_fixos`, `contextos_snapshot`, `credenciais_agenda`, `planos_confirmados`, `fluxo_agenda_registros`, `jornada_*`, `maestro_sessoes`, `maestro_mensagens`, `notificacoes`, `documentos`, `documento_materiais`, `material_trechos` (pgvector dos materiais enviados) | API |
 | `auditoria` | `scripts/sql/auditoria/` | `chamadas_llm` (chamadas a LLM com dados mascarados), `parametros` (sal da pseudonimização) | API |
 | `bronze` | `scripts/sql/bronze/` | fila de candidatos, cursores, documentos brutos e execuções da ingestão | `ingestao` |
 
@@ -122,10 +122,12 @@ flowchart TD
     J --> C["Communication<br/>MensagemFinal com tom pelo check-in"]
     C --> W["Web mostra a grade<br/>para revisão"]
     W --> CF["Estudante confirma<br/>POST /fluxo/confirmar"]
-    CF --> S[("app.planos_confirmados<br/>só no StudyBuddy")]
+    CF --> S[("app.planos_confirmados")]
+    S -.->|"se o estudante pediu<br/>para sincronizar"| WG["WriteGate<br/>grava na agenda"]
 ```
 
-- Nada é escrito no Google Calendar: a integração é somente leitura ([ADR-0007](../decisoes/0007-google-calendar-somente-leitura.md)). A escrita com aprovação do estudante ([ADR-0008](../decisoes/0008-escrita-agenda-writegate.md), WriteGate) é uma proposta e não está implementada na `develop`.
+- Montar ou recalcular o plano nunca escreve na agenda. A confirmação grava primeiro no StudyBuddy e só escreve no Google Calendar se o estudante conectou a agenda para escrita e marcou a sincronização, que vem desmarcada ([ADR-0008](../decisoes/0008-escrita-agenda-writegate.md), WriteGate).
+- A sincronização só acontece se a agenda e a proposta forem as mesmas da prévia, que vale 30 minutos. Se algo mudou, o plano fica salvo no StudyBuddy e a resposta traz `conflito_versao`. As sessões passadas mantidas no plano não são apagadas da agenda, nem criadas nela.
 - Um plano que termina o loop reprovado volta com `aprovado = false` e uma mensagem honesta, sem LLM, com as violações; nunca é apresentado como aprovado.
 - Se o Communication falhar (Ollama fora), a mensagem sai só com a grade e a rota não cai.
 - `MAESTRO_LLM=false` desliga todas as partes com LLM (gatekeeper, classificação do pedido, justificativa e abertura da mensagem) e o plano sai só com regras.
@@ -271,6 +273,7 @@ No pipeline clássico (`PIPELINE=classico`) a Triagem e o Planejador são substi
 | Onde | O quê | Apagado na exclusão da conta |
 | :-- | :-- | :-- |
 | `app.*` (repositório do estudante) | perfil, check-ins, materiais, metas, histórico, compromissos, snapshots do contexto, credencial cifrada da agenda, planos confirmados | sim |
+| `app.fluxo_agenda_registros`, `app.jornada_credenciais_escrita`, `app.jornada_claims_escrita` | prévias e confirmações da sincronização, credencial cifrada de escrita e registro do que foi aprovado e enviado à agenda | sim |
 | `app.maestro_sessoes`, `app.maestro_mensagens`, `app.notificacoes` | conversa com o assistente, último plano aprovado e avisos de check-in | sim |
 | `app.contas`, `app.sessoes` | conta (e-mail, hash scrypt da senha, versão do termo), sessões (hash do token) | sim |
 | `app.documentos`, `app.material_trechos` | documentos enviados e trechos dos materiais com embedding | sim |
@@ -317,7 +320,7 @@ Entregue no épico 11 (issues [11.1], [11.2] e [11.4]).
 | Porteiro de distância | pergunta longe da base é recusada sem chamar o LLM; o corte τ vem da publicação ativa (`rag.publicacao_ativa.tau`, recalibrado pelo portão; 1,026 na base legada) e pode ser trocado por `PORTEIRO_TAU` | [ADR-0005](../decisoes/0005-grounding-estrito-e-rastreabilidade.md), [Decisão da Semana 3](../pesquisa/semana3/03-decisao.md) |
 | Orquestração e limite do loop ([1]) | Maestro em código; no máximo `MAESTRO_MAX_REAJUSTES` = 3 reajustes; redução de danos abaixo de `MAESTRO_INDICE_REDUCAO_DANOS` = 0,2 ou com fadiga 5/5; LLM só depois da aprovação | [ADR-0010](../decisoes/0010-orquestracao-pelo-maestro.md) |
 | Limiares do Validation ([4]) | `VALIDATION_CARGA_MAX_DIARIA_MIN` = 240, `VALIDATION_BLOCO_CONTINUO_MAX_MIN` = 90, `VALIDATION_PERCENTUAL_CORTE` = 0,30, `VALIDATION_MARGEM_SONO_MIN` = 60 | `api/app/core/config.py`, [ADR-0010](../decisoes/0010-orquestracao-pelo-maestro.md) |
-| Agenda | Google Calendar somente leitura (`calendar.readonly`); sem agenda conectada, a `AgendaLocal` deriva as janelas do perfil e dos compromissos; a confirmação grava só no produto | [ADR-0007](../decisoes/0007-google-calendar-somente-leitura.md); escrita proposta em [ADR-0008](../decisoes/0008-escrita-agenda-writegate.md) |
+| Agenda | os agentes leem o Google Calendar (`calendar.readonly`); sem agenda conectada, a `AgendaLocal` deriva as janelas do perfil e dos compromissos; a confirmação grava no produto e, se o estudante pedir, na agenda, com outra credencial (`calendar.events`) | [ADR-0007](../decisoes/0007-google-calendar-somente-leitura.md) (leitura), [ADR-0008](../decisoes/0008-escrita-agenda-writegate.md) (escrita) |
 | Sessão e check-in matinal ([1.1], [1.4]) | conversa em `app.maestro_*`; agendador no processo da API, uma conferência por minuto e um aviso por dia; sem Web Push | [ADR-0014](../decisoes/0014-sessao-e-agendador-do-maestro.md) |
 | Multimodal ([6]) | guardrails de arquivo antes de qualquer modelo; nada entra no acervo sem confirmação do estudante; campo sem evidência no documento é descartado ou marcado para confirmação | [Contrato da jornada](contrato-jornada.md) |
 | Conta e isolamento ([8]) | sessão Bearer, consentimento versionado, exclusão total da conta | [ADR-0012](../decisoes/0012-autenticacao-e-isolamento.md) |
@@ -355,6 +358,15 @@ make smoke       # jornada inteira contra a API, com o Ollama
 | `CREDENCIAIS_CHAVE` | chave de cifragem das credenciais; sem ela (ou `AUDITORIA_SAL`), conectar a agenda responde 503 |
 
 O estudante conecta a agenda pela web (`GET /fluxo/agenda/oauth-url`, consentimento no Google, `GET /fluxo/agenda/callback`); a credencial fica cifrada em `app.credenciais_agenda` e `GET /fluxo/agenda/status` mostra o estado. Para testes rápidos, `GOOGLE_CALENDAR_ACCESS_TOKEN` aceita um token único, que só vale com `AUTH_OBRIGATORIA=false`.
+
+**Para gravar o plano no Google Calendar.** A escrita usa uma autorização separada, com o escopo `calendar.events`:
+
+| Variável | Valor |
+| :-- | :-- |
+| `GOOGLE_OAUTH_CLIENT_ID`, `GOOGLE_OAUTH_CLIENT_SECRET` | credenciais do cliente OAuth |
+| `GOOGLE_CALENDAR_RW_REDIRECT_URI` | endereço da API; o fluxo da web troca o caminho por `/fluxo/agenda/escrita/oauth-callback` |
+
+A URL `http://localhost:8000/fluxo/agenda/escrita/oauth-callback` precisa estar cadastrada no cliente OAuth. O estudante conecta a escrita em Conta ou no cadastro inicial, e `GET /fluxo/agenda/escrita/status` mostra o estado. Para testar sem conta Google, o `docker-compose.yml` tem o perfil `calendarpit`, com dados fictícios.
 
 ## Métricas
 
