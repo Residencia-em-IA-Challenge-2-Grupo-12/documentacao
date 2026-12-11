@@ -41,7 +41,7 @@ Vale para `main` e `develop`:
 | Conversas resolvidas | sim |
 
 !!! warning "Dois jobs ainda não bloqueiam o merge"
-    `Ingestao (bronze)` e `Pesquisa (metricas)` rodam em todo pull request, mas um PR pode ser mesclado com eles vermelhos, porque a proteção não os exige. A correção tem duas partes: o job `CI completo`, pronto em uma branch e ainda não mesclado, e a mudança da proteção para exigi-lo. Detalhes em [Produção e CI/CD](../plataforma/producao-e-cicd.md#checks-obrigatorios).
+    `Ingestao (bronze)` e `Pesquisa (metricas)` rodam em todo pull request, mas um PR pode ser mesclado com eles vermelhos, porque a proteção não os exige. A correção tem duas partes: o job `Pronto para merge`, pronto em uma branch e ainda não mesclado, e a mudança da proteção para exigi-lo. Detalhes em [Produção e CI/CD](../plataforma/producao-e-cicd.md#checks-obrigatorios).
 
 ## Commits
 
@@ -113,7 +113,7 @@ A documentação fica em um repositório próprio, e o da plataforma não tem pa
 
 | Limitação | Efeito | Proposta |
 | :-- | :-- | :-- |
-| `Ingestao` e `Pesquisa` não bloqueiam | regressão pode entrar na `develop` | exigir o `CI completo` |
+| `Ingestao` e `Pesquisa` não bloqueiam | regressão pode entrar na `develop` | exigir o `Pronto para merge` |
 | 0 aprovações exigidas | mudança entra sem segunda leitura | exigir 1 aprovação |
 | `main` 71 commits atrás, sem tags | não há versão estável identificada | publicar a `develop` na `main` a cada entrega, com tag |
 | Branches mescladas não são apagadas sozinhas | lista de branches cresce | ligar a exclusão automática no GitHub |

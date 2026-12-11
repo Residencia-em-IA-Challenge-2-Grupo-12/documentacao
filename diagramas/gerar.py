@@ -63,7 +63,7 @@ def implantacao_cicd():
           ("Pesquisa", "fórmulas das métricas"), ("Frontend", "tsc e next build")]
     for i, (n, s) in enumerate(js):
         d.comp(328 + (i % 2) * 248, 138 + (i // 2) * 98, 234, 84, n, s, "job")
-    d.comp(452, 340, 234, 62, "CI completo", "aguarda merge", "job", True)
+    d.comp(452, 340, 234, 62, "Pronto para merge", "aguarda merge", "job", True)
     d.linha([(210, 172), (310, 172)], "dep", "dispara", (272, 160))
     d.linha([(452, 372), (262, 372), (262, 264), (210, 264)], "plano", "exigido\nno merge", (266, 335))
     d.no(920, 85, 210, 130, "external", "Registry de imagens", "não existe", True)

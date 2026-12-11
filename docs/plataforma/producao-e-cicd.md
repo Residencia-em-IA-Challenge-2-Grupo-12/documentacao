@@ -8,7 +8,7 @@ O que o CI verifica, como a aplicação é empacotada e qual é a estratégia de
 
 ## Visão geral
 
-[![Diagrama de implantação: o pull request dispara os quatro jobs do GitHub Actions e a máquina local é atualizada à mão; o job CI completo, o registro de imagens e a máquina virtual com GPU aparecem tracejados porque ainda não existem](../assets/diagramas/implantacao-cicd.png)](../assets/diagramas/implantacao-cicd.png)
+[![Diagrama de implantação: o pull request dispara os quatro jobs do GitHub Actions e a máquina local é atualizada à mão; o job Pronto para merge, o registro de imagens e a máquina virtual com GPU aparecem tracejados porque ainda não existem](../assets/diagramas/implantacao-cicd.png)](../assets/diagramas/implantacao-cicd.png)
 
 *Do commit à produção. Tracejado é o que ainda não existe.*
 
@@ -36,11 +36,12 @@ Nas 90 execuções registradas até 2026-12-11, 89 terminaram com sucesso. Nenhu
 
 Quem decide isso é a proteção da branch, no GitHub, e não o `ci.yml`. A branch `chore/ci-checks-obrigatorios`, ainda não mesclada, prepara a correção:
 
-- job novo `CI completo`, que depende dos outros quatro e falha se algum não terminar em `success`;
+- job novo `Pronto para merge`, que depende dos outros quatro e falha se algum não terminar em `success`;
 - `Pesquisa` passa a rodar os 103 testes da pasta, e não só parte deles;
-- `Backend` e `Frontend` passam a conferir se os mocks da web seguem os contratos da API.
+- `Backend` e `Frontend` passam a conferir se os mocks da web seguem os contratos da API;
+- `Ingestao (bronze)` passa a se chamar `Ingestão (dados e imagens Docker)`, e `Pesquisa (metricas)`, `Pesquisa (métricas e modelos)`.
 
-Depois do merge, a proteção passa a exigir o `CI completo`. Um job futuro só precisa entrar na lista de dependências dele.
+Depois do merge, a proteção passa a exigir o `Pronto para merge`. Um job futuro só precisa entrar na lista de dependências dele. A proteção identifica o check pelo nome: renomear um job exigido trava os PRs até a regra ser atualizada.
 
 ### CI/CD desta documentação
 

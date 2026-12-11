@@ -37,7 +37,7 @@
 <text x="693.0" y="300.2" font-size="12" text-anchor="middle" fill="#1A1A1A">tsc e next build</text>
 <rect x="452" y="340" width="234" height="62" rx="0" fill="#FFFFFF" stroke="#8C8C8C" stroke-width="1.2" stroke-dasharray="6 4"/>
 <text x="569.0" y="359.7" font-size="12" text-anchor="middle" fill="#1A1A1A">«job»</text>
-<text x="569.0" y="376.1" font-size="13" text-anchor="middle" fill="#1A1A1A" font-weight="bold">CI completo</text>
+<text x="569.0" y="376.1" font-size="13" text-anchor="middle" fill="#1A1A1A" font-weight="bold">Pronto para merge</text>
 <text x="569.0" y="393.2" font-size="12" text-anchor="middle" fill="#1A1A1A">aguarda merge</text>
 <polyline points="210,172 310,172" fill="none" stroke="#1A1A1A" stroke-width="1.2" stroke-dasharray="8 4"/>
 <polyline points="297.0,167.0 310,172 297.0,177.0" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
