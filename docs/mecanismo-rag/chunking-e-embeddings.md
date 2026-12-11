@@ -1,7 +1,7 @@
 # Estrategias de Chunking, Embeddings e Banco Vetorial
 
 !!! note "Estado atual (dezembro de 2026)"
-    Os provedores Gemini e OpenAI descritos abaixo foram substituídos pelo `bge-m3` local no Ollama ([ADR-0009](../decisoes/0009-modelos-locais-no-ollama.md)). A base nova usa chunking por seção no Databricks ([Medalhão](../plataforma/medalhao-databricks.md)). Esta página fica como registro da semana 2.
+    Os provedores Gemini e OpenAI descritos abaixo foram substituídos pelo `bge-m3` local no Ollama ([ADR-0009](../decisoes/0009-modelos-locais-no-ollama.md)). A base nova usa chunking por seção no Databricks ([Medalhão](../plataforma/medalhao-databricks.md)). O ChromaDB deu lugar ao PostgreSQL com pgvector ([ADR-0002](../decisoes/0002-chromadb-local.md), substituída). Esta página fica como registro da semana 2.
 
 Esta pagina documenta as decisoes de engenharia relacionadas a segmentacao de texto (*chunking*), selecao de modelos de *embeddings*, persistencia vetorial e a validacao empirica com as personas do projeto.
 

@@ -1,8 +1,8 @@
 # Arquitetura Medalhão no Databricks (`studybuddy`)
 
-Documentação de referência das camadas **Prata** (`studybuddy.silver`) e **Ouro** (`studybuddy.gold`) no Unity Catalog do Databricks, construídas sobre a camada **Bronze** (`studybuddy.bronze`) entregue na esteira de ingestão ([ingestao/README.md](https://github.com/Residencia-em-IA-Challenge-2-Grupo-12/Challenge2-project/blob/develop/ingestao/README.md)).
+Documentação de referência das camadas **Prata** (`studybuddy.silver`) e **Ouro** (`studybuddy.gold`) no Unity Catalog do Databricks, construídas sobre a camada **Bronze** (`studybuddy.bronze`) entregue na esteira de ingestão ([ingestao/README.md](https://github.com/Residencia-em-IA-Challenge-2-Grupo-12/studybuddy/blob/develop/ingestao/README.md)).
 
-Neste repositório ficam apenas a camada bronze, a conexão com o Databricks ([ingestao/dados.py](https://github.com/Residencia-em-IA-Challenge-2-Grupo-12/Challenge2-project/blob/develop/ingestao/dados.py)) e esta documentação. Todo o processamento de prata e ouro (incluindo a comparação de extratores e a limpeza científica) roda em notebooks diretamente no Databricks — sem arquivos Parquet em `dados/` nem DuckDB.
+Neste repositório ficam apenas a camada bronze, a conexão com o Databricks ([ingestao/dados.py](https://github.com/Residencia-em-IA-Challenge-2-Grupo-12/studybuddy/blob/develop/ingestao/dados.py)) e esta documentação. Todo o processamento de prata e ouro (incluindo a comparação de extratores e a limpeza científica) roda em notebooks diretamente no Databricks — sem arquivos Parquet em `dados/` nem DuckDB.
 
 ## Notebooks no Databricks
 
@@ -38,15 +38,16 @@ O **Docling** superou o GROBID nos critérios de maior impacto para o RAG (**mai
 
 A chave única de documento (`doc_id`) nas três camadas é `content_sha256` (hash SHA-256 do PDF original):
 
-```text
-studybuddy.bronze.documentos_brutos (+ Volume /Volumes/studybuddy/bronze/pdfs/<2chars>/<content_sha256>.pdf)
-    │  portão bronze → silver (deduplicação, Docling, limpeza científica, metadados, idioma, licença)
-    ▼
-studybuddy.silver.documentos  ──  studybuddy.silver.secoes (pagina, secao_id, titulo_secao, versao_extrator)
-    │  portão silver → gold (qualidade textual, segmentação, duplicação, linhagem, manifesto)
-    ▼
-studybuddy.gold.chunks (chunk_id, versao_publicacao, versao_chunker)  ──  studybuddy.gold.manifestos
-```
+[![Diagrama de classes com as tabelas de bronze, silver e gold no Databricks e os dois portões entre as camadas](../assets/diagramas/classes-medalhao.png)](../assets/diagramas/classes-medalhao.png)
+
+*Tabelas de cada camada e os portões entre elas.*
+
+| Portão | O que confere |
+| :-- | :-- |
+| bronze → silver | deduplicação, extração com Docling, limpeza científica, metadados, idioma e licença |
+| silver → gold | qualidade textual, segmentação, duplicação, linhagem e manifesto |
+
+O PDF fica em `/Volumes/studybuddy/bronze/pdfs/<2chars>/<content_sha256>.pdf`.
 
 Qualquer chunk publicado na camada Ouro pode ser rastreado até a seção/página na Prata (`secao_id`, `pagina`) e até o arquivo PDF bruto e a licença original na Bronze (`content_sha256`, `caminho_volume`, `licenca`).
 
@@ -95,7 +96,7 @@ Todas as tabelas e 100% das 87 colunas em `silver` e `gold` possuem `COMMENT` no
     * `med_1000` (`1000/150`): `47,1` chunks/artigo, `4,6%` `< 250` chars, `1.030` tokens no `top_k=5`
     * **`med_1400` (`1400/200` — escolhido):** `34,4` chunks/artigo (**-55%** vs `small_600`), `99,6%` frases íntegras, `4,2%` `< 250` chars, `1.422` tokens no `top_k=5`
     * `large_1800` (`1800/250`): `27,9` chunks/artigo, `1.766` tokens no `top_k=5`
-* **Parâmetros da publicação `v2`:** `versao_chunker = sentence-section-v2`, `chunk_size = 1400`, `chunk_overlap = 200`, `embedding_model = bge-m3`, `tau = 1.026` — **`512` artigos e `20.715` chunks** (`0` nulos em `content_sha256`, `artigo_id`, `secao`, `pagina`, `licenca` e `tema`; `v1` preservada no histórico com `517` artigos e `28.642` chunks).
+* **Parâmetros da publicação `v2`:** `versao_chunker = sentence-section-v2`, `chunk_size = 1400`, `chunk_overlap = 200`, `embedding_model = bge-m3`, `tau = 1.026` — **`512` artigos e `20.715` chunks** na medição de 2026-12-05 ([outras medições](ingestao.md#versões-da-base)) (`0` nulos em `content_sha256`, `artigo_id`, `secao`, `pagina`, `licenca` e `tema`; `v1` preservada no histórico com `517` artigos e `28.642` chunks).
 * **Regras por documento (`gold.portao_auditoria`):** `razao_letras_latinas >= 0.55`, `3.5 <= media_chars_palavra <= 12.0`, `total_chars >= 200` com `>= 1` chunk, `taxa_chunks_unicos >= 0.70`, linhagem confirmada na Bronze e metadados de citação preenchidos.
 * **Regras do lote (`gold.manifestos`):** taxa de aprovação `>= 80%`, cobertura `>= 5` temas e `100%` de linhagem válida com a Bronze antes de publicar `gold.chunks`.
 * **Exemplos reais barrados por qualidade textual (`aprovado = false`, `0` chunks em `gold.chunks`):**
@@ -117,8 +118,8 @@ A leitura da camada Ouro aprovada e a publicação na base científica da API (`
 ```
 
 * O comando `publicar` recusa qualquer versão cujo `aprovado_portao` em `studybuddy.gold.manifestos` seja `false` e nunca sobrescreve a versão ativa.
-* A API ([api/app/modules/rag/repository.py](https://github.com/Residencia-em-IA-Challenge-2-Grupo-12/Challenge2-project/blob/develop/api/app/modules/rag/repository.py)) lê a versão ativa e o `tau` de `rag.publicacao_ativa` (com `RAG_VERSAO_PADRAO` quando ainda não há publicação), refletindo publicação e rollback imediatamente, sem reiniciar a API.
-* O verificador de citações ([api/app/modules/rag/verificador.py](https://github.com/Residencia-em-IA-Challenge-2-Grupo-12/Challenge2-project/blob/develop/api/app/modules/rag/verificador.py)) valida tanto os IDs legados (`artigo_01`..`artigo_20`) quanto os novos IDs da camada Ouro (`artigo_<sha256[:12]>`, ex.: `[Fonte: artigo_e5bf26a01a4f]`).
+* A API ([api/app/modules/rag/repository.py](https://github.com/Residencia-em-IA-Challenge-2-Grupo-12/studybuddy/blob/develop/api/app/modules/rag/repository.py)) lê a versão ativa e o `tau` de `rag.publicacao_ativa` (com `RAG_VERSAO_PADRAO` quando ainda não há publicação), refletindo publicação e rollback imediatamente, sem reiniciar a API.
+* O verificador de citações ([api/app/modules/rag/verificador.py](https://github.com/Residencia-em-IA-Challenge-2-Grupo-12/studybuddy/blob/develop/api/app/modules/rag/verificador.py)) valida tanto os IDs legados (`artigo_01`..`artigo_20`) quanto os novos IDs da camada Ouro (`artigo_<sha256[:12]>`, ex.: `[Fonte: artigo_e5bf26a01a4f]`).
 
 ## Jobs da Prata e do Ouro no Databricks
 

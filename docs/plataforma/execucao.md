@@ -107,7 +107,7 @@ Para testar sem login, use `AUTH_OBRIGATORIA=false` no `api/.env`: as rotas acei
 
 ## Modo mock
 
-A web sobe sem API nenhuma com `NEXT_PUBLIC_API_MODE=mock` (padrão do `npm run dev`). As respostas vêm das fixtures em `web/src/mocks`, que o CI confere contra os contratos da API (`validar-mocks`). Serve para trabalhar nas telas; não serve para a demonstração.
+A web sobe sem API nenhuma com `NEXT_PUBLIC_API_MODE=mock` (o padrão é `real`). As respostas vêm das fixtures em `web/src/mocks`. Para conferir se elas seguem os contratos da API, rode `node web/scripts/sincronizar-mocks.mjs --check` e `python web/scripts/validar-mocks.py`; o CI ainda não faz isso ([Produção e CI/CD](producao-e-cicd.md#checks-obrigatorios)). Serve para trabalhar nas telas; não serve para a demonstração.
 
 ## Testes
 
@@ -122,7 +122,7 @@ Os testes que exigem Postgres com pgvector rodam só com `RAG_TEST_DATABASE_URL`
 
 ## Com Google Calendar
 
-Sem agenda conectada, a API usa a `AgendaLocal`, que deriva as janelas do perfil e dos compromissos fixos; a demonstração roda assim. Para ler um Google Calendar de verdade (somente leitura, [ADR-0007](../decisoes/0007-google-calendar-somente-leitura.md)), preencha `GOOGLE_CALENDAR_CLIENT_ID`, `GOOGLE_CALENDAR_CLIENT_SECRET`, `GOOGLE_CALENDAR_REDIRECT_URI`, `GOOGLE_CALENDAR_ID` e `CREDENCIAIS_CHAVE` no `api/.env`. O passo a passo está em [Arquitetura, Como rodar](arquitetura.md#como-rodar).
+Sem agenda conectada, a API usa a `AgendaLocal`, que deriva as janelas do perfil e dos compromissos fixos; a demonstração roda assim. Para ler um Google Calendar de verdade ([ADR-0007](../decisoes/0007-google-calendar-somente-leitura.md); a escrita usa outra credencial, [ADR-0008](../decisoes/0008-escrita-agenda-writegate.md)), preencha `GOOGLE_CALENDAR_CLIENT_ID`, `GOOGLE_CALENDAR_CLIENT_SECRET`, `GOOGLE_CALENDAR_REDIRECT_URI`, `GOOGLE_CALENDAR_ID` e `CREDENCIAIS_CHAVE` no `api/.env`. O passo a passo está em [Arquitetura, Como rodar](arquitetura.md#como-rodar).
 
 ## Ingestão (opcional)
 

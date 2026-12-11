@@ -5,7 +5,7 @@ O **Research Agent** é o agente bibliotecário e montador de contexto do sistem
 1. **Montagem Determinística do `ContextoEstudante` e Integração Externa (sem LLM):** persiste o perfil, acervo e histórico no banco do estudante (`RepositorioEstudante` SQLite, `[2.1]`), converte as escalas do check-in e calcula o `indice_capacidade` (`[2.2]`), deriva as janelas circadianas (`picos`, `vales`, `sono` com quebra na meia-noite e `refeicoes`, `[2.2]`) e lê/grava blocos de estudo no Google Calendar (`ProvedorAgenda`, `[2.4]`).
 2. **Recuperação no Acervo Científico (ChromaDB RAG) e Curadoria via Modelo Local (com LLM):** formula consultas semânticas calibradas pelo cronotipo, check-in e carga cognitiva (`[2.3]`), recupera os trechos mais próximos no ChromaDB respeitando o porteiro de distância Euclidiana ($L_2$, $\tau = 1.026$) e sintetiza a orientação bibliotecária (`SaidaResearchLLM`) com citações conferidas pelo verificador determinístico (`[2.5]`).
 
-Por isso, a avaliação é dividida em **9 métricas determinísticas e de recuperação (IR/RAG)** e **5 métricas de curadoria por LLM local**, implementadas em [`pesquisa/metricas/agentes/research/metricas.py`](https://github.com/Residencia-em-IA-Challenge-2-Grupo-12/Challenge2-project/blob/develop/pesquisa/metricas/agentes/research/metricas.py) e executadas por [`pesquisa/metricas/agentes/research/runner.py`](https://github.com/Residencia-em-IA-Challenge-2-Grupo-12/Challenge2-project/blob/develop/pesquisa/metricas/agentes/research/runner.py) sobre os **22 cenários** de [`pesquisa/metricas/agentes/research/cenarios.json`](https://github.com/Residencia-em-IA-Challenge-2-Grupo-12/Challenge2-project/blob/develop/pesquisa/metricas/agentes/research/cenarios.json).
+Por isso, a avaliação é dividida em **9 métricas determinísticas e de recuperação (IR/RAG)** e **5 métricas de curadoria por LLM local**, implementadas em [`pesquisa/metricas/agentes/research/metricas.py`](https://github.com/Residencia-em-IA-Challenge-2-Grupo-12/studybuddy/blob/develop/pesquisa/metricas/agentes/research/metricas.py) e executadas por [`pesquisa/metricas/agentes/research/runner.py`](https://github.com/Residencia-em-IA-Challenge-2-Grupo-12/studybuddy/blob/develop/pesquisa/metricas/agentes/research/runner.py) sobre os **22 cenários** de [`pesquisa/metricas/agentes/research/cenarios.json`](https://github.com/Residencia-em-IA-Challenge-2-Grupo-12/studybuddy/blob/develop/pesquisa/metricas/agentes/research/cenarios.json).
 
 ```bash
 # A partir de pesquisa/
@@ -112,7 +112,7 @@ python -m pytest -q metricas/agentes/research                       # testes uni
 
 ## 4. Conjunto de Avaliação (`cenarios.json`)
 
-O arquivo [`pesquisa/metricas/agentes/research/cenarios.json`](https://github.com/Residencia-em-IA-Challenge-2-Grupo-12/Challenge2-project/blob/develop/pesquisa/metricas/agentes/research/cenarios.json) contém **22 cenários** distribuídos em 6 grupos:
+O arquivo [`pesquisa/metricas/agentes/research/cenarios.json`](https://github.com/Residencia-em-IA-Challenge-2-Grupo-12/studybuddy/blob/develop/pesquisa/metricas/agentes/research/cenarios.json) contém **22 cenários** distribuídos em 6 grupos:
 
 | Grupo | Cenários | O que avalia |
 | :-- | --: | :-- |

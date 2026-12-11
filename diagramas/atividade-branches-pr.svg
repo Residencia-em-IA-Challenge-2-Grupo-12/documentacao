@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="480" viewBox="0 0 1200 480" font-family="Liberation Sans, Arial, Helvetica, sans-serif"><rect width="100%" height="100%" fill="#fff"/><rect x="10" y="10" width="1180" height="460" rx="0" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
+<path d="M10 10h221.6v16.5l-13.5 13.5H10Z" fill="#fff" stroke="#1A1A1A" stroke-width="1.2"/>
+<text x="22" y="30" font-size="14" fill="#1A1A1A"><tspan font-weight="bold">activity</tspan><tspan dx="5">Da branch ao merge</tspan></text>
+<rect x="30" y="60" width="1140" height="140" rx="0" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<rect x="30" y="60" width="32" height="140" rx="0" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
+<text transform="translate(51 130.0) rotate(-90)" text-anchor="middle" font-size="13" font-weight="bold" fill="#1A1A1A">Autor</text>
+<rect x="30" y="200" width="1140" height="120" rx="0" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<rect x="30" y="200" width="32" height="120" rx="0" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
+<text transform="translate(51 260.0) rotate(-90)" text-anchor="middle" font-size="13" font-weight="bold" fill="#1A1A1A">GitHub Actions</text>
+<rect x="30" y="320" width="1140" height="120" rx="0" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<rect x="30" y="320" width="32" height="120" rx="0" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
+<text transform="translate(51 380.0) rotate(-90)" text-anchor="middle" font-size="13" font-weight="bold" fill="#1A1A1A">Repositório</text>
+<circle cx="85" cy="145" r="8" fill="#1A1A1A"/>
+<rect x="112.5" y="120.0" width="145" height="50" rx="12" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
+<text x="185" y="141.4" font-size="13" text-anchor="middle" fill="#1A1A1A">Cria a branch</text>
+<text x="185" y="157.7" font-size="13" text-anchor="middle" fill="#1A1A1A">a partir da develop</text>
+<rect x="295.0" y="120.0" width="150" height="50" rx="12" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
+<text x="370" y="141.4" font-size="13" text-anchor="middle" fill="#1A1A1A">Commita</text>
+<text x="370" y="157.7" font-size="13" text-anchor="middle" fill="#1A1A1A">tipo(escopo): texto</text>
+<rect x="490.0" y="120.0" width="140" height="50" rx="12" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
+<text x="560" y="141.4" font-size="13" text-anchor="middle" fill="#1A1A1A">Abre o PR</text>
+<text x="560" y="157.7" font-size="13" text-anchor="middle" fill="#1A1A1A">para a develop</text>
+<rect x="490.0" y="235.0" width="140" height="50" rx="12" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
+<text x="560" y="256.4" font-size="13" text-anchor="middle" fill="#1A1A1A">Roda os 4 jobs</text>
+<text x="560" y="272.7" font-size="13" text-anchor="middle" fill="#1A1A1A">em paralelo</text>
+<path d="M700 245L715 260L700 275L685 260Z" fill="#fff" stroke="#1A1A1A" stroke-width="1.2"/>
+<rect x="630.0" y="355.0" width="140" height="50" rx="12" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
+<text x="700" y="376.4" font-size="13" text-anchor="middle" fill="#1A1A1A">Merge commit</text>
+<text x="700" y="392.7" font-size="13" text-anchor="middle" fill="#1A1A1A">na develop</text>
+<rect x="815.0" y="355.0" width="180" height="50" rx="12" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
+<text x="905" y="376.4" font-size="13" text-anchor="middle" fill="#1A1A1A">PR de release</text>
+<text x="905" y="392.7" font-size="13" text-anchor="middle" fill="#1A1A1A">da develop para a main</text>
+<circle cx="1080" cy="380" r="11" fill="#fff" stroke="#1A1A1A" stroke-width="1.2"/><circle cx="1080" cy="380" r="7" fill="#1A1A1A"/>
+<polyline points="93,145 112,145" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<polyline points="99.0,140.0 112,145 99.0,150.0" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<polyline points="258,145 295,145" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<polyline points="282.0,140.0 295,145 282.0,150.0" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<polyline points="445,145 490,145" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<polyline points="477.0,140.0 490,145 477.0,150.0" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<polyline points="560,170 560,235" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<polyline points="565.0,222.0 560,235 555.0,222.0" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<polyline points="630,260 685,260" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<polyline points="672.0,255.0 685,260 672.0,265.0" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<polyline points="700,245 700,90 370,90 370,120" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<polyline points="375.0,107.0 370,120 365.0,107.0" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<rect x="674.44" y="162.5" width="51.12" height="15.0" fill="#fff"/>
+<text x="700" y="174.2" font-size="12" text-anchor="middle" fill="#1A1A1A">[falhou]</text>
+<polyline points="700,275 700,355" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<polyline points="705.0,342.0 700,355 695.0,342.0" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<rect x="674.44" y="290.5" width="51.12" height="15.0" fill="#fff"/>
+<text x="700" y="302.2" font-size="12" text-anchor="middle" fill="#1A1A1A">[passou]</text>
+<polyline points="770,380 815,380" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<polyline points="802.0,375.0 815,380 802.0,385.0" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<polyline points="995,380 1069,380" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<polyline points="1056.0,375.0 1069,380 1056.0,385.0" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<path d="M850 85h272l13 13v48h-285Zm272 0v13h13" fill="#fff" stroke="#1A1A1A" stroke-width="1.2"/>
+<text x="860" y="104.7" font-size="12" text-anchor="start" fill="#1A1A1A">Regra do grupo: um assunto por PR, branch</text>
+<text x="860" y="119.7" font-size="12" text-anchor="start" fill="#1A1A1A">atualizada com a develop e seções Resumo,</text>
+<text x="860" y="134.7" font-size="12" text-anchor="start" fill="#1A1A1A">Arquivos modificados e Testes feitos.</text>
+<path d="M850 222h272l13 13v48h-285Zm272 0v13h13" fill="#fff" stroke="#1A1A1A" stroke-width="1.2"/>
+<text x="860" y="241.7" font-size="12" text-anchor="start" fill="#1A1A1A">A proteção exige Backend e Frontend verdes,</text>
+<text x="860" y="256.7" font-size="12" text-anchor="start" fill="#1A1A1A">branch atualizada e conversas resolvidas, sem</text>
+<text x="860" y="271.7" font-size="12" text-anchor="start" fill="#1A1A1A">exigir aprovação de outra pessoa.</text>
+<polyline points="715,260 850,254" fill="none" stroke="#1A1A1A" stroke-width="1.2" stroke-dasharray="8 4"/></svg>

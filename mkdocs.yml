@@ -26,6 +26,10 @@ nav:
       - Contrato da Jornada: plataforma/contrato-jornada.md
       - Contrato HTTP /api/v1: plataforma/contrato-http-api-v1.md
       - Métricas e Relatórios: plataforma/metricas-e-relatorios.md
+      - Produção e CI/CD: plataforma/producao-e-cicd.md
+      - Monitoramento e Drift: plataforma/monitoramento-e-drift.md
+      - Segurança e Privacidade: plataforma/seguranca-e-privacidade.md
+      - Custos: plataforma/custos.md
       - Demonstração: plataforma/demonstracao.md
       - Ensaio e Estabilidade: plataforma/ensaio-e-estabilidade.md
       - Ingestão: plataforma/ingestao.md
@@ -38,6 +42,12 @@ nav:
           - "03 · Frontend e Protótipo": plataforma/propostas/03-frontend-146-e-prototipo-e8a9982.md
           - "04 · Spikes LLM, Vault, ORM e PDFs": plataforma/propostas/04-spikes-llm-vault-orm-e-pdfs.md
           - "05 · Métricas e Rotas Legadas": plataforma/propostas/05-metricas-e-limpeza-legado.md
+      - Histórico:
+          - Plano do Frontend do Assistente: plataforma/plano-frontend-assistente.md
+          - Plano da Web do Fluxo de Estudo: plataforma/plano-web-fluxo-estudo.md
+  - Engenharia:
+      - Fluxo de Desenvolvimento: engenharia/fluxo-de-desenvolvimento.md
+      - Padrões e Manutenibilidade: engenharia/padroes-e-manutenibilidade.md
   - Design:
       - Visão Geral: design/README.md
       - Protótipo do Épico 9: design/prototipo/guia.md
@@ -70,7 +80,11 @@ nav:
           - 3. Decisão: pesquisa/semana3/03-decisao.md
           - 4. Implementação: pesquisa/semana3/04-implementacao.md
           - Avaliação via API do Gemini: pesquisa/semana3/comparacao-api-gemini.md
+      - Escolha de Modelos: pesquisa/escolha-de-modelos.md
       - Avaliação dos Guardrails: pesquisa/guardrails.md
+      - Research:
+          - Relatório Final: plataforma/research-final-report.md
+          - Métricas: plataforma/research-metrics.md
   - Decisões (ADR):
       - Visão Geral: decisoes/index.md
       - Modelo: decisoes/modelo.md
@@ -114,11 +128,7 @@ theme:
 
 markdown_extensions:
   - admonition
-  - pymdownx.superfences:
-      custom_fences:
-        - name: mermaid
-          class: mermaid
-          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.superfences
   - pymdownx.tasklist:
       custom_checkbox: true
   - attr_list

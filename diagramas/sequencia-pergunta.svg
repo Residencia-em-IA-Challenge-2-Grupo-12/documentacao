@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1030" height="1092" viewBox="0 0 1030 1092" font-family="Liberation Sans, Arial, Helvetica, sans-serif"><rect width="100%" height="100%" fill="#fff"/><rect x="10" y="10" width="1010" height="1072" rx="0" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
+<path d="M10 10h202.4v16.5l-13.5 13.5H10Z" fill="#fff" stroke="#1A1A1A" stroke-width="1.2"/>
+<text x="22" y="30" font-size="14" fill="#1A1A1A"><tspan font-weight="bold">sd</tspan><tspan dx="5">Pergunta ao assistente</tspan></text>
+<path d="M75 118V1070" stroke="#1A1A1A" stroke-dasharray="17 8" stroke-width="1.2"/>
+<g stroke="#1A1A1A" stroke-width="1.3" fill="#fff"><circle cx="75" cy="69" r="7"/><path d="M75 76v17M59 82h32M75 93l-13 22M75 93l13 22" fill="none"/></g>
+<path d="M215 118V1070" stroke="#1A1A1A" stroke-dasharray="17 8" stroke-width="1.2"/>
+<rect x="159.0" y="62" width="112" height="56" rx="0" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
+<text x="215" y="86.4" font-size="13" text-anchor="middle" fill="#1A1A1A">«API»</text>
+<text x="215" y="102.7" font-size="13" text-anchor="middle" fill="#1A1A1A">:Assistente</text>
+<path d="M357 118V1070" stroke="#1A1A1A" stroke-dasharray="17 8" stroke-width="1.2"/>
+<rect x="301.0" y="62" width="112" height="56" rx="0" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
+<text x="357" y="86.4" font-size="13" text-anchor="middle" fill="#1A1A1A">«regras + LLM»</text>
+<text x="357" y="102.7" font-size="13" text-anchor="middle" fill="#1A1A1A">:Guardrails</text>
+<path d="M499 118V1070" stroke="#1A1A1A" stroke-dasharray="17 8" stroke-width="1.2"/>
+<rect x="443.0" y="62" width="112" height="56" rx="0" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
+<text x="499" y="86.4" font-size="13" text-anchor="middle" fill="#1A1A1A">«agente»</text>
+<text x="499" y="102.7" font-size="13" text-anchor="middle" fill="#1A1A1A">:Triagem</text>
+<path d="M641 118V1070" stroke="#1A1A1A" stroke-dasharray="17 8" stroke-width="1.2"/>
+<rect x="585.0" y="62" width="112" height="56" rx="0" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
+<text x="641" y="86.4" font-size="13" text-anchor="middle" fill="#1A1A1A">«agente»</text>
+<text x="641" y="102.7" font-size="13" text-anchor="middle" fill="#1A1A1A">:Planejador</text>
+<path d="M783 118V1070" stroke="#1A1A1A" stroke-dasharray="17 8" stroke-width="1.2"/>
+<rect x="727.0" y="62" width="112" height="56" rx="0" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
+<text x="783" y="86.4" font-size="13" text-anchor="middle" fill="#1A1A1A">«pgvector»</text>
+<text x="783" y="102.7" font-size="13" text-anchor="middle" fill="#1A1A1A">:BaseVetorial</text>
+<path d="M925 118V1070" stroke="#1A1A1A" stroke-dasharray="17 8" stroke-width="1.2"/>
+<rect x="869.0" y="62" width="112" height="56" rx="0" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
+<text x="925" y="86.4" font-size="13" text-anchor="middle" fill="#1A1A1A">«Ollama»</text>
+<text x="925" y="102.7" font-size="13" text-anchor="middle" fill="#1A1A1A">:LLM</text>
+<rect x="69" y="132" width="12" height="936" fill="#E6E6E6" stroke="#1A1A1A" stroke-width="1.2"/>
+<rect x="209" y="148" width="12" height="882" fill="#E6E6E6" stroke="#1A1A1A" stroke-width="1.2"/>
+<rect x="635" y="728" width="12" height="95" fill="#E6E6E6" stroke="#1A1A1A" stroke-width="1.2"/>
+<rect x="919" y="762" width="12" height="27" fill="#E6E6E6" stroke="#1A1A1A" stroke-width="1.2"/>
+<rect x="635" y="585" width="12" height="95" fill="#E6E6E6" stroke="#1A1A1A" stroke-width="1.2"/>
+<rect x="777" y="619" width="12" height="27" fill="#E6E6E6" stroke="#1A1A1A" stroke-width="1.2"/>
+<rect x="493" y="442" width="12" height="95" fill="#E6E6E6" stroke="#1A1A1A" stroke-width="1.2"/>
+<rect x="919" y="476" width="12" height="27" fill="#E6E6E6" stroke="#1A1A1A" stroke-width="1.2"/>
+<rect x="635" y="299" width="12" height="95" fill="#E6E6E6" stroke="#1A1A1A" stroke-width="1.2"/>
+<rect x="777" y="333" width="12" height="27" fill="#E6E6E6" stroke="#1A1A1A" stroke-width="1.2"/>
+<rect x="351" y="182" width="12" height="27" fill="#E6E6E6" stroke="#1A1A1A" stroke-width="1.2"/>
+<path d="M81 148H197" stroke="#1A1A1A" stroke-width="1.2"/>
+<path d="M194 143L209 148L194 153Z" fill="#1A1A1A"/>
+<text x="145.0" y="139.6" font-size="13" text-anchor="middle" fill="#1A1A1A">perguntar()</text>
+<path d="M221 182H339" stroke="#1A1A1A" stroke-width="1.2"/>
+<path d="M336 177L351 182L336 187Z" fill="#1A1A1A"/>
+<text x="286.0" y="173.6" font-size="13" text-anchor="middle" fill="#1A1A1A">verificar()</text>
+<path d="M351 209H221" stroke="#1A1A1A" stroke-width="1.2" stroke-dasharray="11 5"/>
+<path d="M236 204L221 209L236 214" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<text x="286.0" y="225.6" font-size="13" text-anchor="middle" fill="#1A1A1A">veredito</text>
+<path d="M221 299H623" stroke="#1A1A1A" stroke-width="1.2"/>
+<path d="M620 294L635 299L620 304Z" fill="#1A1A1A"/>
+<text x="570.0" y="290.6" font-size="13" text-anchor="middle" fill="#1A1A1A">verificar_escopo()</text>
+<path d="M647 333H765" stroke="#1A1A1A" stroke-width="1.2"/>
+<path d="M762 328L777 333L762 338Z" fill="#1A1A1A"/>
+<text x="712.0" y="324.6" font-size="13" text-anchor="middle" fill="#1A1A1A">buscar()</text>
+<path d="M777 360H647" stroke="#1A1A1A" stroke-width="1.2" stroke-dasharray="11 5"/>
+<path d="M662 355L647 360L662 365" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<text x="712.0" y="376.6" font-size="13" text-anchor="middle" fill="#1A1A1A">trechos, d1</text>
+<path d="M641 384L700 407.0" stroke="#1A1A1A" stroke-dasharray="7 4"/><circle cx="641" cy="384" r="3.5" fill="none" stroke="#1A1A1A" stroke-width="1.2"/><path d="M700 384h183l13 13v33h-196Zm183 0v13h13" fill="#fff" stroke="#1A1A1A" stroke-width="1.2"/>
+<text x="710" y="403.7" font-size="12" text-anchor="start" fill="#1A1A1A">se d1 &gt; τ, marca</text>
+<text x="710" y="418.7" font-size="12" text-anchor="start" fill="#1A1A1A">sem_evidencia e segue</text>
+<path d="M635 394H221" stroke="#1A1A1A" stroke-width="1.2" stroke-dasharray="11 5"/>
+<path d="M236 389L221 394L236 399" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<text x="570.0" y="410.6" font-size="13" text-anchor="middle" fill="#1A1A1A">escopo</text>
+<path d="M221 442H481" stroke="#1A1A1A" stroke-width="1.2"/>
+<path d="M478 437L493 442L478 447Z" fill="#1A1A1A"/>
+<text x="428.0" y="433.6" font-size="13" text-anchor="middle" fill="#1A1A1A">diagnosticar()</text>
+<path d="M505 476H907" stroke="#1A1A1A" stroke-width="1.2"/>
+<path d="M904 471L919 476L904 481Z" fill="#1A1A1A"/>
+<text x="854.0" y="467.6" font-size="13" text-anchor="middle" fill="#1A1A1A">gerar()</text>
+<path d="M919 503H505" stroke="#1A1A1A" stroke-width="1.2" stroke-dasharray="11 5"/>
+<path d="M520 498L505 503L520 508" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<text x="854.0" y="519.5" font-size="13" text-anchor="middle" fill="#1A1A1A">JSON</text>
+<path d="M493 537H221" stroke="#1A1A1A" stroke-width="1.2" stroke-dasharray="11 5"/>
+<path d="M236 532L221 537L236 542" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<text x="428.0" y="553.5" font-size="13" text-anchor="middle" fill="#1A1A1A">diagnóstico</text>
+<path d="M221 585H623" stroke="#1A1A1A" stroke-width="1.2"/>
+<path d="M620 580L635 585L620 590Z" fill="#1A1A1A"/>
+<text x="570.0" y="576.5" font-size="13" text-anchor="middle" fill="#1A1A1A">reunir_evidencias()</text>
+<path d="M647 619H765" stroke="#1A1A1A" stroke-width="1.2"/>
+<path d="M762 614L777 619L762 624Z" fill="#1A1A1A"/>
+<text x="712.0" y="610.5" font-size="13" text-anchor="middle" fill="#1A1A1A">buscar()</text>
+<path d="M777 646H647" stroke="#1A1A1A" stroke-width="1.2" stroke-dasharray="11 5"/>
+<path d="M662 641L647 646L662 651" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<text x="712.0" y="662.5" font-size="13" text-anchor="middle" fill="#1A1A1A">trechos</text>
+<path d="M635 680H221" stroke="#1A1A1A" stroke-width="1.2" stroke-dasharray="11 5"/>
+<path d="M236 675L221 680L236 685" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<text x="570.0" y="696.5" font-size="13" text-anchor="middle" fill="#1A1A1A">evidências</text>
+<path d="M221 728H623" stroke="#1A1A1A" stroke-width="1.2"/>
+<path d="M620 723L635 728L620 733Z" fill="#1A1A1A"/>
+<text x="570.0" y="719.5" font-size="13" text-anchor="middle" fill="#1A1A1A">responder()</text>
+<path d="M647 762H907" stroke="#1A1A1A" stroke-width="1.2"/>
+<path d="M904 757L919 762L904 767Z" fill="#1A1A1A"/>
+<text x="854.0" y="753.5" font-size="13" text-anchor="middle" fill="#1A1A1A">gerar()</text>
+<path d="M919 789H647" stroke="#1A1A1A" stroke-width="1.2" stroke-dasharray="11 5"/>
+<path d="M662 784L647 789L662 794" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<text x="854.0" y="805.5" font-size="13" text-anchor="middle" fill="#1A1A1A">texto</text>
+<path d="M635 823H221" stroke="#1A1A1A" stroke-width="1.2" stroke-dasharray="11 5"/>
+<path d="M236 818L221 823L236 828" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<text x="570.0" y="839.5" font-size="13" text-anchor="middle" fill="#1A1A1A">resposta</text>
+<rect x="215" y="883" width="12" height="18" fill="#E6E6E6" stroke="#1A1A1A" stroke-width="1.2"/><path d="M221 871H259V885" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<path d="M259 885H239" stroke="#1A1A1A" stroke-width="1.2"/>
+<path d="M242 880L227 885L242 890Z" fill="#1A1A1A"/>
+<rect x="264" y="869.875" width="122.08999999999999" height="16.25" fill="#fff"/>
+<text x="267" y="882.5" font-size="13" text-anchor="start" fill="#1A1A1A">conferir_citacoes()</text>
+<rect x="215" y="931" width="12" height="18" fill="#E6E6E6" stroke="#1A1A1A" stroke-width="1.2"/><path d="M221 919H259V933" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<path d="M259 933H239" stroke="#1A1A1A" stroke-width="1.2"/>
+<path d="M242 928L227 933L242 938Z" fill="#1A1A1A"/>
+<rect x="264" y="917.875" width="109.86999999999999" height="16.25" fill="#fff"/>
+<text x="267" y="930.5" font-size="13" text-anchor="start" fill="#1A1A1A">registrar_turno()</text>
+<path d="M209 960H81" stroke="#1A1A1A" stroke-width="1.2" stroke-dasharray="11 5"/>
+<path d="M96 955L81 960L96 965" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<text x="145.0" y="976.5" font-size="13" text-anchor="middle" fill="#1A1A1A">resposta e fontes</text>
+<path d="M209 1030H81" stroke="#1A1A1A" stroke-width="1.2" stroke-dasharray="11 5"/>
+<path d="M96 1025L81 1030L96 1035" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<text x="145.0" y="1046.5" font-size="13" text-anchor="middle" fill="#1A1A1A">resposta fixa</text>
+<rect x="28" y="241" width="974" height="815" rx="0" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<path d="M28 241h80v15.400000000000002l-12.6 12.6H28Z" fill="#fff" stroke="#1A1A1A" stroke-width="1.2"/>
+<text x="64" y="259.6" font-size="13" text-anchor="middle" fill="#1A1A1A" font-weight="bold">alt</text>
+<rect x="117" y="248.875" width="73.21" height="16.25" fill="#fff"/>
+<text x="120" y="261.6" font-size="13" text-anchor="start" fill="#1A1A1A">[permitida]</text>
+<path d="M28 990h974" stroke="#1A1A1A" stroke-dasharray="7 4" stroke-width="1.2"/>
+<rect x="117" y="998.875" width="73.21" height="16.25" fill="#fff"/>
+<text x="120" y="1011.5" font-size="13" text-anchor="start" fill="#1A1A1A">[bloqueada]</text></svg>

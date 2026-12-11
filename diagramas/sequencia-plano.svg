@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1170" height="1319" viewBox="0 0 1170 1319" font-family="Liberation Sans, Arial, Helvetica, sans-serif"><rect width="100%" height="100%" fill="#fff"/><rect x="10" y="10" width="1150" height="1299" rx="0" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
+<path d="M10 10h231.20000000000002v16.5l-13.5 13.5H10Z" fill="#fff" stroke="#1A1A1A" stroke-width="1.2"/>
+<text x="22" y="30" font-size="14" fill="#1A1A1A"><tspan font-weight="bold">sd</tspan><tspan dx="5">Montar e confirmar o plano</tspan></text>
+<path d="M70 118V1297" stroke="#1A1A1A" stroke-dasharray="17 8" stroke-width="1.2"/>
+<g stroke="#1A1A1A" stroke-width="1.3" fill="#fff"><circle cx="70" cy="69" r="7"/><path d="M70 76v17M54 82h32M70 93l-13 22M70 93l13 22" fill="none"/></g>
+<path d="M205 118V1297" stroke="#1A1A1A" stroke-dasharray="17 8" stroke-width="1.2"/>
+<rect x="149.0" y="62" width="112" height="56" rx="0" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
+<text x="205" y="86.4" font-size="13" text-anchor="middle" fill="#1A1A1A">«API»</text>
+<text x="205" y="102.7" font-size="13" text-anchor="middle" fill="#1A1A1A">:Fluxo</text>
+<path d="M345 118V1297" stroke="#1A1A1A" stroke-dasharray="17 8" stroke-width="1.2"/>
+<rect x="289.0" y="62" width="112" height="56" rx="0" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
+<text x="345" y="86.4" font-size="13" text-anchor="middle" fill="#1A1A1A">«código»</text>
+<text x="345" y="102.7" font-size="13" text-anchor="middle" fill="#1A1A1A">:Maestro</text>
+<path d="M485 118V1297" stroke="#1A1A1A" stroke-dasharray="17 8" stroke-width="1.2"/>
+<rect x="429.0" y="62" width="112" height="56" rx="0" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
+<text x="485" y="86.4" font-size="13" text-anchor="middle" fill="#1A1A1A">«regras + LLM»</text>
+<text x="485" y="102.7" font-size="13" text-anchor="middle" fill="#1A1A1A">:Guardrails</text>
+<path d="M625 118V1297" stroke="#1A1A1A" stroke-dasharray="17 8" stroke-width="1.2"/>
+<rect x="569.0" y="62" width="112" height="56" rx="0" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
+<text x="625" y="86.4" font-size="13" text-anchor="middle" fill="#1A1A1A">«código»</text>
+<text x="625" y="102.7" font-size="13" text-anchor="middle" fill="#1A1A1A">:Research</text>
+<path d="M765 118V1297" stroke="#1A1A1A" stroke-dasharray="17 8" stroke-width="1.2"/>
+<rect x="709.0" y="62" width="112" height="56" rx="0" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
+<text x="765" y="86.4" font-size="13" text-anchor="middle" fill="#1A1A1A">«código + LLM»</text>
+<text x="765" y="102.7" font-size="13" text-anchor="middle" fill="#1A1A1A">:Analysis</text>
+<path d="M905 118V1297" stroke="#1A1A1A" stroke-dasharray="17 8" stroke-width="1.2"/>
+<rect x="849.0" y="62" width="112" height="56" rx="0" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
+<text x="905" y="86.4" font-size="13" text-anchor="middle" fill="#1A1A1A">«código»</text>
+<text x="905" y="102.7" font-size="13" text-anchor="middle" fill="#1A1A1A">:Validation</text>
+<path d="M1045 118V1297" stroke="#1A1A1A" stroke-dasharray="17 8" stroke-width="1.2"/>
+<rect x="989.0" y="62" width="112" height="56" rx="0" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
+<text x="1045" y="86.4" font-size="13" text-anchor="middle" fill="#1A1A1A">«LLM»</text>
+<text x="1045" y="102.7" font-size="13" text-anchor="middle" fill="#1A1A1A">:Communication</text>
+<rect x="64" y="132" width="12" height="1141" fill="#E6E6E6" stroke="#1A1A1A" stroke-width="1.2"/>
+<rect x="199" y="1182" width="12" height="75" fill="#E6E6E6" stroke="#1A1A1A" stroke-width="1.2"/>
+<rect x="199" y="148" width="12" height="986" fill="#E6E6E6" stroke="#1A1A1A" stroke-width="1.2"/>
+<rect x="339" y="182" width="12" height="918" fill="#E6E6E6" stroke="#1A1A1A" stroke-width="1.2"/>
+<rect x="1039" y="1019" width="12" height="27" fill="#E6E6E6" stroke="#1A1A1A" stroke-width="1.2"/>
+<rect x="759" y="944" width="12" height="27" fill="#E6E6E6" stroke="#1A1A1A" stroke-width="1.2"/>
+<rect x="899" y="809" width="12" height="27" fill="#E6E6E6" stroke="#1A1A1A" stroke-width="1.2"/>
+<rect x="759" y="734" width="12" height="27" fill="#E6E6E6" stroke="#1A1A1A" stroke-width="1.2"/>
+<rect x="899" y="619" width="12" height="27" fill="#E6E6E6" stroke="#1A1A1A" stroke-width="1.2"/>
+<rect x="759" y="544" width="12" height="27" fill="#E6E6E6" stroke="#1A1A1A" stroke-width="1.2"/>
+<rect x="619" y="469" width="12" height="27" fill="#E6E6E6" stroke="#1A1A1A" stroke-width="1.2"/>
+<rect x="479" y="278" width="12" height="27" fill="#E6E6E6" stroke="#1A1A1A" stroke-width="1.2"/>
+<path d="M76 148H187" stroke="#1A1A1A" stroke-width="1.2"/>
+<path d="M184 143L199 148L184 153Z" fill="#1A1A1A"/>
+<text x="137.5" y="139.6" font-size="13" text-anchor="middle" fill="#1A1A1A">pedir o plano</text>
+<path d="M211 182H327" stroke="#1A1A1A" stroke-width="1.2"/>
+<path d="M324 177L339 182L324 187Z" fill="#1A1A1A"/>
+<text x="275.0" y="173.6" font-size="13" text-anchor="middle" fill="#1A1A1A">planejar()</text>
+<path d="M351 278H467" stroke="#1A1A1A" stroke-width="1.2"/>
+<path d="M464 273L479 278L464 283Z" fill="#1A1A1A"/>
+<text x="415.0" y="269.6" font-size="13" text-anchor="middle" fill="#1A1A1A">verificar()</text>
+<path d="M479 305H351" stroke="#1A1A1A" stroke-width="1.2" stroke-dasharray="11 5"/>
+<path d="M366 300L351 305L366 310" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<text x="415.0" y="321.6" font-size="13" text-anchor="middle" fill="#1A1A1A">veredito</text>
+<path d="M345 331L400 346.0" stroke="#1A1A1A" stroke-dasharray="7 4"/><circle cx="345" cy="331" r="3.5" fill="none" stroke="#1A1A1A" stroke-width="1.2"/><path d="M400 331h227l13 13v17h-240Zm227 0v13h13" fill="#fff" stroke="#1A1A1A" stroke-width="1.2"/>
+<text x="410" y="350.2" font-size="12" text-anchor="start" fill="#1A1A1A">se bloqueado, devolve só o veredito</text>
+<rect x="345" y="399" width="12" height="18" fill="#E6E6E6" stroke="#1A1A1A" stroke-width="1.2"/><path d="M351 387H389V401" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<path d="M389 401H369" stroke="#1A1A1A" stroke-width="1.2"/>
+<path d="M372 396L357 401L372 406Z" fill="#1A1A1A"/>
+<rect x="394" y="385.875" width="85.42999999999999" height="16.25" fill="#fff"/>
+<text x="397" y="398.6" font-size="13" text-anchor="start" fill="#1A1A1A">classificar()</text>
+<rect x="285" y="222" width="400" height="207" rx="0" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<path d="M285 222h80v15.400000000000002l-12.6 12.6H285Z" fill="#fff" stroke="#1A1A1A" stroke-width="1.2"/>
+<text x="321" y="240.6" font-size="13" text-anchor="middle" fill="#1A1A1A" font-weight="bold">opt</text>
+<rect x="374" y="229.875" width="115.97999999999999" height="16.25" fill="#fff"/>
+<text x="377" y="242.6" font-size="13" text-anchor="start" fill="#1A1A1A">[pedido com texto]</text>
+<path d="M351 469H607" stroke="#1A1A1A" stroke-width="1.2"/>
+<path d="M604 464L619 469L604 474Z" fill="#1A1A1A"/>
+<text x="555.0" y="460.6" font-size="13" text-anchor="middle" fill="#1A1A1A">montar_contexto()</text>
+<path d="M619 496H351" stroke="#1A1A1A" stroke-width="1.2" stroke-dasharray="11 5"/>
+<path d="M366 491L351 496L366 501" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<text x="555.0" y="512.5" font-size="13" text-anchor="middle" fill="#1A1A1A">contexto</text>
+<path d="M351 544H747" stroke="#1A1A1A" stroke-width="1.2"/>
+<path d="M744 539L759 544L744 549Z" fill="#1A1A1A"/>
+<text x="695.0" y="535.5" font-size="13" text-anchor="middle" fill="#1A1A1A">propor()</text>
+<path d="M759 571H351" stroke="#1A1A1A" stroke-width="1.2" stroke-dasharray="11 5"/>
+<path d="M366 566L351 571L366 576" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<text x="695.0" y="587.5" font-size="13" text-anchor="middle" fill="#1A1A1A">grade</text>
+<path d="M351 619H887" stroke="#1A1A1A" stroke-width="1.2"/>
+<path d="M884 614L899 619L884 624Z" fill="#1A1A1A"/>
+<text x="835.0" y="610.5" font-size="13" text-anchor="middle" fill="#1A1A1A">validar()</text>
+<path d="M899 646H351" stroke="#1A1A1A" stroke-width="1.2" stroke-dasharray="11 5"/>
+<path d="M366 641L351 646L366 651" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<text x="835.0" y="662.5" font-size="13" text-anchor="middle" fill="#1A1A1A">resultado</text>
+<path d="M351 734H747" stroke="#1A1A1A" stroke-width="1.2"/>
+<path d="M744 729L759 734L744 739Z" fill="#1A1A1A"/>
+<text x="695.0" y="725.5" font-size="13" text-anchor="middle" fill="#1A1A1A">reajustar()</text>
+<path d="M759 761H351" stroke="#1A1A1A" stroke-width="1.2" stroke-dasharray="11 5"/>
+<path d="M366 756L351 761L366 766" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<text x="695.0" y="777.5" font-size="13" text-anchor="middle" fill="#1A1A1A">grade</text>
+<path d="M351 809H887" stroke="#1A1A1A" stroke-width="1.2"/>
+<path d="M884 804L899 809L884 814Z" fill="#1A1A1A"/>
+<text x="835.0" y="800.5" font-size="13" text-anchor="middle" fill="#1A1A1A">validar()</text>
+<path d="M899 836H351" stroke="#1A1A1A" stroke-width="1.2" stroke-dasharray="11 5"/>
+<path d="M366 831L351 836L366 841" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<text x="835.0" y="852.5" font-size="13" text-anchor="middle" fill="#1A1A1A">resultado</text>
+<rect x="285" y="678" width="690" height="186" rx="0" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<path d="M285 678h80v15.400000000000002l-12.6 12.6H285Z" fill="#fff" stroke="#1A1A1A" stroke-width="1.2"/>
+<text x="321" y="696.5" font-size="13" text-anchor="middle" fill="#1A1A1A" font-weight="bold">loop</text>
+<rect x="374" y="685.875" width="152.64" height="16.25" fill="#fff"/>
+<text x="377" y="698.5" font-size="13" text-anchor="start" fill="#1A1A1A">[reprovado, até 3 vezes]</text>
+<path d="M351 944H747" stroke="#1A1A1A" stroke-width="1.2"/>
+<path d="M744 939L759 944L744 949Z" fill="#1A1A1A"/>
+<text x="695.0" y="935.5" font-size="13" text-anchor="middle" fill="#1A1A1A">justificar()</text>
+<path d="M759 971H351" stroke="#1A1A1A" stroke-width="1.2" stroke-dasharray="11 5"/>
+<path d="M366 966L351 971L366 976" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<text x="695.0" y="987.5" font-size="13" text-anchor="middle" fill="#1A1A1A">técnicas</text>
+<path d="M351 1019H1027" stroke="#1A1A1A" stroke-width="1.2"/>
+<path d="M1024 1014L1039 1019L1024 1024Z" fill="#1A1A1A"/>
+<text x="975.0" y="1010.5" font-size="13" text-anchor="middle" fill="#1A1A1A">montar_mensagem()</text>
+<path d="M1039 1046H351" stroke="#1A1A1A" stroke-width="1.2" stroke-dasharray="11 5"/>
+<path d="M366 1041L351 1046L366 1051" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<text x="975.0" y="1062.5" font-size="13" text-anchor="middle" fill="#1A1A1A">mensagem</text>
+<rect x="285" y="888" width="845" height="186" rx="0" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<path d="M285 888h80v15.400000000000002l-12.6 12.6H285Z" fill="#fff" stroke="#1A1A1A" stroke-width="1.2"/>
+<text x="321" y="906.5" font-size="13" text-anchor="middle" fill="#1A1A1A" font-weight="bold">opt</text>
+<rect x="374" y="895.875" width="67.1" height="16.25" fill="#fff"/>
+<text x="377" y="908.5" font-size="13" text-anchor="start" fill="#1A1A1A">[aprovado]</text>
+<path d="M339 1100H211" stroke="#1A1A1A" stroke-width="1.2" stroke-dasharray="11 5"/>
+<path d="M226 1095L211 1100L226 1105" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<text x="275.0" y="1116.5" font-size="13" text-anchor="middle" fill="#1A1A1A">plano e rastro</text>
+<path d="M199 1134H76" stroke="#1A1A1A" stroke-width="1.2" stroke-dasharray="11 5"/>
+<path d="M91 1129L76 1134L91 1139" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<text x="137.5" y="1150.5" font-size="13" text-anchor="middle" fill="#1A1A1A">grade para revisar</text>
+<path d="M76 1182H187" stroke="#1A1A1A" stroke-width="1.2"/>
+<path d="M184 1177L199 1182L184 1187Z" fill="#1A1A1A"/>
+<text x="137.5" y="1173.5" font-size="13" text-anchor="middle" fill="#1A1A1A">confirmar()</text>
+<rect x="205" y="1228" width="12" height="18" fill="#E6E6E6" stroke="#1A1A1A" stroke-width="1.2"/><path d="M211 1216H249V1230" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<path d="M249 1230H229" stroke="#1A1A1A" stroke-width="1.2"/>
+<path d="M232 1225L217 1230L232 1235Z" fill="#1A1A1A"/>
+<rect x="254" y="1214.875" width="177.07999999999998" height="16.25" fill="#fff"/>
+<text x="257" y="1227.5" font-size="13" text-anchor="start" fill="#1A1A1A">salvar em planos_confirmados</text>
+<path d="M199 1257H76" stroke="#1A1A1A" stroke-width="1.2" stroke-dasharray="11 5"/>
+<path d="M91 1252L76 1257L91 1262" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<text x="137.5" y="1273.5" font-size="13" text-anchor="middle" fill="#1A1A1A">plano salvo</text></svg>

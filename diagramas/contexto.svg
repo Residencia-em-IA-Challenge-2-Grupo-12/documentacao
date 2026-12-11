@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="560" viewBox="0 0 1060 560" font-family="Liberation Sans, Arial, Helvetica, sans-serif"><rect width="100%" height="100%" fill="#fff"/><rect x="10" y="10" width="1040" height="540" rx="0" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
+<path d="M10 10h210.4v16.5l-13.5 13.5H10Z" fill="#fff" stroke="#1A1A1A" stroke-width="1.2"/>
+<text x="22" y="30" font-size="14" fill="#1A1A1A"><tspan font-weight="bold">cmp</tspan><tspan dx="5">Contexto do StudyBuddy</tspan></text>
+<g stroke="#1A1A1A" stroke-width="1.3" fill="#fff"><circle cx="75" cy="132" r="7"/><path d="M75 139v17M59 145h32M75 156l-13 22M75 156l13 22" fill="none"/></g>
+<text x="75" y="195.6" font-size="13" text-anchor="middle" fill="#1A1A1A" font-weight="bold">Estudante</text>
+<rect x="180" y="65" width="540" height="450" rx="0" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
+<polyline points="180,95 720,95" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<text x="450.0" y="85" font-size="13" text-anchor="middle" fill="#1A1A1A">«subsystem» <tspan font-weight="bold">StudyBuddy</tspan></text>
+<path d="M697 72h12v15h-12ZM693 75h8v3h-8ZM693 81h8v3h-8Z" fill="#fff" stroke="#1A1A1A"/>
+<rect x="210" y="125" width="170" height="74" rx="0" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
+<path d="M361 132h12v15h-12ZM357 135h8v3h-8ZM357 141h8v3h-8Z" fill="#fff" stroke="#1A1A1A"/>
+<text x="295.0" y="150.7" font-size="12" text-anchor="middle" fill="#1A1A1A">«component»</text>
+<text x="295.0" y="167.1" font-size="13" text-anchor="middle" fill="#1A1A1A" font-weight="bold">Web</text>
+<text x="295.0" y="184.2" font-size="12" text-anchor="middle" fill="#1A1A1A">Next.js</text>
+<rect x="510" y="125" width="180" height="74" rx="0" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
+<path d="M671 132h12v15h-12ZM667 135h8v3h-8ZM667 141h8v3h-8Z" fill="#fff" stroke="#1A1A1A"/>
+<text x="600.0" y="150.7" font-size="12" text-anchor="middle" fill="#1A1A1A">«component»</text>
+<text x="600.0" y="167.1" font-size="13" text-anchor="middle" fill="#1A1A1A" font-weight="bold">API</text>
+<text x="600.0" y="184.2" font-size="12" text-anchor="middle" fill="#1A1A1A">FastAPI</text>
+<rect x="510" y="255" width="180" height="74" rx="0" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
+<path d="M671 262h12v15h-12ZM667 265h8v3h-8ZM667 271h8v3h-8Z" fill="#fff" stroke="#1A1A1A"/>
+<text x="600.0" y="280.7" font-size="12" text-anchor="middle" fill="#1A1A1A">«component»</text>
+<text x="600.0" y="297.1" font-size="13" text-anchor="middle" fill="#1A1A1A" font-weight="bold">Banco</text>
+<text x="600.0" y="314.2" font-size="12" text-anchor="middle" fill="#1A1A1A">PostgreSQL 17 + pgvector</text>
+<rect x="210" y="370" width="170" height="74" rx="0" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
+<path d="M361 377h12v15h-12ZM357 380h8v3h-8ZM357 386h8v3h-8Z" fill="#fff" stroke="#1A1A1A"/>
+<text x="295.0" y="395.7" font-size="12" text-anchor="middle" fill="#1A1A1A">«component»</text>
+<text x="295.0" y="412.1" font-size="13" text-anchor="middle" fill="#1A1A1A" font-weight="bold">Ingestão</text>
+<text x="295.0" y="429.2" font-size="12" text-anchor="middle" fill="#1A1A1A">CLI</text>
+<rect x="830" y="85" width="190" height="66" rx="0" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
+<text x="925.0" y="106.7" font-size="12" text-anchor="middle" fill="#1A1A1A">«external»</text>
+<text x="925.0" y="123.0" font-size="13" text-anchor="middle" fill="#1A1A1A" font-weight="bold">Google Calendar</text>
+<text x="925.0" y="140.2" font-size="12" text-anchor="middle" fill="#1A1A1A">opcional</text>
+<rect x="830" y="175" width="190" height="66" rx="0" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
+<text x="925.0" y="196.7" font-size="12" text-anchor="middle" fill="#1A1A1A">«external»</text>
+<text x="925.0" y="213.1" font-size="13" text-anchor="middle" fill="#1A1A1A" font-weight="bold">Ollama</text>
+<text x="925.0" y="230.2" font-size="12" text-anchor="middle" fill="#1A1A1A">modelos locais</text>
+<rect x="830" y="342" width="190" height="66" rx="0" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
+<text x="925.0" y="363.7" font-size="12" text-anchor="middle" fill="#1A1A1A">«external»</text>
+<text x="925.0" y="380.1" font-size="13" text-anchor="middle" fill="#1A1A1A" font-weight="bold">Databricks</text>
+<text x="925.0" y="397.2" font-size="12" text-anchor="middle" fill="#1A1A1A">bronze, prata e ouro</text>
+<rect x="830" y="432" width="190" height="70" rx="0" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
+<text x="925.0" y="448.2" font-size="12" text-anchor="middle" fill="#1A1A1A">«external»</text>
+<text x="925.0" y="464.6" font-size="13" text-anchor="middle" fill="#1A1A1A" font-weight="bold">APIs científicas</text>
+<text x="925.0" y="481.7" font-size="12" text-anchor="middle" fill="#1A1A1A">Europe PMC, OpenAlex,</text>
+<text x="925.0" y="496.7" font-size="12" text-anchor="middle" fill="#1A1A1A">DOAJ, Semantic Scholar</text>
+<polyline points="95,162 210,162" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<rect x="123.54" y="142.5" width="22.919999999999998" height="15.0" fill="#fff"/>
+<text x="135" y="154.2" font-size="12" text-anchor="middle" fill="#1A1A1A">usa</text>
+<polyline points="380,162 510,162" fill="none" stroke="#1A1A1A" stroke-width="1.2" stroke-dasharray="8 4"/>
+<polyline points="497.0,157.0 510,162 497.0,167.0" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<rect x="405.34000000000003" y="142.5" width="79.32" height="15.0" fill="#fff"/>
+<text x="445" y="154.2" font-size="12" text-anchor="middle" fill="#1A1A1A">HTTP + Bearer</text>
+<polyline points="690,140 830,140" fill="none" stroke="#1A1A1A" stroke-width="1.2" stroke-dasharray="8 4"/>
+<polyline points="817.0,135.0 830,140 817.0,145.0" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<rect x="746.62" y="120.5" width="56.76" height="15.0" fill="#fff"/>
+<text x="775" y="132.2" font-size="12" text-anchor="middle" fill="#1A1A1A">OAuth 2.0</text>
+<polyline points="690,188 830,188" fill="none" stroke="#1A1A1A" stroke-width="1.2" stroke-dasharray="8 4"/>
+<polyline points="817.0,183.0 830,188 817.0,193.0" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<rect x="760.72" y="168.5" width="28.56" height="15.0" fill="#fff"/>
+<text x="775" y="180.2" font-size="12" text-anchor="middle" fill="#1A1A1A">HTTP</text>
+<polyline points="600,199 600,255" fill="none" stroke="#1A1A1A" stroke-width="1.2" stroke-dasharray="8 4"/>
+<polyline points="605.0,242.0 600,255 595.0,242.0" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<rect x="588.54" y="218.5" width="22.919999999999998" height="15.0" fill="#fff"/>
+<text x="600" y="230.2" font-size="12" text-anchor="middle" fill="#1A1A1A">SQL</text>
+<polyline points="380,385 600,385 600,329" fill="none" stroke="#1A1A1A" stroke-width="1.2" stroke-dasharray="8 4"/>
+<polyline points="595.0,342.0 600,329 605.0,342.0" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<rect x="454.44" y="377.5" width="51.12" height="15.0" fill="#fff"/>
+<text x="480" y="389.2" font-size="12" text-anchor="middle" fill="#1A1A1A">publicar</text>
+<polyline points="380,405 790,405 790,375 830,375" fill="none" stroke="#1A1A1A" stroke-width="1.2" stroke-dasharray="8 4"/>
+<polyline points="817.0,370.0 830,375 817.0,380.0" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<rect x="625.98" y="397.5" width="68.03999999999999" height="15.0" fill="#fff"/>
+<text x="660" y="409.2" font-size="12" text-anchor="middle" fill="#1A1A1A">sincronizar</text>
+<polyline points="295,444 295,470 830,470" fill="none" stroke="#1A1A1A" stroke-width="1.2" stroke-dasharray="8 4"/>
+<polyline points="817.0,465.0 830,470 817.0,475.0" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<rect x="514.7" y="462.5" width="90.6" height="15.0" fill="#fff"/>
+<text x="560" y="474.2" font-size="12" text-anchor="middle" fill="#1A1A1A">coletar artigos</text></svg>

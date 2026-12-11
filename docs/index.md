@@ -8,6 +8,18 @@ Documentação do projeto Challenge 2 (Residência em IA - Grupo 12).
 
 O projeto propõe uma plataforma de apoio ao planejamento, à periodização e ao acompanhamento de estudos, voltada a estudantes que precisam conciliar objetivos de aprendizagem, prazos e compromissos pessoais. O foco é a gestão do processo de estudar, com planos que se adaptam ao ritmo individual e aos imprevistos, sem gerar culpa, sobrecarga de organização ou prejuízo ao descanso.
 
+## Por onde começar
+
+| Quero saber | Página |
+| :-- | :-- |
+| Que problema o projeto resolve | [Cenário e Problema](definicao-do-projeto/cenario-e-problema.md) |
+| Como o sistema funciona | [Arquitetura](plataforma/arquitetura.md) |
+| Como rodar na minha máquina | [Execução e Implantação](plataforma/execucao.md) |
+| Se os resultados são bons | [Métricas do RAG](pesquisa/index.md) e [dos agentes](plataforma/metricas-e-relatorios.md) |
+| Por que cada modelo foi escolhido | [Escolha de Modelos](pesquisa/escolha-de-modelos.md) |
+| Por que cada decisão foi tomada | [Decisões de Arquitetura](decisoes/index.md) |
+| Como contribuir com o código | [Fluxo de Desenvolvimento](engenharia/fluxo-de-desenvolvimento.md) |
+
 ## Sumário
 
 - [Definição do Projeto](definicao-do-projeto/index.md)
@@ -24,10 +36,29 @@ O projeto propõe uma plataforma de apoio ao planejamento, à periodização e a
 - Elicitação
     - [Entrevista](elicitacao/entrevista.md)
     - [Workshop](elicitacao/workshop.md)
+- Aplicação
+    - [Arquitetura](plataforma/arquitetura.md)
+    - [Stack Tecnológica](plataforma/stack.md)
+    - [Execução e Implantação](plataforma/execucao.md)
+    - [Produção e CI/CD](plataforma/producao-e-cicd.md)
+    - [Monitoramento e Drift](plataforma/monitoramento-e-drift.md)
+    - [Segurança e Privacidade](plataforma/seguranca-e-privacidade.md)
+    - [Custos](plataforma/custos.md)
+    - [Métricas e Relatórios](plataforma/metricas-e-relatorios.md)
+    - [Ingestão](plataforma/ingestao.md) e [Medalhão no Databricks](plataforma/medalhao-databricks.md)
+    - [Contrato da Jornada](plataforma/contrato-jornada.md) e [Contrato HTTP /api/v1](plataforma/contrato-http-api-v1.md)
+    - [Demonstração](plataforma/demonstracao.md) e [Ensaio e Estabilidade](plataforma/ensaio-e-estabilidade.md)
+    - [Próximos Passos](plataforma/proximos-passos.md)
+- Engenharia
+    - [Fluxo de Desenvolvimento](engenharia/fluxo-de-desenvolvimento.md)
+    - [Padrões e Manutenibilidade](engenharia/padroes-e-manutenibilidade.md)
+- [Design](design/README.md)
 - [Mecanismo RAG](mecanismo-rag/index.md)
 - [Pesquisa e Métricas](pesquisa/index.md)
     - [Fundamentos](pesquisa/fundamentos.md)
     - [Semana 3: LLM x RAG](pesquisa/semana3/index.md)
+    - [Escolha de Modelos](pesquisa/escolha-de-modelos.md)
+    - [Avaliação dos Guardrails](pesquisa/guardrails.md)
 - [Decisões de Arquitetura (ADR)](decisoes/index.md)
 - Contribuição
     - [Guia de Contribuição](contribuicao/guia-de-contribuicao.md)

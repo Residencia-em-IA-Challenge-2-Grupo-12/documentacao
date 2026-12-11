@@ -1,6 +1,6 @@
 # ADR-0008: Escrita na agenda com WriteGate e aprovação do estudante
 
-- **Status:** Proposta (em consolidação no épico 13)
+- **Status:** Aceita (implementada nos PRs [#219](https://github.com/Residencia-em-IA-Challenge-2-Grupo-12/studybuddy/pull/219) e [#228](https://github.com/Residencia-em-IA-Challenge-2-Grupo-12/studybuddy/pull/228) do studybuddy)
 - **Origem:** [ADR-0007](0007-google-calendar-somente-leitura.md), [épico 13](https://github.com/Residencia-em-IA-Challenge-2-Grupo-12/studybuddy/issues/142) e [proposta de escrita na agenda em StudyBuddy](https://github.com/Residencia-em-IA-Challenge-2-Grupo-12/studybuddy/blob/feat/migracao-study-atlas/docs/adr-0008-escrita-agenda-writegate.md)
 
 ## Contexto

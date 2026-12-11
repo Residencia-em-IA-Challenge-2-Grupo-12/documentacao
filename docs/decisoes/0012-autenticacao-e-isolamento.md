@@ -12,12 +12,12 @@ Até o épico 8, a API identificava o estudante por um header (`X-Estudante-Id`)
 - Cadastro com e-mail e senha só com o consentimento aceito na versão atual do termo; a versão e a data ficam gravadas.
 - Senha guardada com scrypt e sal. Login devolve um token opaco aleatório; o banco guarda só o hash do token, com validade de `SESSAO_HORAS`.
 - Toda rota da jornada resolve o estudante pela sessão (`Authorization: Bearer`); sem sessão, 401. O header antigo só vale com `AUTH_OBRIGATORIA=false`, em desenvolvimento.
-- `DELETE /conta`, com a senha, apaga as tabelas do estudante, a coleção de materiais no ChromaDB, a auditoria das chamadas a LLM e a conta com as sessões.
+- `DELETE /conta`, com a senha, apaga as tabelas do estudante, os trechos dos materiais no pgvector, a auditoria das chamadas a LLM e a conta com as sessões.
 
 ## Alternativas Consideradas
 
 - **JWT assinado:** não precisa de consulta ao banco, mas não dá para revogar no logout ou na exclusão sem lista de bloqueio.
-- **Login com Google (OAuth/OIDC):** proposto na migração do épico [13]; fica para depois, mantendo e-mail e senha como base nos testes.
+- **Login só com Google (OAuth/OIDC):** descartado como única forma. O login Google foi acrescentado depois, nas rotas `/api/v1`, ao lado de e-mail e senha ([ADR-0008](0008-escrita-agenda-writegate.md)).
 
 ## Consequências
 

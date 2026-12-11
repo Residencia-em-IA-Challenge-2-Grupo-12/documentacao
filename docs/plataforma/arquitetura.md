@@ -7,17 +7,9 @@ Visão de alto nível do StudyBuddy como está no repositório da plataforma ([s
 
 ## Contexto
 
-```mermaid
-flowchart LR
-    E(["Estudante"]) -->|navegador| W["StudyBuddy Web<br/>Next.js"]
-    W -->|HTTP + Bearer| A["StudyBuddy API<br/>FastAPI"]
-    A -->|modelos locais| O["Ollama<br/>(host)"]
-    A -->|SQL + busca vetorial| P[("PostgreSQL 17<br/>+ pgvector")]
-    A -.->|leitura; escrita só com aprovação<br/>opcional| G["Google Calendar"]
-    I["Ingestão<br/>(CLI)"] -->|bronze| D["Databricks<br/>bronze, prata, ouro"]
-    I -->|publicar em rag.*| P
-    F["APIs científicas<br/>Europe PMC, OpenAlex, DOAJ,<br/>Semantic Scholar, Unpaywall"] --> I
-```
+[![Diagrama de componentes: o estudante usa a Web, que chama a API; a API usa o banco, o Ollama e o Google Calendar; a Ingestão coleta artigos, sincroniza com o Databricks e publica no banco](../assets/diagramas/contexto.png)](../assets/diagramas/contexto.png)
+
+*Contexto do StudyBuddy: o que é do sistema e o que é externo.*
 
 - O estudante só fala com a web; a web só fala com a API.
 - A API nunca consulta o Databricks para responder: ela lê a base científica publicada pela ingestão no schema `rag` do Postgres ([Ingestão](ingestao.md)).
@@ -25,24 +17,9 @@ flowchart LR
 
 ## Containers
 
-```mermaid
-flowchart TB
-    subgraph host["Máquina de execução"]
-        subgraph compose["docker compose"]
-            WEB["web :3000<br/>Next.js 15 / React 19"]
-            API["api :8000<br/>FastAPI + Uvicorn"]
-            DB[("db :5433<br/>Postgres 17 + pgvector<br/>schemas rag, app,<br/>auditoria, bronze")]
-            ING["ingestao<br/>(perfil próprio)"]
-        end
-        OLL["Ollama :11434<br/>fora do Docker"]
-    end
-    DBX["Databricks<br/>Unity Catalog"]
-    WEB --> API
-    API --> OLL
-    API --> DB
-    ING --> DB
-    ING --> DBX
-```
+[![Diagrama de implantação: o navegador recebe as páginas do web e chama a api direto; api e ingestao usam o Postgres e o Ollama; só a ingestao fala com o Databricks](../assets/diagramas/implantacao-containers.png)](../assets/diagramas/implantacao-containers.png)
+
+*Implantação do StudyBuddy. Só o Ollama roda fora do Docker.*
 
 | Container | Responsabilidade | Dados |
 | :-- | :-- | :-- |
@@ -54,6 +31,10 @@ flowchart TB
 | Databricks | Camadas prata e ouro em notebooks ([Medalhão](medalhao-databricks.md)) | Unity Catalog `studybuddy.*` |
 
 ### Schemas do Postgres
+
+[![Diagrama de classes com as tabelas dos schemas app, rag, auditoria e bronze e as suas chaves estrangeiras](../assets/diagramas/classes-schemas.png)](../assets/diagramas/classes-schemas.png)
+
+*Tabelas por schema. O losango marca a tabela dona: apagar a linha dela apaga as dependentes no schema `app`.*
 
 O schema oficial são as migrações em `scripts/sql/`, aplicadas por `make migrate` (na ordem `bronze`, `rag`, `app`, `auditoria`). A API não cria tabelas em tempo de execução.
 
@@ -68,17 +49,18 @@ Sem `DATABASE_URL`, a API sobe com repositórios em memória. Isso serve só par
 
 ## Camadas do backend
 
+[![Diagrama de pacotes com as quatro camadas do backend: apresentação usa aplicação, que usa o domínio; a infraestrutura implementa as interfaces do domínio e dependencias.py liga as portas às implementações](../assets/diagramas/componentes-backend.png)](../assets/diagramas/componentes-backend.png)
+
+*Camadas do backend ([ADR-0013](../decisoes/0013-arquitetura-em-camadas.md)).*
+
 O backend (`api/app`) é organizado em camadas, por módulo de negócio. As regras e o estudo que levou a elas estão na [ADR-0013](../decisoes/0013-arquitetura-em-camadas.md), no `AGENTS.md` (seção "Arquitetura do backend") e no `api/README.md` do repositório da plataforma.
 
-```text
-apresentação   router.py, schemas HTTP, middlewares       recebe HTTP, valida, chama o service, traduz erro em status
-     ↓
-aplicação      service.py                                 casos de uso: orquestra domínio e repositórios
-     ↓
-domínio        agentes/, contratos, regras, validation    regras puras; não conhece HTTP, banco, LLM nem Google
-     ↑ (implementa as interfaces do domínio)
-infraestrutura repositorio_pg.py, app/infra/              Postgres/pgvector, Ollama, Google Agenda, MLflow, cifra
-```
+| Camada | Onde fica | Responsabilidade |
+| :-- | :-- | :-- |
+| Apresentação | `router.py`, schemas HTTP, middlewares | recebe HTTP, valida, chama o service e traduz erro em status |
+| Aplicação | `service.py` | casos de uso: orquestra domínio e repositórios |
+| Domínio | `agentes/`, `guardrails/`, contratos, regras, `validation` | regras puras; não conhece HTTP, banco, LLM nem Google |
+| Infraestrutura | `repositorio_pg.py`, `app/infra/` | Postgres/pgvector, Ollama, Google Agenda, MLflow e cifra |
 
 - A dependência só aponta para baixo. O domínio pede o LLM e a busca às portas de `app/core/` (`modelos_llm.py`, `busca_cientifica.py`); quem liga essas portas ao Ollama e ao pgvector é `app/dependencias.py`, o único lugar que escolhe implementações concretas.
 - Os repositórios têm uma versão Postgres (`repositorio_pg.py`) e uma em memória (`repositorio_memoria.py`), com o mesmo teste de contrato.
@@ -96,6 +78,9 @@ infraestrutura repositorio_pg.py, app/infra/              Postgres/pgvector, Oll
 | `maestro` | Sessão da conversa, classificação da mensagem no assistente, notificações e agendador do check-in matinal ([1.1], [1.4]) |
 | `assistente` | Perguntas do estudante (pipeline clássico ou de agentes), sobre os artigos ou os materiais enviados |
 | `multimodal` | Guardrails de arquivo, leitura de PDF, imagem, DOCX, PPTX e texto, extração dos materiais, revisão e confirmação |
+| `jornada` | Rotas `/api/v1/*`: login Google, prévia e confirmação do plano, calendário ([Contrato HTTP](contrato-http-api-v1.md)) |
+| `agenda_escrita` | Escrita aprovada no Google Calendar: `WriteGate` e conferência da aprovação ([ADR-0008](../decisoes/0008-escrita-agenda-writegate.md)) |
+| `metricas` | Eventos e resumo das métricas de produto ([11.4]) |
 | `rag` | Busca no pgvector (`rag.chunks`), porteiro de distância, verificador de citações, pipeline clássico, `make indice` |
 
 Fora dos módulos: `app/core/` (configuração, cifra, rastreio e as portas do domínio) e `app/infra/` (`llm.py`, `ollama_http.py`, `google_agenda.py`, `auditoria.py`, `observabilidade.py`).
@@ -104,27 +89,13 @@ Fora dos módulos: `app/core/` (configuração, cifra, rastreio e as portas do d
 
 O pedido de plano (`POST /fluxo/plano`) passa pelo Maestro, que substitui o pipeline Triagem + Planejador no planejamento. A orquestração é código ([ADR-0010](../decisoes/0010-orquestracao-pelo-maestro.md)): a ordem dos agentes, o limite do loop e o que pode ser entregue não dependem de LLM. Um modelo pequeno só classifica o texto do pedido, quando há um, e as regras assumem se ele falhar. O plano só vira compromisso quando o estudante confirma, e a confirmação grava apenas no StudyBuddy.
 
-```mermaid
-flowchart TD
-    P(["Pedido de plano<br/>POST /fluxo/plano"]) --> T{"Pedido com<br/>texto livre?"}
-    T -->|sim| G["Guardrails<br/>regras + gatekeeper"]
-    T -->|não| R
-    G -->|bloqueado| B(["Veredito com a<br/>resposta fixa da categoria"])
-    G -->|permitido| CL["Maestro<br/>classifica intenção e rota<br/>(LLM pequeno ou regras)"]
-    CL --> R["Research<br/>monta o ContextoEstudante"]
-    R --> M["Maestro<br/>diretiva: planejar, reajustar<br/>ou reducao_danos"]
-    M --> AN["Analysis<br/>propõe a PropostaGrade"]
-    AN --> V["Validation<br/>CONFLITO_AGENDA, INTEGRIDADE_CIRCADIANA,<br/>SOBRECARGA"]
-    V -->|reprovado e ainda há reajuste| AJ["Analysis<br/>reajusta só o que foi apontado"]
-    AJ --> V
-    V -->|aprovado| J["Analysis<br/>justifica as técnicas (LLM)"]
-    V -->|reprovado após MAESTRO_MAX_REAJUSTES| C
-    J --> C["Communication<br/>MensagemFinal com tom pelo check-in"]
-    C --> W["Web mostra a grade<br/>para revisão"]
-    W --> CF["Estudante confirma<br/>POST /fluxo/confirmar"]
-    CF --> S[("app.planos_confirmados")]
-    S -.->|"se o estudante pediu<br/>para sincronizar"| WG["WriteGate<br/>grava na agenda"]
-```
+[![Diagrama de atividade em três raias: estudante, regras em código e LLM local, do pedido do plano até a confirmação](../assets/diagramas/atividade-plano.png)](../assets/diagramas/atividade-plano.png)
+
+*Montagem do plano. Só a raia de baixo usa LLM; a grade e a validação são regras.*
+
+[![Máquina de estados do plano: proposto ou reprovado, confirmado e, se houver sincronização, sincronizado, conflito_versao, falha_parcial ou erro](../assets/diagramas/estados-plano.png)](../assets/diagramas/estados-plano.png)
+
+*Estados do plano. A resposta da confirmação traz o estado da agenda em `sincronizacao_status`.*
 
 - Montar ou recalcular o plano nunca escreve na agenda. A confirmação grava primeiro no StudyBuddy e só escreve no Google Calendar se o estudante conectou a agenda para escrita e marcou a sincronização, que vem desmarcada ([ADR-0008](../decisoes/0008-escrita-agenda-writegate.md), WriteGate).
 - A sincronização só acontece se a agenda e a proposta forem as mesmas da prévia, que vale 30 minutos. Se algo mudou, o plano fica salvo no StudyBuddy e a resposta traz `conflito_versao`. As sessões passadas mantidas no plano não são apagadas da agenda, nem criadas nela.
@@ -137,71 +108,15 @@ flowchart TD
 
 ### Sequência
 
-```mermaid
-sequenceDiagram
-    autonumber
-    actor E as Estudante
-    participant W as Web
-    participant A as API /fluxo/plano
-    participant G as Guardrails
-    participant R as Research
-    participant M as Maestro
-    participant AN as Analysis
-    participant V as Validation
-    participant C as Communication
-    E->>W: pede o plano da semana
-    W->>A: POST /fluxo/plano (Bearer)
-    A->>M: planejar(estudante, semana, pedido)
-    opt pedido com texto
-        M->>G: verificar(pedido)
-        G-->>M: Veredito
-        Note over M: bloqueado: devolve só o veredito
-        M->>M: classificar intenção e rota
-    end
-    M->>R: montar_contexto
-    R-->>M: ContextoEstudante
-    Note over M: diretiva: planejar, reajustar ou reducao_danos (exaustão)
-    M->>AN: propor(contexto, diretiva)
-    AN-->>M: PropostaGrade
-    loop até aprovar ou MAESTRO_MAX_REAJUSTES (3)
-        M->>V: validar(proposta, contexto)
-        V-->>M: ResultadoValidacao
-        M->>AN: reajustar(proposta, violações)
-    end
-    M->>AN: justificar (LLM, só se aprovado)
-    M->>C: montar_mensagem(grade, check-in, evidências)
-    C-->>M: MensagemFinal
-    M-->>A: ResultadoPlano + rastro
-    A-->>W: PlanoOut (proposta, validação, mensagem, rastro)
-    W-->>E: grade da semana para revisar
-    E->>W: confirma
-    W->>A: POST /fluxo/confirmar (grava só no StudyBuddy)
-```
+[![Diagrama de sequência do plano: a API chama o Maestro, que aciona Guardrails, Research, Analysis, Validation e Communication, e o estudante confirma no fim](../assets/diagramas/sequencia-plano.png)](../assets/diagramas/sequencia-plano.png)
+
+*Chamadas entre os agentes até o plano confirmado. O pedido é `POST /fluxo/plano` e a confirmação, `POST /fluxo/confirmar`.*
 
 ## Check-in matinal
 
-```mermaid
-sequenceDiagram
-    autonumber
-    participant AG as Agendador (API)
-    participant M as Maestro
-    participant DB as app.notificacoes
-    participant W as Web
-    actor E as Estudante
-    loop a cada minuto
-        AG->>AG: quem acordou agora, no próprio fuso?
-        AG->>M: evento de sistema
-        M-->>AG: DiretivaMaestro(intencao = "check-in")
-        AG->>DB: cria o aviso (um por dia)
-    end
-    W->>DB: GET /estudantes/{id}/notificacoes (pela API)
-    W-->>E: "Como você está hoje?"
-    alt responde
-        E->>W: check-in: o aviso some e o plano pode ser recalculado
-    else não responde
-        Note over E,W: o plano do dia segue como estava
-    end
-```
+[![Diagrama de sequência do check-in matinal: o agendador confere a cada minuto quem acordou, cria um aviso por dia e a API o entrega quando o estudante abre a página](../assets/diagramas/sequencia-checkin.png)](../assets/diagramas/sequencia-checkin.png)
+
+*Check-in matinal. O agendador é uma tarefa do próprio processo da API.*
 
 O horário é o de acordar do perfil. O aviso sai até quatro horas depois, caso a API estivesse fora do ar, e não sai para quem já fez o check-in do dia. Ele aparece com a web aberta; não há Web Push. Decisão em [ADR-0014](../decisoes/0014-sessao-e-agendador-do-maestro.md).
 
@@ -240,29 +155,11 @@ Os contratos do multimodal (`DocumentoEnviado`, `Evidencia`, `MaterialExtraido`,
 
 ## Jornada da pergunta
 
-```mermaid
-sequenceDiagram
-    autonumber
-    actor E as Estudante
-    participant A as API /assistente/perguntar
-    participant G as Guardrails
-    participant T as Triagem
-    participant P as Planejador
-    participant RAG as pgvector
-    participant S as Sessão
-    participant VF as Verificador
-    E->>A: pergunta (sessao_id)
-    A->>S: última pergunta, se esta for continuação
-    A->>G: verificar(pergunta)
-    A->>RAG: busca k=5 + porteiro (rag.chunks ou app.material_trechos do estudante)
-    A->>T: diagnóstico (pipeline de agentes)
-    A->>P: resposta com citações [Fonte: ...]
-    P-->>A: texto
-    A->>VF: confere as citações (regras)
-    A->>A: classifica a intenção (Maestro)
-    A->>S: guarda pergunta, resposta e intenção
-    A-->>E: resposta, fontes, rastro
-```
+[![Diagrama de sequência da pergunta: a API chama os guardrails, o Planejador busca os trechos, a Triagem faz o diagnóstico, o Planejador escreve a resposta e a API confere as citações](../assets/diagramas/sequencia-pergunta.png)](../assets/diagramas/sequencia-pergunta.png)
+
+*Pergunta ao assistente sobre a base de artigos, no pipeline de agentes.*
+
+Antes de `registrar_turno()`, a API classifica a intenção da pergunta, que é guardada junto com a resposta. No diagrama, `d1` é a distância do trecho mais próximo e `τ` é o corte do porteiro. O `:LLM` da Triagem e do Planejador é o `qwen3:8b` no padrão da API.
 
 A conversa volta quando o estudante reabre a página. Mensagem bloqueada pelos guardrails não é guardada. Pergunta sobre o que o estudante cadastrou ("quais materiais eu tenho e qual vence primeiro?") é respondida direto do banco, sem LLM.
 

@@ -76,14 +76,9 @@ Reaproveitável sem alteração: tokens e tipografia de `globals.css`, o padrão
 
 ### 1.2 O fluxo e o que cada passo produz
 
-```text
-onboarding ──> check-in ──> materiais ──> plano ──> confirmar e sincronizar
-   │              │             │            │              │
-   └ contexto     └ CheckIn     └ Material[] └ PropostaGrade └ (escrita)
-     (cronotipo,                 (contrato)    + MensagemFinal   não existe
-      sono, refeições,                                         no backend
-      agenda)
-```
+[![Diagrama de atividade da jornada: onboarding, check-in, materiais, plano e confirmação, com o dado que cada passo produz](../assets/diagramas/atividade-jornada-web.png)](../assets/diagramas/atividade-jornada-web.png)
+
+*Jornada na web. Quando este plano foi escrito, a escrita na agenda ainda não existia no backend.*
 
 Dependência de dados é **linear**: o plano só existe com contexto + check-in + materiais. Por isso as telas não são independentes, mesmo sendo implementáveis em paralelo.
 

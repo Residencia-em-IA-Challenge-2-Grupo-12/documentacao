@@ -28,7 +28,7 @@ O relatório da entrega da semana 3 está na pasta [`semana3/`](semana3/index.md
 | **LLM** | Modelo de linguagem que gera texto (ex.: GPT, Gemini, Qwen). |
 | **Chunk** | Pedaço de um documento. A base é cortada em chunks antes de ser indexada. |
 | **Embedding** | Vetor de números que representa o significado de um texto. Textos parecidos geram vetores próximos. |
-| **Banco vetorial** | Banco que guarda os embeddings e encontra os mais próximos de uma pergunta (aqui: ChromaDB). |
+| **Banco vetorial** | Banco que guarda os embeddings e encontra os mais próximos de uma pergunta (nos experimentos das semanas 2 e 3, ChromaDB; na aplicação, PostgreSQL com pgvector). |
 | **Top-K** | Quantos chunks a busca devolve para cada pergunta. |
 | **Gabarito** | Lista de perguntas com a resposta "certa" já conhecida, usada como régua. |
 | **Porteiro de distância** | Regra que recusa a pergunta antes de chamar o LLM quando o trecho mais próximo está longe demais da base ($d_1 > \tau$). |

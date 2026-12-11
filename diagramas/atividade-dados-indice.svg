@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="550" viewBox="0 0 1180 550" font-family="Liberation Sans, Arial, Helvetica, sans-serif"><rect width="100%" height="100%" fill="#fff"/><rect x="10" y="10" width="1160" height="530" rx="0" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
+<path d="M10 10h286.4v16.5l-13.5 13.5H10Z" fill="#fff" stroke="#1A1A1A" stroke-width="1.2"/>
+<text x="22" y="30" font-size="14" fill="#1A1A1A"><tspan font-weight="bold">activity</tspan><tspan dx="5">Atualizar a base científica</tspan></text>
+<rect x="30" y="60" width="1120" height="125" rx="0" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<rect x="30" y="60" width="32" height="125" rx="0" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
+<text transform="translate(51 122.5) rotate(-90)" text-anchor="middle" font-size="13" font-weight="bold" fill="#1A1A1A">Ingestão</text>
+<rect x="30" y="185" width="1120" height="125" rx="0" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<rect x="30" y="185" width="32" height="125" rx="0" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
+<text transform="translate(51 247.5) rotate(-90)" text-anchor="middle" font-size="13" font-weight="bold" fill="#1A1A1A">Databricks</text>
+<rect x="30" y="310" width="1120" height="210" rx="0" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<rect x="30" y="310" width="32" height="210" rx="0" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
+<text transform="translate(51 415.0) rotate(-90)" text-anchor="middle" font-size="13" font-weight="bold" fill="#1A1A1A">Publicação</text>
+<circle cx="85" cy="122" r="8" fill="#1A1A1A"/>
+<rect x="115.0" y="97.0" width="150" height="50" rx="12" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
+<text x="190" y="118.4" font-size="13" text-anchor="middle" fill="#1A1A1A">Busca e nota de</text>
+<text x="190" y="134.7" font-size="13" text-anchor="middle" fill="#1A1A1A">relevância (bge-m3)</text>
+<rect x="300.0" y="97.0" width="150" height="50" rx="12" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
+<text x="375" y="118.4" font-size="13" text-anchor="middle" fill="#1A1A1A">Baixa PDFs abertos</text>
+<text x="375" y="134.7" font-size="13" text-anchor="middle" fill="#1A1A1A">e sincroniza</text>
+<rect x="305.0" y="222.0" width="140" height="50" rx="12" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
+<text x="375" y="243.4" font-size="13" text-anchor="middle" fill="#1A1A1A">Bronze:</text>
+<text x="375" y="259.7" font-size="13" text-anchor="middle" fill="#1A1A1A">PDF e metadados</text>
+<rect x="485.0" y="222.0" width="150" height="50" rx="12" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
+<text x="560" y="243.4" font-size="13" text-anchor="middle" fill="#1A1A1A">Prata: texto,</text>
+<text x="560" y="259.7" font-size="13" text-anchor="middle" fill="#1A1A1A">qualidade e chunks</text>
+<rect x="675.0" y="222.0" width="150" height="50" rx="12" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
+<text x="750" y="243.4" font-size="13" text-anchor="middle" fill="#1A1A1A">Ouro: versão com</text>
+<text x="750" y="259.7" font-size="13" text-anchor="middle" fill="#1A1A1A">manifesto aprovado</text>
+<rect x="675.0" y="335.0" width="150" height="50" rx="12" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
+<text x="750" y="356.4" font-size="13" text-anchor="middle" fill="#1A1A1A">Grava a versão nova</text>
+<text x="750" y="372.7" font-size="13" text-anchor="middle" fill="#1A1A1A">em rag.chunks</text>
+<rect x="470.0" y="335.0" width="180" height="50" rx="12" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
+<text x="560" y="356.4" font-size="13" text-anchor="middle" fill="#1A1A1A">Portão de regressão</text>
+<text x="560" y="372.7" font-size="13" text-anchor="middle" fill="#1A1A1A">(gabarito, tolerância 0,05)</text>
+<path d="M400 345L415 360L400 375L385 360Z" fill="#fff" stroke="#1A1A1A" stroke-width="1.2"/>
+<rect x="167.5" y="335.0" width="165" height="50" rx="12" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
+<text x="250" y="356.4" font-size="13" text-anchor="middle" fill="#1A1A1A">Troca o ponteiro e o τ</text>
+<text x="250" y="372.7" font-size="13" text-anchor="middle" fill="#1A1A1A">(publicacao_ativa)</text>
+<circle cx="105" cy="360" r="11" fill="#fff" stroke="#1A1A1A" stroke-width="1.2"/><circle cx="105" cy="360" r="7" fill="#1A1A1A"/>
+<rect x="320.0" y="445.0" width="160" height="40" rx="12" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
+<text x="400" y="469.6" font-size="13" text-anchor="middle" fill="#1A1A1A">Mantém a versão ativa</text>
+<circle cx="560" cy="465" r="11" fill="#fff" stroke="#1A1A1A" stroke-width="1.2"/><circle cx="560" cy="465" r="7" fill="#1A1A1A"/>
+<polyline points="93,122 115,122" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<polyline points="102.0,117.0 115,122 102.0,127.0" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<polyline points="265,122 300,122" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<polyline points="287.0,117.0 300,122 287.0,127.0" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<polyline points="375,147 375,222" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<polyline points="380.0,209.0 375,222 370.0,209.0" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<polyline points="445,247 485,247" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<polyline points="472.0,242.0 485,247 472.0,252.0" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<polyline points="635,247 675,247" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<polyline points="662.0,242.0 675,247 662.0,252.0" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<polyline points="750,272 750,335" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<polyline points="755.0,322.0 750,335 745.0,322.0" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<text x="762" y="295.2" font-size="12" text-anchor="start" fill="#1A1A1A">embeddings bge-m3</text>
+<polyline points="675,360 650,360" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<polyline points="663.0,365.0 650,360 663.0,355.0" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<polyline points="470,360 415,360" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<polyline points="428.0,365.0 415,360 428.0,355.0" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<polyline points="385,360 333,360" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<polyline points="346.0,365.0 333,360 346.0,355.0" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<rect x="347.72" y="338.5" width="28.56" height="15.0" fill="#fff"/>
+<text x="362" y="350.2" font-size="12" text-anchor="middle" fill="#1A1A1A">[ok]</text>
+<polyline points="167,360 116,360" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<polyline points="129.0,365.0 116,360 129.0,355.0" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<polyline points="400,375 400,445" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<polyline points="405.0,432.0 400,445 395.0,432.0" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<rect x="374.44" y="400.5" width="51.12" height="15.0" fill="#fff"/>
+<text x="400" y="412.2" font-size="12" text-anchor="middle" fill="#1A1A1A">[piorou]</text>
+<polyline points="480,465 549,465" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<polyline points="536.0,460.0 549,465 536.0,470.0" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<path d="M880 92h237l13 13v48h-250Zm237 0v13h13" fill="#fff" stroke="#1A1A1A" stroke-width="1.2"/>
+<text x="890" y="111.7" font-size="12" text-anchor="start" fill="#1A1A1A">Fontes: Europe PMC, OpenAlex,</text>
+<text x="890" y="126.7" font-size="12" text-anchor="start" fill="#1A1A1A">DOAJ e Semantic Scholar.</text>
+<text x="890" y="141.7" font-size="12" text-anchor="start" fill="#1A1A1A">Só licença Creative Commons.</text>
+<path d="M880 330h237l13 13v48h-250Zm237 0v13h13" fill="#fff" stroke="#1A1A1A" stroke-width="1.2"/>
+<text x="890" y="349.7" font-size="12" text-anchor="start" fill="#1A1A1A">rollback: um UPDATE devolve o</text>
+<text x="890" y="364.7" font-size="12" text-anchor="start" fill="#1A1A1A">ponteiro à versão anterior, sem</text>
+<text x="890" y="379.7" font-size="12" text-anchor="start" fill="#1A1A1A">reindexar e sem reiniciar a API.</text>
+<path d="M880 430h237l13 13v33h-250Zm237 0v13h13" fill="#fff" stroke="#1A1A1A" stroke-width="1.2"/>
+<text x="890" y="449.7" font-size="12" text-anchor="start" fill="#1A1A1A">O portão recalibra o corte τ do</text>
+<text x="890" y="464.7" font-size="12" text-anchor="start" fill="#1A1A1A">porteiro em cada versão da base.</text></svg>

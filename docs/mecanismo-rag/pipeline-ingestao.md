@@ -1,5 +1,8 @@
 # Pipeline de Ingestao de Dados
 
+!!! note "Registro da semana 2"
+    Esta página descreve o notebook da semana 2, com ChromaDB. A ingestão em uso, com Databricks e pgvector, está em [Ingestão](../plataforma/ingestao.md).
+
 Esta pagina detalha o fluxo de extracao, transformacao e carga (*ETL*) responsavel por converter os 20 documentos cientificos brutos em vetores semanticos indexados e auditaveis no banco vetorial.
 
 ---
@@ -16,44 +19,9 @@ O pipeline de ingestao opera sob os seguintes principios operacionais:
 
 ## 2. Diagrama de Sequencia da Ingestao
 
-```mermaid
-sequenceDiagram
-    autonumber
-    actor Operador as Operador ou Script
-    participant FS as Sistema de Arquivos (./data)
-    participant Loader as Loaders (TextLoader e PyPDFLoader)
-    participant Sanitizer as Normalizador de Texto
-    participant Splitter as RecursiveCharacterTextSplitter
-    participant Embedder as Modelo de Embeddings
-    participant VectorDB as ChromaDB (Colecao residencia_ia_semana2)
+[![Diagrama de sequência da ingestão da semana 2: o notebook carrega cada artigo, divide em trechos, gera os vetores e grava no ChromaDB](../assets/diagramas/sequencia-ingestao-semana2.png)](../assets/diagramas/sequencia-ingestao-semana2.png)
 
-    Operador->>FS: Varre diretorio em busca de arquivos txt e pdf
-    FS-->>Operador: Retorna 20 artigos cientificos identificados
-    
-    loop Para cada artigo
-        Operador->>Loader: Instancia o loader adequado ao formato
-        Loader->>FS: Leitura dos bytes do arquivo (UTF-8)
-        FS-->>Loader: Conteudo textual bruto
-        Loader->>Sanitizer: Envia documento bruto com metadados
-        Sanitizer->>Sanitizer: Remove espacos anomalos e normaliza quebras
-        Sanitizer-->>Operador: Documento sanitizado
-    end
-
-    Operador->>Splitter: Submete lista de documentos higienizados
-    Note over Splitter: Aplica chunk_size=500 e overlap=50 preservando frases
-    Splitter->>Splitter: Segmenta o texto em proposicoes atomicas
-    Splitter->>Splitter: Injeta chunk_id sequencial e start_index
-    Splitter-->>Operador: Lista de chunks enriquecidos com metadados
-
-    Operador->>Embedder: Envia textos dos chunks em lote
-    Embedder->>Embedder: Gera vetores densos normalizados
-    Embedder-->>Operador: Matriz de embeddings calculada
-
-    Operador->>VectorDB: Executa rotina de verificacao e exclusao de IDs antigos
-    Operador->>VectorDB: Persiste novos IDs, Chunks, Vetores e Metadados
-    VectorDB->>VectorDB: Constroi indice HNSW e persiste em disco
-    VectorDB-->>Operador: Confirmacao de conclusao e contagem de itens
-```
+*Ingestão da semana 2, com ChromaDB. A ingestão atual está em [Ingestão](../plataforma/ingestao.md).*
 
 ---
 

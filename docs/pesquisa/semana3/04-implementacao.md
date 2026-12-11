@@ -18,13 +18,9 @@ O resto do pipeline (base, chunking de 500 com overlap de 50, embeddings, Chroma
 
 Toda busca no ChromaDB devolve, junto com cada trecho, uma **distância** até a pergunta. Quanto menor a distância, mais o trecho fala do mesmo assunto. O porteiro olha só um número, a distância do trecho **mais próximo** ($d_1$):
 
-```mermaid
-flowchart LR
-    Q["Pergunta"] --> B["Busca os 5 trechos mais próximos"]
-    B --> D{"d1 > 1,026?"}
-    D -- "sim: nem o trecho mais próximo trata do assunto" --> R["Recusa na hora, sem chamar o LLM"]
-    D -- "não" --> L["LLM lê os 5 trechos e responde (ou recusa pelo prompt)"]
-```
+[![Diagrama de atividade do porteiro: busca os 5 trechos e, se d1 passa de 1,026, recusa sem chamar o LLM](../../assets/diagramas/atividade-porteiro.png)](../../assets/diagramas/atividade-porteiro.png)
+
+*Porteiro de distância da semana 3.*
 
 A ideia: se **nem o trecho mais parecido** da base está perto da pergunta, nenhum outro estará, e não adianta pagar uma chamada ao LLM para ele concluir o óbvio. É uma regra simples, sem IA, que roda em milissegundos.
 

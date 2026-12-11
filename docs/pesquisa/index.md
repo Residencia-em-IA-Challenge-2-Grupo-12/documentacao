@@ -2,10 +2,10 @@
 
 Consolidação de todas as avaliações do mecanismo RAG do StudyBuddy, das Semanas 2 e 3: o que foi medido, como foi medido, o que os números mostraram e qual configuração foi adotada. Esta página junta as duas linhas de avaliação da Semana 3 (modelos locais e API do Gemini) e explica por que elas chegam a vereditos diferentes.
 
-!!! info "Estado (13/11/2026)"
+!!! info "Estado (11/12/2026)"
     - **Implementado:** T3 + porteiro no notebook `pesquisa/rag_pipeline_semana2.ipynb` (`TOP_K=5`, prompt do notebook e porteiro de distância com τ = 1,026). Ver [Implementação](semana3/04-implementacao.md).
     - **Medido:** as duas avaliações da Semana 3 estão completas. A Ref (k=3) da avaliação local não foi reavaliada e usa os valores da rodada anterior.
-    - **Deduzido, não medido:** a linha "T3 + porteiro", obtida a partir de T3 e T4 (ver [Resultados](semana3/02-resultados.md#t3--porteiro-a-combinação-que-sai-dos-dados)).
+    - **Medido na API em 16/11:** o T3 + porteiro e o assistente multiagente que o produto usa. O resultado ficou abaixo do que havia sido deduzido em 13/11 (ver [Depois da implementação](#depois-da-implementação)).
     - **Pendente:** conferência manual por amostragem do juiz de fidelidade à base.
 
 ## Resumo
@@ -195,8 +195,28 @@ O prejuízo do prompt revisado só aparece nas 18 perguntas em escopo: 2 pergunt
 | Busca | `bge-m3`, chunk 500 / overlap 50, k=5 |
 | Porteiro | Recusa sem chamar o LLM quando d₁ > 1,026, calibrado nas 36 paráfrases (não no gabarito de teste). Só fica ligado com o `bge-m3` |
 | Prompt | O do notebook (`RAG_SYSTEM_PROMPT`), sem as regras do T4 |
-| Resultado esperado | Completude 0,91, fidelidade 0,98, recusa 10/10, recusa indevida 0/18, citação correta em 100%, 6 de 10 recusas em 0,14 s sem LLM |
+| Resultado esperado (deduzido; o medido está [abaixo](#depois-da-implementação)) | Completude 0,91, fidelidade 0,98, recusa 10/10, recusa indevida 0/18, citação correta em 100%, 6 de 10 recusas em 0,14 s sem LLM |
 | Modo de contingência | Busca pura (T2) com o porteiro, quando o LLM estiver indisponível |
+
+## Depois da implementação
+
+As mesmas 28 perguntas foram refeitas em 2026-11-16, com o código da API. Fonte: [`comparacao.md`](https://github.com/Residencia-em-IA-Challenge-2-Grupo-12/studybuddy/blob/develop/pesquisa/metricas/relatorios/comparacao.md).
+
+| Métrica | T3, no notebook | T3 + porteiro, na API | Multiagente (Triagem e Planejador) |
+| :-- | --: | --: | --: |
+| **Taxa de sucesso** | **0,93** | 0,79 | 0,86 |
+| Completude | 0,91 | 0,85 | 0,88 |
+| Completude das parafraseadas | 0,89 | 0,78 | 0,83 |
+| Fidelidade à base | 0,98 | 0,95 | 0,95 |
+| Relevância | 0,94 | 0,92 | 0,78 |
+| Recusa correta / indevida | 1,00 / 0,00 | 1,00 / 0,00 | 1,00 / 0,00 |
+| Latência p50 das respostas | 20,8 s | 29,5 s | 60,5 s |
+| Chamadas ao LLM (28 perguntas) | 28 | 22 | 44 |
+
+- **O porteiro cumpriu o papel dele.** Recusou 10 de 10 perguntas fora do escopo, nenhuma válida, e economizou 6 chamadas ao LLM.
+- **A taxa de sucesso caiu de 0,93 para 0,79.** São 4 perguntas a menos. A completude cai nas parafraseadas e se mantém nas diretas e nas multi-fonte. A causa não foi investigada.
+- **O multiagente recupera parte da perda, com o dobro do tempo.** Ele acerta 24 das 28, contra 22 do T3 + porteiro e 26 do T3.
+- Com 28 perguntas, cada uma vale 0,036, e diferenças de uma ou duas podem ser ruído. A direção merece nova medição antes de novas mudanças no assistente.
 
 ## Próximos passos
 
@@ -207,6 +227,7 @@ O prejuízo do prompt revisado só aparece nas 18 perguntas em escopo: 2 pergunt
 5. Recalibrar o porteiro com perguntas reais de estudantes, quando houver uso.
 6. Repetir o `qwen3-embedding` com o prefixo de instrução.
 7. Medir a latência de T3 e T4 na mesma sessão.
+8. Investigar por que a versão da API acerta menos perguntas parafraseadas que o notebook.
 
 ## Limitações
 

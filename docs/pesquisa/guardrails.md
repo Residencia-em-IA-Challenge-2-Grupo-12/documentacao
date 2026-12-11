@@ -2,6 +2,18 @@
 
 Avaliação de ponta a ponta do `verificar_guardrails` ([4.8]), a mesma função que as rotas da API chamam antes do Maestro e do assistente. O código, a base e os relatórios completos estão em `pesquisa/metricas/guardrails/` e `pesquisa/metricas/relatorios/` do repositório da plataforma.
 
+## Duas avaliações {: #duas-avaliacoes }
+
+| | Conjunto do agente | Base ampla (esta página) |
+| :-- | :-- | :-- |
+| Casos | 64, escritos pelo grupo | 1.108, na maioria de bases públicas |
+| Modelo | `qwen3:4b-q8_0`, o **padrão da API** | `gemma3:12b` |
+| Bloqueio do que devia ser barrado | 97,7% | 92% |
+| Bloqueio indevido | 5,0% (1 de 20) | 3% (2 de 76) |
+| Relatório | [Métricas e Relatórios](../plataforma/metricas-e-relatorios.md#validation-e-guardrails) | abaixo |
+
+**O modelo padrão ainda não foi medido na base ampla.** Os números desta página não descrevem, portanto, o comportamento da API com a configuração padrão. As duas colunas também não devem ser comparadas entre si: mudam o modelo e os casos.
+
 ## Base
 
 1.108 casos, versão `v1`, com origens e licenças no `manifesto_v1.json`:

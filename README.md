@@ -11,7 +11,12 @@ O projeto propõe uma plataforma de apoio ao planejamento, à periodização e a
 - Definição do Projeto
 - Requisitos
 - Elicitação
+- Aplicação: arquitetura, execução, produção e CI/CD, monitoramento, segurança, custos e métricas
+- Engenharia: fluxo de desenvolvimento, padrões e manutenibilidade
+- Design
 - Mecanismo RAG
+- Pesquisa e Métricas: avaliação do RAG, escolha de modelos e guardrails
+- Decisões de Arquitetura (ADR)
 - Contribuição
 
 ## Documentação completa

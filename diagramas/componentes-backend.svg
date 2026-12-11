@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="690" viewBox="0 0 1100 690" font-family="Liberation Sans, Arial, Helvetica, sans-serif"><rect width="100%" height="100%" fill="#fff"/><rect x="10" y="10" width="1080" height="670" rx="0" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
+<path d="M10 10h253.6v16.5l-13.5 13.5H10Z" fill="#fff" stroke="#1A1A1A" stroke-width="1.2"/>
+<text x="22" y="30" font-size="14" fill="#1A1A1A"><tspan font-weight="bold">pkg</tspan><tspan dx="5">Camadas do backend (api/app)</tspan></text>
+<rect x="50" y="65" width="113.19999999999999" height="22" rx="0" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
+<rect x="50" y="87" width="610" height="82" rx="0" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
+<text x="60" y="80.5" font-size="13" text-anchor="start" fill="#1A1A1A" font-weight="bold">Apresentação</text>
+<text x="355" y="155.2" font-size="12" text-anchor="middle" fill="#1A1A1A">recebe HTTP, valida, chama o service e traduz erro em status</text>
+<rect x="77.5" y="99" width="175" height="32" rx="0" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
+<text x="165.0" y="119.5" font-size="13" text-anchor="middle" fill="#1A1A1A" font-weight="bold">router.py</text>
+<rect x="267.5" y="99" width="175" height="32" rx="0" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
+<text x="355.0" y="119.5" font-size="13" text-anchor="middle" fill="#1A1A1A" font-weight="bold">schemas HTTP</text>
+<rect x="457.5" y="99" width="175" height="32" rx="0" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
+<text x="545.0" y="119.5" font-size="13" text-anchor="middle" fill="#1A1A1A" font-weight="bold">middlewares</text>
+<rect x="50" y="213" width="90.39999999999999" height="22" rx="0" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
+<rect x="50" y="235" width="610" height="82" rx="0" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
+<text x="60" y="228.6" font-size="13" text-anchor="start" fill="#1A1A1A" font-weight="bold">Aplicação</text>
+<text x="355" y="303.2" font-size="12" text-anchor="middle" fill="#1A1A1A">casos de uso: orquestra domínio e repositórios</text>
+<rect x="267.5" y="247" width="175" height="32" rx="0" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
+<text x="355.0" y="267.6" font-size="13" text-anchor="middle" fill="#1A1A1A" font-weight="bold">service.py</text>
+<rect x="50" y="361" width="75.19999999999999" height="22" rx="0" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
+<rect x="50" y="383" width="610" height="82" rx="0" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
+<text x="60" y="376.6" font-size="13" text-anchor="start" fill="#1A1A1A" font-weight="bold">Domínio</text>
+<text x="355" y="451.2" font-size="12" text-anchor="middle" fill="#1A1A1A">regras puras: não conhece HTTP, banco, LLM nem Google</text>
+<rect x="77.5" y="395" width="175" height="32" rx="0" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
+<text x="165.0" y="415.6" font-size="13" text-anchor="middle" fill="#1A1A1A" font-weight="bold">agentes</text>
+<rect x="267.5" y="395" width="175" height="32" rx="0" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
+<text x="355.0" y="415.6" font-size="13" text-anchor="middle" fill="#1A1A1A" font-weight="bold">guardrails</text>
+<rect x="457.5" y="395" width="175" height="32" rx="0" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
+<text x="545.0" y="415.6" font-size="13" text-anchor="middle" fill="#1A1A1A" font-weight="bold">contratos e regras</text>
+<rect x="50" y="509" width="128.39999999999998" height="22" rx="0" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
+<rect x="50" y="531" width="610" height="82" rx="0" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
+<text x="60" y="524.5" font-size="13" text-anchor="start" fill="#1A1A1A" font-weight="bold">Infraestrutura</text>
+<text x="355" y="599.2" font-size="12" text-anchor="middle" fill="#1A1A1A">Postgres/pgvector, Ollama, Google Agenda, MLflow e cifra</text>
+<rect x="172.5" y="543" width="175" height="32" rx="0" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
+<text x="260.0" y="563.5" font-size="13" text-anchor="middle" fill="#1A1A1A" font-weight="bold">repositorio_pg.py</text>
+<rect x="362.5" y="543" width="175" height="32" rx="0" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
+<text x="450.0" y="563.5" font-size="13" text-anchor="middle" fill="#1A1A1A" font-weight="bold">app/infra</text>
+<polyline points="355,169 355,235" fill="none" stroke="#1A1A1A" stroke-width="1.2" stroke-dasharray="8 4"/>
+<polyline points="360.0,222.0 355,235 350.0,222.0" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<rect x="337.9" y="188.5" width="34.2" height="15.0" fill="#fff"/>
+<text x="355" y="200.2" font-size="12" text-anchor="middle" fill="#1A1A1A">«use»</text>
+<polyline points="355,317 355,383" fill="none" stroke="#1A1A1A" stroke-width="1.2" stroke-dasharray="8 4"/>
+<polyline points="360.0,370.0 355,383 350.0,370.0" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<rect x="337.9" y="336.5" width="34.2" height="15.0" fill="#fff"/>
+<text x="355" y="348.2" font-size="12" text-anchor="middle" fill="#1A1A1A">«use»</text>
+<polyline points="355,531 355,465" fill="none" stroke="#1A1A1A" stroke-width="1.2" stroke-dasharray="8 4"/>
+<polygon points="350.0,478.0 355,465 360.0,478.0" fill="#fff" stroke="#1A1A1A" stroke-width="1.2"/>
+<text x="372" y="492.2" font-size="12" text-anchor="start" fill="#1A1A1A">implementa as interfaces do domínio</text>
+<rect x="790" y="213" width="250" height="104" rx="0" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
+<path d="M1021 220h12v15h-12ZM1017 223h8v3h-8ZM1017 229h8v3h-8Z" fill="#fff" stroke="#1A1A1A"/>
+<text x="915.0" y="246.2" font-size="12" text-anchor="middle" fill="#1A1A1A">«component»</text>
+<text x="915.0" y="262.6" font-size="13" text-anchor="middle" fill="#1A1A1A" font-weight="bold">dependencias.py</text>
+<text x="915.0" y="279.7" font-size="12" text-anchor="middle" fill="#1A1A1A">único lugar que escolhe</text>
+<text x="915.0" y="294.7" font-size="12" text-anchor="middle" fill="#1A1A1A">a implementação concreta</text>
+<rect x="790" y="361" width="151.2" height="22" rx="0" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
+<rect x="790" y="383" width="250" height="82" rx="0" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
+<text x="800" y="376.6" font-size="13" text-anchor="start" fill="#1A1A1A" font-weight="bold">Portas (app/core)</text>
+<text x="915.0" y="420.7" font-size="12" text-anchor="middle" fill="#1A1A1A">modelos_llm.py</text>
+<text x="915.0" y="435.7" font-size="12" text-anchor="middle" fill="#1A1A1A">busca_cientifica.py</text>
+<polyline points="660,127 915,127 915,213" fill="none" stroke="#1A1A1A" stroke-width="1.2" stroke-dasharray="8 4"/>
+<polyline points="920.0,200.0 915,213 910.0,200.0" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<rect x="761.62" y="107.5" width="56.76" height="15.0" fill="#fff"/>
+<text x="790" y="119.2" font-size="12" text-anchor="middle" fill="#1A1A1A">Depends()</text>
+<polyline points="660,425 790,425" fill="none" stroke="#1A1A1A" stroke-width="1.2" stroke-dasharray="8 4"/>
+<polyline points="777.0,420.0 790,425 777.0,430.0" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<rect x="704.9" y="405.5" width="34.2" height="15.0" fill="#fff"/>
+<text x="722" y="417.2" font-size="12" text-anchor="middle" fill="#1A1A1A">«use»</text>
+<polyline points="1040,265 1065,265 1065,565 660,565" fill="none" stroke="#1A1A1A" stroke-width="1.2" stroke-dasharray="8 4"/>
+<polyline points="673.0,570.0 660,565 673.0,560.0" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<rect x="904.44" y="557.5" width="51.12" height="15.0" fill="#fff"/>
+<text x="930" y="569.2" font-size="12" text-anchor="middle" fill="#1A1A1A">«create»</text>
+<polyline points="985,317 985,383" fill="none" stroke="#1A1A1A" stroke-width="1.2" stroke-dasharray="8 4"/>
+<polyline points="990.0,370.0 985,383 980.0,370.0" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<rect x="942.52" y="336.5" width="84.96" height="15.0" fill="#fff"/>
+<text x="985" y="348.2" font-size="12" text-anchor="middle" fill="#1A1A1A">liga às portas</text>
+<text x="40" y="659.2" font-size="12" text-anchor="start" fill="#1A1A1A" font-style="italic">O lint-imports confere no CI que o domínio não importa fastapi, psycopg nem app.infra.</text></svg>

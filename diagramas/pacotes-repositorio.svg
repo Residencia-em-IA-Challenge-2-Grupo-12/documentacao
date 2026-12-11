@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="500" viewBox="0 0 1000 500" font-family="Liberation Sans, Arial, Helvetica, sans-serif"><rect width="100%" height="100%" fill="#fff"/><rect x="10" y="10" width="980" height="480" rx="0" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
+<path d="M10 10h124.0v16.5l-13.5 13.5H10Z" fill="#fff" stroke="#1A1A1A" stroke-width="1.2"/>
+<text x="22" y="30" font-size="14" fill="#1A1A1A"><tspan font-weight="bold">pkg</tspan><tspan dx="5">studybuddy</tspan></text>
+<rect x="50" y="80" width="44.8" height="22" rx="0" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
+<rect x="50" y="102" width="200" height="88" rx="0" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
+<text x="60" y="95.5" font-size="13" text-anchor="start" fill="#1A1A1A" font-weight="bold">web</text>
+<text x="150.0" y="142.7" font-size="12" text-anchor="middle" fill="#1A1A1A">Next.js: app, modules,</text>
+<text x="150.0" y="157.7" font-size="12" text-anchor="middle" fill="#1A1A1A">lib e mocks</text>
+<rect x="400" y="80" width="44.8" height="22" rx="0" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
+<rect x="400" y="102" width="200" height="88" rx="0" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
+<text x="410" y="95.5" font-size="13" text-anchor="start" fill="#1A1A1A" font-weight="bold">api</text>
+<text x="500.0" y="142.7" font-size="12" text-anchor="middle" fill="#1A1A1A">FastAPI: core, infra,</text>
+<text x="500.0" y="157.7" font-size="12" text-anchor="middle" fill="#1A1A1A">modules e tests</text>
+<rect x="740" y="80" width="82.8" height="22" rx="0" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
+<rect x="740" y="102" width="210" height="88" rx="0" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
+<text x="750" y="95.5" font-size="13" text-anchor="start" fill="#1A1A1A" font-weight="bold">pesquisa</text>
+<text x="845.0" y="142.7" font-size="12" text-anchor="middle" fill="#1A1A1A">métricas, experimentos</text>
+<text x="845.0" y="157.7" font-size="12" text-anchor="middle" fill="#1A1A1A">e notebooks</text>
+<rect x="400" y="300" width="105.6" height="22" rx="0" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
+<rect x="400" y="322" width="200" height="88" rx="0" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
+<text x="410" y="315.6" font-size="13" text-anchor="start" fill="#1A1A1A" font-weight="bold">scripts/sql</text>
+<text x="500.0" y="362.7" font-size="12" text-anchor="middle" fill="#1A1A1A">migrações de app, rag,</text>
+<text x="500.0" y="377.7" font-size="12" text-anchor="middle" fill="#1A1A1A">auditoria e bronze</text>
+<rect x="740" y="300" width="82.8" height="22" rx="0" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
+<rect x="740" y="322" width="210" height="88" rx="0" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
+<text x="750" y="315.6" font-size="13" text-anchor="start" fill="#1A1A1A" font-weight="bold">ingestao</text>
+<text x="845.0" y="362.7" font-size="12" text-anchor="middle" fill="#1A1A1A">busca, download, bronze,</text>
+<text x="845.0" y="377.7" font-size="12" text-anchor="middle" fill="#1A1A1A">portão e publicação</text>
+<rect x="50" y="300" width="150.0" height="22" rx="0" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
+<rect x="50" y="322" width="200" height="88" rx="0" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
+<text x="60" y="315.6" font-size="13" text-anchor="start" fill="#1A1A1A" font-weight="bold">.github/workflows</text>
+<text x="150.0" y="370.2" font-size="12" text-anchor="middle" fill="#1A1A1A">ci.yml</text>
+<polyline points="250,145 400,145" fill="none" stroke="#1A1A1A" stroke-width="1.2" stroke-dasharray="8 4"/>
+<polyline points="387.0,140.0 400,145 387.0,150.0" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<rect x="310.72" y="125.5" width="28.56" height="15.0" fill="#fff"/>
+<text x="325" y="137.2" font-size="12" text-anchor="middle" fill="#1A1A1A">HTTP</text>
+<polyline points="740,145 600,145" fill="none" stroke="#1A1A1A" stroke-width="1.2" stroke-dasharray="8 4"/>
+<polyline points="613.0,150.0 600,145 613.0,140.0" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<rect x="646.44" y="125.5" width="51.12" height="15.0" fill="#fff"/>
+<text x="672" y="137.2" font-size="12" text-anchor="middle" fill="#1A1A1A">«import»</text>
+<polyline points="845,190 845,322" fill="none" stroke="#1A1A1A" stroke-width="1.2" stroke-dasharray="8 4"/>
+<polyline points="850.0,309.0 845,322 840.0,309.0" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<rect x="819.44" y="232.5" width="51.12" height="15.0" fill="#fff"/>
+<text x="845" y="244.2" font-size="12" text-anchor="middle" fill="#1A1A1A">«import»</text>
+<polyline points="530,190 530,322" fill="none" stroke="#1A1A1A" stroke-width="1.2" stroke-dasharray="8 4"/>
+<polyline points="535.0,309.0 530,322 525.0,309.0" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<rect x="487.52" y="232.5" width="84.96" height="15.0" fill="#fff"/>
+<text x="530" y="244.2" font-size="12" text-anchor="middle" fill="#1A1A1A">usa as tabelas</text>
+<polyline points="740,365 600,365" fill="none" stroke="#1A1A1A" stroke-width="1.2" stroke-dasharray="8 4"/>
+<polyline points="613.0,370.0 600,365 613.0,360.0" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<rect x="629.52" y="345.5" width="84.96" height="15.0" fill="#fff"/>
+<text x="672" y="357.2" font-size="12" text-anchor="middle" fill="#1A1A1A">usa as tabelas</text>
+<polyline points="250,365 400,365" fill="none" stroke="#1A1A1A" stroke-width="1.2" stroke-dasharray="8 4"/>
+<polyline points="387.0,360.0 400,365 387.0,370.0" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<rect x="279.7" y="345.5" width="90.6" height="15.0" fill="#fff"/>
+<text x="325" y="357.2" font-size="12" text-anchor="middle" fill="#1A1A1A">aplica no teste</text>
+<text x="40" y="456.2" font-size="12" text-anchor="start" fill="#1A1A1A" font-style="italic">Na raiz: AGENTS.md (regras), Makefile (comandos) e docker-compose.yml. A documentação fica em outro repositório.</text></svg>

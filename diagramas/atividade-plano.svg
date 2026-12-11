@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="560" viewBox="0 0 1240 560" font-family="Liberation Sans, Arial, Helvetica, sans-serif"><rect width="100%" height="100%" fill="#fff"/><rect x="10" y="10" width="1220" height="540" rx="0" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
+<path d="M10 10h264.8v16.5l-13.5 13.5H10Z" fill="#fff" stroke="#1A1A1A" stroke-width="1.2"/>
+<text x="22" y="30" font-size="14" fill="#1A1A1A"><tspan font-weight="bold">activity</tspan><tspan dx="5">Montar o plano da semana</tspan></text>
+<rect x="30" y="60" width="1180" height="120" rx="0" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<rect x="30" y="60" width="32" height="120" rx="0" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
+<text transform="translate(51 120.0) rotate(-90)" text-anchor="middle" font-size="13" font-weight="bold" fill="#1A1A1A">Estudante</text>
+<rect x="30" y="180" width="1180" height="200" rx="0" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<rect x="30" y="180" width="32" height="200" rx="0" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
+<text transform="translate(51 280.0) rotate(-90)" text-anchor="middle" font-size="13" font-weight="bold" fill="#1A1A1A">Regras em código</text>
+<rect x="30" y="380" width="1180" height="130" rx="0" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<rect x="30" y="380" width="32" height="130" rx="0" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
+<text transform="translate(51 445.0) rotate(-90)" text-anchor="middle" font-size="13" font-weight="bold" fill="#1A1A1A">LLM local</text>
+<circle cx="85" cy="120" r="8" fill="#1A1A1A"/>
+<rect x="115.0" y="95.0" width="110" height="50" rx="12" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
+<text x="170" y="124.5" font-size="13" text-anchor="middle" fill="#1A1A1A">Pede o plano</text>
+<rect x="180.0" y="420.0" width="150" height="50" rx="12" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
+<text x="255" y="441.4" font-size="13" text-anchor="middle" fill="#1A1A1A">Guardrails</text>
+<text x="255" y="457.7" font-size="13" text-anchor="middle" fill="#1A1A1A">(regras + gatekeeper)</text>
+<rect x="370.0" y="420.0" width="140" height="50" rx="12" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
+<text x="440" y="441.4" font-size="13" text-anchor="middle" fill="#1A1A1A">Maestro</text>
+<text x="440" y="457.7" font-size="13" text-anchor="middle" fill="#1A1A1A">classifica o pedido</text>
+<rect x="375.0" y="210.0" width="130" height="50" rx="12" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
+<text x="440" y="231.4" font-size="13" text-anchor="middle" fill="#1A1A1A">Research monta</text>
+<text x="440" y="247.7" font-size="13" text-anchor="middle" fill="#1A1A1A">o contexto</text>
+<rect x="535.0" y="210.0" width="130" height="50" rx="12" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
+<text x="600" y="231.4" font-size="13" text-anchor="middle" fill="#1A1A1A">Analysis</text>
+<text x="600" y="247.7" font-size="13" text-anchor="middle" fill="#1A1A1A">propõe a grade</text>
+<rect x="695.0" y="210.0" width="130" height="50" rx="12" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
+<text x="760" y="231.4" font-size="13" text-anchor="middle" fill="#1A1A1A">Validation</text>
+<text x="760" y="247.7" font-size="13" text-anchor="middle" fill="#1A1A1A">confere as regras</text>
+<path d="M880 220L895 235L880 250L865 235Z" fill="#fff" stroke="#1A1A1A" stroke-width="1.2"/>
+<rect x="750.0" y="301.0" width="140" height="48" rx="12" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
+<text x="820" y="321.4" font-size="13" text-anchor="middle" fill="#1A1A1A">Analysis reajusta</text>
+<text x="820" y="337.7" font-size="13" text-anchor="middle" fill="#1A1A1A">o que foi apontado</text>
+<rect x="845.0" y="420.0" width="130" height="50" rx="12" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
+<text x="910" y="441.4" font-size="13" text-anchor="middle" fill="#1A1A1A">Analysis justifica</text>
+<text x="910" y="457.7" font-size="13" text-anchor="middle" fill="#1A1A1A">as técnicas</text>
+<rect x="1010.0" y="420.0" width="140" height="50" rx="12" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
+<text x="1080" y="441.4" font-size="13" text-anchor="middle" fill="#1A1A1A">Communication</text>
+<text x="1080" y="457.7" font-size="13" text-anchor="middle" fill="#1A1A1A">escreve a abertura</text>
+<rect x="1015.0" y="95.0" width="130" height="50" rx="12" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
+<text x="1080" y="124.5" font-size="13" text-anchor="middle" fill="#1A1A1A">Revisa e confirma</text>
+<circle cx="1180" cy="120" r="11" fill="#fff" stroke="#1A1A1A" stroke-width="1.2"/><circle cx="1180" cy="120" r="7" fill="#1A1A1A"/>
+<polyline points="93,120 115,120" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<polyline points="102.0,115.0 115,120 102.0,125.0" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<polyline points="170,145 170,445 180,445" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<polyline points="167.0,440.0 180,445 167.0,450.0" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<polyline points="255,420 255,120 305,120" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<polyline points="292.0,115.0 305,120 292.0,125.0" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<rect x="220.98000000000002" y="292.5" width="68.03999999999999" height="15.0" fill="#fff"/>
+<text x="255" y="304.2" font-size="12" text-anchor="middle" fill="#1A1A1A">[bloqueado]</text>
+<circle cx="316" cy="120" r="11" fill="#fff" stroke="#1A1A1A" stroke-width="1.2"/><circle cx="316" cy="120" r="7" fill="#1A1A1A"/>
+<text x="334" y="124.2" font-size="12" text-anchor="start" fill="#1A1A1A" font-style="italic">recebe a resposta fixa</text>
+<polyline points="330,445 370,445" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<polyline points="357.0,440.0 370,445 357.0,450.0" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<rect x="315.98" y="398.5" width="68.03999999999999" height="15.0" fill="#fff"/>
+<text x="350" y="410.2" font-size="12" text-anchor="middle" fill="#1A1A1A">[permitido]</text>
+<polyline points="440,420 440,260" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<polyline points="435.0,273.0 440,260 445.0,273.0" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<polyline points="505,235 535,235" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<polyline points="522.0,230.0 535,235 522.0,240.0" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<polyline points="665,235 695,235" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<polyline points="682.0,230.0 695,235 682.0,240.0" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<polyline points="825,235 865,235" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<polyline points="852.0,230.0 865,235 852.0,240.0" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<polyline points="880,250 880,301" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<polyline points="885.0,288.0 880,301 875.0,288.0" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<rect x="893.16" y="262.0" width="73.67999999999999" height="30.0" fill="#fff"/>
+<text x="930" y="273.7" font-size="12" text-anchor="middle" fill="#1A1A1A">[reprovado,</text>
+<text x="930" y="288.7" font-size="12" text-anchor="middle" fill="#1A1A1A">até 3 vezes]</text>
+<polyline points="760,301 760,260" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<polyline points="755.0,273.0 760,260 765.0,273.0" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<polyline points="880,220 880,120 831,120" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<polyline points="844.0,125.0 831,120 844.0,115.0" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<rect x="826.24" y="152.5" width="107.52" height="15.0" fill="#fff"/>
+<text x="880" y="164.2" font-size="12" text-anchor="middle" fill="#1A1A1A">[reprovado após 3]</text>
+<circle cx="820" cy="120" r="11" fill="#fff" stroke="#1A1A1A" stroke-width="1.2"/><circle cx="820" cy="120" r="7" fill="#1A1A1A"/>
+<text x="802" y="124.2" font-size="12" text-anchor="end" fill="#1A1A1A" font-style="italic">recebe o que impediu</text>
+<polyline points="895,235 985,235 985,395 910,395 910,420" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<polyline points="915.0,407.0 910,420 905.0,407.0" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<rect x="908.8" y="214.5" width="62.4" height="15.0" fill="#fff"/>
+<text x="940" y="226.2" font-size="12" text-anchor="middle" fill="#1A1A1A">[aprovado]</text>
+<polyline points="975,445 1010,445" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<polyline points="997.0,440.0 1010,445 997.0,450.0" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<polyline points="1080,420 1080,145" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<polyline points="1075.0,158.0 1080,145 1085.0,158.0" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<polyline points="1145,120 1169,120" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<polyline points="1156.0,115.0 1169,120 1156.0,125.0" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<text x="40" y="534.2" font-size="12" text-anchor="start" fill="#1A1A1A" font-style="italic">Pedido sem texto pula os guardrails e a classificação.</text></svg>
