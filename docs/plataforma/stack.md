@@ -10,11 +10,11 @@ Componentes do StudyBuddy, com as versões fixadas no repositório da plataforma
 | API | FastAPI, Uvicorn, Pydantic Settings | 0.163.1, 0.54.0, 2.16.2 | `api/` (Python 3.12) |
 | Orquestração de LLM | LangChain Core, LangChain Ollama, cliente `ollama` | 1.7.6, 1.1.0, 0.6.4 | `api/app/modules/agentes`, `rag` |
 | Modelos | Ollama, no host, fora do Docker | — | `OLLAMA_BASE_URL` |
-| Banco vetorial | ChromaDB embutido, via `langchain-chroma` | 1.5.9, 1.1.0 | `api/chroma_db` |
-| Dados do estudante | SQLite | da biblioteca padrão | `api/data` |
+| Banco da aplicação e vetorial | PostgreSQL 17 com pgvector (base científica `rag`, dados do estudante `app`, auditoria `auditoria`, fila da ingestão `bronze`) | `pgvector/pgvector:pg17` | serviço `db` do compose; migrações em `scripts/sql/` |
+| Driver do Postgres | psycopg | 3.3.9 | `api/app/modules/*/repositorio_pg.py`, `app/infra/auditoria.py` |
 | PDF e imagem | pypdf, Pillow | 7.2.0, 13.0.0 | `api/app/modules/multimodal` |
-| Rastreio | MLflow Tracing (opcional, Databricks) | 3.18.0 | `api/app/core/rastreio.py` |
-| Fila da ingestão | Postgres 17 com pgvector | `pgvector/pgvector:pg17` | serviço `db` do compose |
+| Rastreio | MLflow Tracing (opcional, Databricks) | 3.18.0 | `api/app/core/rastreio.py`, `app/infra/observabilidade.py` |
+| Regras de camadas | import-linter (`lint-imports`) | do CI | `api/.importlinter` |
 | Camadas prata e ouro | Databricks (Unity Catalog, notebooks, Docling) | — | [Medalhão no Databricks](medalhao-databricks.md) |
 | Empacotamento | Docker Compose, Makefile | — | raiz do repositório |
 | Documentação | MkDocs Material | 9.x | este site |
@@ -44,7 +44,7 @@ O Maestro e o Validation não usam LLM.
 | API | 8000 | documentação interativa em `/docs` |
 | API clássica e de agentes, lado a lado | 8001, 8002 | perfil `comparacao` do compose |
 | Ollama | 11434 | no host |
-| Postgres da ingestão | 5433 | só em `127.0.0.1` |
+| Postgres (aplicação e ingestão) | 5433 | só em `127.0.0.1`; dentro do compose, `db:5432` |
 
 ## Variáveis de ambiente principais
 
@@ -52,6 +52,7 @@ O arquivo de referência é `api/.env.example`. Segredos (tokens do Databricks e
 
 | Variável | Padrão | Para quê |
 | :-- | :-- | :-- |
+| `DATABASE_URL` | `postgresql://studybuddy:studybuddy@localhost:5433/studybuddy` | Banco da aplicação (no compose, `db:5432`); vazio sobe com repositórios em memória, só para desenvolvimento |
 | `OLLAMA_BASE_URL` | `http://localhost:11434` | Endereço do Ollama (no compose, `host.docker.internal`) |
 | `PIPELINE` | `classico` (compose: `agentes`) | Pipeline do assistente |
 | `TOP_K` | `5` | Trechos recuperados por pergunta |
@@ -59,7 +60,10 @@ O arquivo de referência é `api/.env.example`. Segredos (tokens do Databricks e
 | `SESSAO_HORAS` | `12` | Validade da sessão |
 | `MAESTRO_MAX_REAJUSTES` | `3` | Voltas do loop Analysis e Validation |
 | `MAESTRO_LLM` | `true` | `false` monta o plano só com regras, sem Ollama |
+| `GUARDRAILS_LLM` | `true` | `false` deixa os guardrails só com as regras, sem o gatekeeper |
 | `GUARDRAILS_EM_FALHA` | `bloquear` | O que fazer se o gatekeeper falhar |
+| `PORTEIRO_TAU` | vazio | Corte do porteiro: vazio usa o `tau` da publicação ativa; número fixa o corte; `desligado` desliga |
+| `CREDENCIAIS_CHAVE` | vazio | Cifragem das credenciais OAuth da agenda |
 | `ARQUIVO_PDF_MAX_PAGINAS` | `50` | Limite do upload |
 | `AUDITORIA_RETENCAO_DIAS` | `90` | Retenção da auditoria das chamadas a LLM |
 | `NEXT_PUBLIC_API_URL` | `http://localhost:8000` | Endereço da API visto pelo navegador |

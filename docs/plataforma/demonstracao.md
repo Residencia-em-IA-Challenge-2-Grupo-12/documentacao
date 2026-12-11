@@ -1,6 +1,6 @@
 # Demonstração da Jornada
 
-Roteiro da demonstração ([12.6]) e checklist de estabilidade ([12.7]). A jornada é a mesma que o teste ponta a ponta (`api/tests/test_jornada.py`) e o `make smoke` percorrem, então cada passo já foi exercitado antes de ir ao vivo.
+Roteiro da demonstração ([12.6]). O checklist de estabilidade, o plano B e o registro do ensaio ([12.7]) estão em [Ensaio e Checklist de Estabilidade](ensaio-e-estabilidade.md). A jornada é a mesma que o teste ponta a ponta (`api/tests/test_jornada.py`) e o `make smoke` percorrem, então cada passo já foi exercitado antes de ir ao vivo.
 
 ## Persona e dados
 
@@ -31,9 +31,9 @@ Roteiro da demonstração ([12.6]) e checklist de estabilidade ([12.7]). A jorna
 | 8 | Novo check-in cansada e recálculo | rota de redução de danos, lista do que mudou, nada gravado sem aceite | [8.7] | tela do plano | 45 s |
 | 9 | Pergunta ao assistente | "O que cai na prova da minha ementa?": RAG nos materiais dela, com citação | [6.4], [8.10] | fontes na resposta | 30 s |
 | 10 | Pedido fora do escopo | guardrails bloqueiam com mensagem fixa | [4.x] | `veredito` | 15 s |
-| 11 | Excluir a conta | apaga banco, materiais no Chroma e auditoria | [8.3] | contagem zerada | 15 s |
+| 11 | Excluir a conta | apaga os dados em `app.*`, os trechos dos materiais no pgvector e a auditoria | [8.3] | contagem zerada | 15 s |
 
-Total de cerca de 5 minutos de tela, mais a fala. Os tempos com LLM só valem com os modelos já carregados (ver o checklist).
+Total de cerca de 5 minutos de tela, mais a fala. Os tempos com LLM só valem com os modelos já carregados (ver o [checklist](ensaio-e-estabilidade.md#checklist-pré-demo)).
 
 Componentes obrigatórios e o passo em que aparecem:
 
@@ -47,36 +47,6 @@ Componentes obrigatórios e o passo em que aparecem:
 | Ingestão e base científica | 6 e 9 (evidências citadas vêm do índice publicado) |
 | LGPD | 1, 11 |
 
-## Checklist pré-demo
+## Checklist, plano B e ensaio
 
-Na véspera:
-
-- [ ] `develop` com o CI verde e a release para a `main` aberta ([8.0]).
-- [ ] `make indice` (ou `publicar`) feito; `/health` com `status: "ok"`.
-- [ ] Todos os modelos baixados (`ollama list`).
-- [ ] `make smoke` verde duas vezes seguidas.
-- [ ] PDF da ementa e dados da Lisa num arquivo à mão.
-
-Uma hora antes:
-
-- [ ] `OLLAMA_HOST=0.0.0.0 ollama serve` e `make up`.
-- [ ] `make smoke` para carregar os modelos na memória (a primeira chamada de cada modelo é a mais lenta).
-- [ ] Web em modo real, navegador em janela anônima, zoom ajustado ao projetor.
-- [ ] Nenhum outro processo pesado usando a GPU ou a memória.
-
-## Plano B
-
-| Falha | O que fazer |
-| :-- | :-- |
-| Ollama lento ou fora | `MAESTRO_LLM=false` e reiniciar a API: o plano sai só com regras, sem a mensagem escrita pelo LLM; o assistente fica fora |
-| Upload estoura o tempo | Usar a ementa de 2 páginas; se falhar, cadastrar os materiais à mão no passo 3 |
-| API fora | Mostrar o vídeo de backup |
-| Rede da sala | Nada depende de internet, exceto o Google Calendar, que não entra no roteiro |
-
-## Ensaio
-
-- [ ] Gravar o vídeo de backup da jornada inteira, com os passos 1 a 11.
-- [ ] Um ensaio completo com o grupo, cronometrando cada passo.
-- [ ] Registrar aqui os ajustes que o ensaio pedir.
-
-O vídeo e o ensaio dependem do grupo e ainda não foram feitos.
+Antes de ir ao vivo, siga o [checklist pré-demo](ensaio-e-estabilidade.md#checklist-pré-demo). O que fazer se o Ollama ou a API caírem está no [plano B](ensaio-e-estabilidade.md#plano-b), e o modelo para registrar cada ensaio está em [Registro do ensaio](ensaio-e-estabilidade.md#registro-do-ensaio).

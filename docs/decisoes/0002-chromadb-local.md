@@ -1,6 +1,6 @@
 # ADR-0002: ChromaDB local embutido como banco vetorial
 
-- **Status:** Aceita, revisada em dezembro de 2026
+- **Status:** Substituída. A busca vetorial e toda a persistência da API foram para o PostgreSQL 17 com pgvector (schemas `rag`, `app` e `auditoria`), nos PRs #172 e #175 do repositório studybuddy. O estado atual está em [Arquitetura da Aplicação](../plataforma/arquitetura.md#schemas-do-postgres); esta ADR fica como registro da decisão anterior.
 - **Origem:** [Arquitetura da Solução](../mecanismo-rag/arquitetura.md), decisão arquitetural registrada; [Chunking e Embeddings](../mecanismo-rag/chunking-e-embeddings.md)
 
 ## Contexto
@@ -16,7 +16,7 @@ Usar o ChromaDB embutido no processo Python, persistido em `./chroma_db`, na col
 - A recuperação usa `k = 5` (`TOP_K`) e um porteiro de distância: trechos acima do corte calibrado não entram no contexto.
 - A coleção ativa não é mais fixa: `api/chroma_db/ativa.json` aponta a versão publicada pela ingestão, que pode ser trocada ou revertida sem reiniciar a API ([ADR-0011](0011-medalhao-no-databricks.md)).
 - Os materiais enviados por cada estudante ficam numa coleção própria, apagada na exclusão da conta ([ADR-0012](0012-autenticacao-e-isolamento.md)). Isso responde à pergunta sobre [RNF04](../requisitos/requisitos-nao-funcionais.md#RNF04) deixada abaixo.
-- O pgvector chegou com o Postgres da ingestão, mas a busca da API continua no ChromaDB.
+- O pgvector chegou com o Postgres da ingestão e depois assumiu a busca da API (ver o status acima).
 
 ## Alternativas Consideradas
 

@@ -24,7 +24,10 @@ nav:
       - Stack Tecnológica: plataforma/stack.md
       - Execução e Implantação: plataforma/execucao.md
       - Contrato da Jornada: plataforma/contrato-jornada.md
+      - Contrato HTTP /api/v1: plataforma/contrato-http-api-v1.md
+      - Métricas e Relatórios: plataforma/metricas-e-relatorios.md
       - Demonstração: plataforma/demonstracao.md
+      - Ensaio e Estabilidade: plataforma/ensaio-e-estabilidade.md
       - Ingestão: plataforma/ingestao.md
       - Medalhão no Databricks: plataforma/medalhao-databricks.md
       - Próximos Passos e Propostas:
@@ -72,7 +75,7 @@ nav:
       - Visão Geral: decisoes/index.md
       - Modelo: decisoes/modelo.md
       - ADR-0001 RAG em Dois Pipelines: decisoes/0001-rag-em-dois-pipelines.md
-      - ADR-0002 ChromaDB Local: decisoes/0002-chromadb-local.md
+      - ADR-0002 ChromaDB Local (substituída): decisoes/0002-chromadb-local.md
       - ADR-0003 Chunking Recursivo: decisoes/0003-chunking-recursivo-500-50.md
       - ADR-0004 Embeddings com Fallback: decisoes/0004-embeddings-agnosticos-com-fallback.md
       - ADR-0005 Grounding Estrito: decisoes/0005-grounding-estrito-e-rastreabilidade.md
@@ -83,6 +86,9 @@ nav:
       - ADR-0010 Orquestração pelo Maestro: decisoes/0010-orquestracao-pelo-maestro.md
       - ADR-0011 Medalhão no Databricks: decisoes/0011-medalhao-no-databricks.md
       - ADR-0012 Autenticação e Isolamento: decisoes/0012-autenticacao-e-isolamento.md
+      - ADR-0013 Arquitetura em Camadas: decisoes/0013-arquitetura-em-camadas.md
+      - ADR-0014 Sessão e Agendador do Maestro: decisoes/0014-sessao-e-agendador-do-maestro.md
+      - ADR-0015 Corpus Equilibrado de Teste: decisoes/0015-corpus-equilibrado-de-teste.md
   - Contribuição:
       - Guia de Contribuição: contribuicao/guia-de-contribuicao.md
       - Convenções de Documentação: contribuicao/convencoes.md

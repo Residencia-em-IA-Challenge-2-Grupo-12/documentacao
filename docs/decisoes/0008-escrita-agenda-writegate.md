@@ -19,7 +19,7 @@ Ao alterar ou remover um evento, o cliente verifica a propriedade do evento e en
 
 O login Google usa OIDC com `openid email profile`, PKCE S256, nonce e estado vinculado ao navegador. O callback devolve um código de troca válido por 60 segundos. A troca emite o token de sessão, cujo hash fica no banco. O primeiro login Google e o vínculo a um cadastro local com e-mail ainda sem verificação exigem novo aceite LGPD. Nesse vínculo, a Jornada invalida a senha anterior, as sessões, os estados OAuth e a credencial de escrita da conta.
 
-A exclusão LGPD aguarda a escrita ativa, revoga o acesso, remove uploads e o índice vetorial do estudante e apaga em uma transação os registros relacionais da Jornada e do Research. Uma marca no banco relacional da aplicação permite retomar a limpeza na próxima inicialização da API. A limpeza de arquivos e do índice vetorial ocorre fora da transação relacional.
+A exclusão LGPD aguarda a escrita ativa e apaga em uma transação no PostgreSQL os registros da Jornada e do Research, os uploads e os trechos do estudante no pgvector. A transação também registra as revogações externas pendentes em uma fila cifrada. A API tenta revogar o acesso depois do commit e retoma a fila na próxima inicialização.
 
 ## Alternativas Consideradas
 

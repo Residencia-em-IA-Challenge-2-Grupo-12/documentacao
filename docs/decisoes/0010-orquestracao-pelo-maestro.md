@@ -9,10 +9,11 @@ O plano da semana envolve cinco papéis: guardrails, Research (contexto), Analys
 
 ## Decisão
 
-- O Maestro é código determinístico, sem LLM: decide a rota (`planejar`, `reducao_danos` com fadiga extrema, `reajustar` no recálculo) e encadeia os agentes.
+- A orquestração do Maestro é código determinístico: decide a rota (`planejar`, `reducao_danos` com fadiga extrema, `reajustar` no recálculo) e encadeia os agentes.
 - A grade é feita por regras (Analysis) e conferida por regras (Validation). O LLM entra só depois da aprovação, para a justificativa e o texto da mensagem.
 - Loop Analysis e Validation: o Validation aponta violações, o Analysis refaz só o que foi apontado, até `MAESTRO_MAX_REAJUSTES` (3). Se terminar reprovado, o plano volta reprovado e a mensagem diz que não coube.
 - Cada etapa vira um evento no `rastro`, que a API devolve.
+- O texto livre do pedido passa por um classificador de intenção com modelo pequeno ([1.0], [1.3]). Ele só escolhe entre rotas que já existem em código; se falhar, valem as regras. Ele nunca bloqueia mensagem, porque isso é papel dos guardrails.
 
 ## Alternativas Consideradas
 
@@ -23,4 +24,4 @@ O plano da semana envolve cinco papéis: guardrails, Research (contexto), Analys
 
 - O plano é reproduzível e testável sem Ollama (fakes nos testes, `MAESTRO_LLM=false`).
 - Plano reprovado nunca aparece como aprovado.
-- Novas rotas (por exemplo, classificar a intenção de uma mensagem livre, issue [1.2]) exigem código, não só prompt.
+- Novas rotas exigem código, não só prompt.

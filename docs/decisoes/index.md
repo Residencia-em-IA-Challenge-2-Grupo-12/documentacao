@@ -9,7 +9,7 @@ As ADRs abaixo foram escritas a partir da documentação já existente (mecanism
 | ADR | Decisão | Status |
 |:---|:---|:---|
 | [ADR-0001](0001-rag-em-dois-pipelines.md) | RAG com ingestão offline separada da consulta online | Aceita |
-| [ADR-0002](0002-chromadb-local.md) | ChromaDB local embutido como banco vetorial | Aceita |
+| [ADR-0002](0002-chromadb-local.md) | ChromaDB local embutido como banco vetorial | Substituída: a persistência foi para PostgreSQL + pgvector (PRs #172 e #175 do studybuddy) |
 | [ADR-0003](0003-chunking-recursivo-500-50.md) | Segmentação recursiva com `chunk_size=500` e `chunk_overlap=50` | Aceita |
 | [ADR-0004](0004-embeddings-agnosticos-com-fallback.md) | Embeddings agnósticos a provedor, com fallback offline | Substituída em parte pela ADR-0009 |
 | [ADR-0005](0005-grounding-estrito-e-rastreabilidade.md) | Respostas com grounding estrito e rastreabilidade de fontes | Aceita |
@@ -20,6 +20,9 @@ As ADRs abaixo foram escritas a partir da documentação já existente (mecanism
 | [ADR-0010](0010-orquestracao-pelo-maestro.md) | Orquestração multiagente pelo Maestro, em código | Aceita |
 | [ADR-0011](0011-medalhao-no-databricks.md) | Ingestão em arquitetura medalhão no Databricks | Aceita |
 | [ADR-0012](0012-autenticacao-e-isolamento.md) | Autenticação por sessão e isolamento por estudante | Aceita |
+| [ADR-0013](0013-arquitetura-em-camadas.md) | Arquitetura em camadas do backend, com regra de dependência verificada no CI | Proposta |
+| [ADR-0014](0014-sessao-e-agendador-do-maestro.md) | Sessão da conversa no Postgres e agendador no processo da API | Aceita |
+| [ADR-0015](0015-corpus-equilibrado-de-teste.md) | Corpus de teste fixo e equilibrado, com 20 artigos por tema | Proposta |
 
 ## Status possíveis
 
