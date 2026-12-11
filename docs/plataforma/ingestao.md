@@ -201,6 +201,8 @@ Na API:
 | `v1` | `sliding-window-char-v1` | 1000 / 150 | 517 | 28.642 | 2026-12-05 |
 | `v2` | `sentence-section-v2` | 1400 / 200 | 512 | 20.707 | 2026-12-05 |
 
+A `v2` aparece com três tamanhos na documentação, porque o lote cresceu e foi medido em momentos diferentes: 20.707 trechos nesta página e 20.715 em [Medalhão no Databricks](medalhao-databricks.md), ambos com 512 artigos; e 22.600 trechos com 665 artigos em 2026-12-10, na [ADR-0015](../decisoes/0015-corpus-equilibrado-de-teste.md). O motivo da diferença de 8 trechos não foi registrado. O número vigente é o do último manifesto em `studybuddy.gold.manifestos`.
+
 As duas foram aprovadas no portão do Databricks, com `tau = 1.026` (o corte calibrado para os 20 resumos antigos). O portão local ainda não foi rodado com nenhuma das duas completas: os testes de 2026-12-05 usaram 300 chunks (`--limite 300`) só para validar o fluxo.
 
 ## Pendências

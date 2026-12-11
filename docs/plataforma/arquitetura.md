@@ -78,6 +78,9 @@ O backend (`api/app`) é organizado em camadas, por módulo de negócio. As regr
 | `maestro` | Sessão da conversa, classificação da mensagem no assistente, notificações e agendador do check-in matinal ([1.1], [1.4]) |
 | `assistente` | Perguntas do estudante (pipeline clássico ou de agentes), sobre os artigos ou os materiais enviados |
 | `multimodal` | Guardrails de arquivo, leitura de PDF, imagem, DOCX, PPTX e texto, extração dos materiais, revisão e confirmação |
+| `jornada` | Rotas `/api/v1/*`: login Google, prévia e confirmação do plano, calendário ([Contrato HTTP](contrato-http-api-v1.md)) |
+| `agenda_escrita` | Escrita aprovada no Google Calendar: `WriteGate` e conferência da aprovação ([ADR-0008](../decisoes/0008-escrita-agenda-writegate.md)) |
+| `metricas` | Eventos e resumo das métricas de produto ([11.4]) |
 | `rag` | Busca no pgvector (`rag.chunks`), porteiro de distância, verificador de citações, pipeline clássico, `make indice` |
 
 Fora dos módulos: `app/core/` (configuração, cifra, rastreio e as portas do domínio) e `app/infra/` (`llm.py`, `ollama_http.py`, `google_agenda.py`, `auditoria.py`, `observabilidade.py`).

@@ -1,7 +1,7 @@
 # Mecanismo RAG — Base de Conhecimento
 
 !!! note "Estado atual (dezembro de 2026)"
-    Os modelos são locais no Ollama (`bge-m3` e `qwen3:8b`), ver [ADR-0009](../decisoes/0009-modelos-locais-no-ollama.md) e [Arquitetura da Aplicação](../plataforma/arquitetura.md).
+    Os modelos são locais no Ollama (`bge-m3` e `qwen3:8b`), ver [ADR-0009](../decisoes/0009-modelos-locais-no-ollama.md), e os vetores ficam no PostgreSQL com pgvector. A lista de componentes abaixo traz o estado atual e, entre parênteses, o da semana 2. A visão da aplicação inteira está em [Arquitetura](../plataforma/arquitetura.md).
 
 Esta secao documenta a especificacao tecnica, a arquitetura e as estrategias adotadas no desenvolvimento do primeiro mecanismo de **Retrieval-Augmented Generation (RAG)** do projeto Challenge 2 (Residencia em IA - Grupo 12).
 
@@ -18,12 +18,12 @@ O foco central desta etapa consiste na **qualidade da recuperacao da informacao*
 ## Estado Geral da Implementacao
 
 !!! info "Estado dos Componentes"
-    - **Base de Conhecimento:** Implementado (20 artigos cientificos curados em `./data/`).
-    - **Pipeline de Ingestao ETL:** Implementado e verificado no notebook de referencia.
+    - **Base de Conhecimento:** Implementado. A base padrao de `make indice` tem os 20 artigos curados; a base ampliada vem da [Ingestao](../plataforma/ingestao.md).
+    - **Pipeline de Ingestao ETL:** Implementado em `make indice` e no medalhao do Databricks (semana 2: notebook de referencia).
     - **Segmentacao de Texto (Chunking):** Implementado e calibrado (`chunk_size=500`, `chunk_overlap=50`).
-    - **Modelos de Embeddings:** Implementado com suporte a Google Gemini, OpenAI e fallback offline.
-    - **Banco Vetorial (ChromaDB):** Implementado, persistido localmente e indexado sob a colecao `residencia_ia_semana2`.
-    - **RAG Chain e Grounding:** Implementado via LCEL com prompt restritivo anti-alucinacao e testado com 3 personas reais.
+    - **Modelos de Embeddings:** `bge-m3` local no Ollama (semana 2: Google Gemini, OpenAI e fallback offline).
+    - **Banco Vetorial:** PostgreSQL 17 com pgvector, tabela `rag.chunks`, versao padrao `residencia_ia_semana2` (semana 2: ChromaDB local).
+    - **RAG Chain e Grounding:** Implementado, com prompt restritivo, porteiro de distancia e conferencia das citacoes. Testado com as 3 personas e com o gabarito de 28 perguntas ([resultados](../pesquisa/index.md)).
 
 ---
 

@@ -5,8 +5,8 @@ Consolidação arquitetural, experimental e quantitativa do **Épico [2] Researc
 Este relatório reúne:
 
 1. A arquitetura modular implementada em `api/app/modules/agentes/research/` (Issues **#40**, **#13**, **#14**, **#15** e **#16**);
-2. Os resultados do benchmark de modelos locais no Ollama (Issue **#55**, detalhados em [`pesquisa/experimentos/modelos/research_escolha.md`](https://github.com/Residencia-em-IA-Challenge-2-Grupo-12/Challenge2-project/blob/develop/pesquisa/experimentos/modelos/research_escolha.md));
-3. A avaliação sistemática com as 14 métricas definidas em [`docs/research_metrics.md`](research-metrics.md) sobre os 22 cenários de [`pesquisa/metricas/agentes/research/cenarios.json`](https://github.com/Residencia-em-IA-Challenge-2-Grupo-12/Challenge2-project/blob/develop/pesquisa/metricas/agentes/research/cenarios.json) (Issue **#41**).
+2. Os resultados do benchmark de modelos locais no Ollama (Issue **#55**, detalhados em [`pesquisa/experimentos/modelos/research_escolha.md`](https://github.com/Residencia-em-IA-Challenge-2-Grupo-12/studybuddy/blob/develop/pesquisa/experimentos/modelos/research_escolha.md));
+3. A avaliação sistemática com as 14 métricas definidas em [`docs/research_metrics.md`](research-metrics.md) sobre os 22 cenários de [`pesquisa/metricas/agentes/research/cenarios.json`](https://github.com/Residencia-em-IA-Challenge-2-Grupo-12/studybuddy/blob/develop/pesquisa/metricas/agentes/research/cenarios.json) (Issue **#41**).
 
 ---
 
@@ -22,17 +22,17 @@ O **Research Agent** é o ponto de entrada de dados e evidências do sistema mul
 
 | Submódulo | Issue | Responsabilidade Técnica |
 | :-- | :-: | :-- |
-| [`banco.py`](https://github.com/Residencia-em-IA-Challenge-2-Grupo-12/Challenge2-project/blob/develop/api/app/modules/agentes/research/banco.py) | **#40 `[2.1]`** | `RepositorioEstudante` em SQLite (`sqlite3` nativo + contratos Pydantic `PerfilEstudante`, `Material`, `MetaEstudo`, `RegistroCheckIn`, `RegistroHistoricoEstudo` e snapshots de `ContextoEstudante`). Suporta persistência em disco (`api/data/estudantes.db`) e `:memory:` no CI. |
-| [`circadiano.py`](https://github.com/Residencia-em-IA-Challenge-2-Grupo-12/Challenge2-project/blob/develop/api/app/modules/agentes/research/circadiano.py) | **#13 `[2.2]`** | Quebra automática de janelas de sono na meia-noite (`22:00`–`23:59` e `00:00`–`06:00`), expansão de refeições, derivação de `picos` e `vales` por cronotipo (com realocação para trabalhadores CLT em `agenda_cheia`), conversão das 4 escalas da UI (`EscalasCheckIn`) e cálculo calibrado do `indice_capacidade` $\in [0, 1]$. |
-| [`acervo.py`](https://github.com/Residencia-em-IA-Challenge-2-Grupo-12/Challenge2-project/blob/develop/api/app/modules/agentes/research/acervo.py) | **#14 `[2.3]`** | Segmentação hierárquica (`chunk_size=500`, `chunk_overlap=50`) dos 20 artigos científicos de `api/data/`, catálogo de metadados ricos (`bloco_tematico`, `carga_recomendada`, `tecnica_principal`, `autor_ano`), inferência determinística de carga cognitiva (`alta` vs. `baixa`) e busca filtrada com porteiro L2 ($\tau = 1.026$). |
-| [`agenda.py`](https://github.com/Residencia-em-IA-Challenge-2-Grupo-12/Challenge2-project/blob/develop/api/app/modules/agentes/research/agenda.py) | **#15 `[2.4]`** | Implementação do protocolo `ProvedorAgenda` via `GoogleCalendarProvedor` (API v3 REST com validação Pydantic `EventoGoogleCalendar` e `PayloadEventoCalendar`, quebra de eventos na meia-noite e filtro de cancelados) e `AgendaFake` determinística para testes. |
-| [`agente.py`](https://github.com/Residencia-em-IA-Challenge-2-Grupo-12/Challenge2-project/blob/develop/api/app/modules/agentes/research/agente.py) | **#16 `[2.5]`** | Fachada `AgenteResearch`: `montar_contexto()`, `pesquisar_evidencias()`, `curar_recomendacao()` (com saída JSON estruturada `SaidaResearchLLM`, poda de citações inventadas via `verificador.py` e fallback determinístico) e `sincronizar_agenda()`. |
+| [`banco.py`](https://github.com/Residencia-em-IA-Challenge-2-Grupo-12/studybuddy/blob/develop/api/app/modules/estudante/repositorio.py) | **#40 `[2.1]`** | `RepositorioEstudante` em SQLite (`sqlite3` nativo + contratos Pydantic `PerfilEstudante`, `Material`, `MetaEstudo`, `RegistroCheckIn`, `RegistroHistoricoEstudo` e snapshots de `ContextoEstudante`). Suporta persistência em disco (`api/data/estudantes.db`) e `:memory:` no CI. |
+| [`circadiano.py`](https://github.com/Residencia-em-IA-Challenge-2-Grupo-12/studybuddy/blob/develop/api/app/modules/agentes/research/circadiano.py) | **#13 `[2.2]`** | Quebra automática de janelas de sono na meia-noite (`22:00`–`23:59` e `00:00`–`06:00`), expansão de refeições, derivação de `picos` e `vales` por cronotipo (com realocação para trabalhadores CLT em `agenda_cheia`), conversão das 4 escalas da UI (`EscalasCheckIn`) e cálculo calibrado do `indice_capacidade` $\in [0, 1]$. |
+| [`acervo.py`](https://github.com/Residencia-em-IA-Challenge-2-Grupo-12/studybuddy/blob/develop/api/app/modules/agentes/research/acervo.py) | **#14 `[2.3]`** | Segmentação hierárquica (`chunk_size=500`, `chunk_overlap=50`) dos 20 artigos científicos de `api/data/`, catálogo de metadados ricos (`bloco_tematico`, `carga_recomendada`, `tecnica_principal`, `autor_ano`), inferência determinística de carga cognitiva (`alta` vs. `baixa`) e busca filtrada com porteiro L2 ($\tau = 1.026$). |
+| [`agenda.py`](https://github.com/Residencia-em-IA-Challenge-2-Grupo-12/studybuddy/blob/develop/api/app/modules/agentes/research/agenda.py) | **#15 `[2.4]`** | Implementação do protocolo `ProvedorAgenda` via `GoogleCalendarProvedor` (API v3 REST com validação Pydantic `EventoGoogleCalendar` e `PayloadEventoCalendar`, quebra de eventos na meia-noite e filtro de cancelados) e `AgendaFake` determinística para testes. |
+| [`agente.py`](https://github.com/Residencia-em-IA-Challenge-2-Grupo-12/studybuddy/blob/develop/api/app/modules/agentes/research/agente.py) | **#16 `[2.5]`** | Fachada `AgenteResearch`: `montar_contexto()`, `pesquisar_evidencias()`, `curar_recomendacao()` (com saída JSON estruturada `SaidaResearchLLM`, poda de citações inventadas via `verificador.py` e fallback determinístico) e `sincronizar_agenda()`. |
 
 ---
 
 ## 2. Benchmark de Modelos Locais no Research ([2.0] Issue #55)
 
-O plugin [`pesquisa/experimentos/modelos/agentes/research.py`](https://github.com/Residencia-em-IA-Challenge-2-Grupo-12/Challenge2-project/blob/develop/pesquisa/experimentos/modelos/agentes/research.py) foi integrado à harness oficial (`pesquisa/experimentos/modelos/rodar.py`). Foram avaliadas **9 configurações de modelos locais do Ollama** sobre **10 casos padronizados** (as 7 fixtures da `[0.2]` + 3 cenários das Personas Lucas, Lisa e Bob).
+O plugin [`pesquisa/experimentos/modelos/agentes/research.py`](https://github.com/Residencia-em-IA-Challenge-2-Grupo-12/studybuddy/blob/develop/pesquisa/experimentos/modelos/agentes/research.py) foi integrado à harness oficial (`pesquisa/experimentos/modelos/rodar.py`). Foram avaliadas **9 configurações de modelos locais do Ollama** sobre **10 casos padronizados** (as 7 fixtures da `[0.2]` + 3 cenários das Personas Lucas, Lisa e Bob).
 
 ### Tabela Comparativa de Modelos Locais
 
@@ -59,7 +59,7 @@ O plugin [`pesquisa/experimentos/modelos/agentes/research.py`](https://github.co
 
 ## 3. Resultados das Métricas de Avaliação ([2.6] Issue #41)
 
-Avaliação executada pelo runner [`pesquisa/metricas/agentes/research/runner.py`](https://github.com/Residencia-em-IA-Challenge-2-Grupo-12/Challenge2-project/blob/develop/pesquisa/metricas/agentes/research/runner.py) sobre os **22 cenários** de `cenarios.json`.
+Avaliação executada pelo runner [`pesquisa/metricas/agentes/research/runner.py`](https://github.com/Residencia-em-IA-Challenge-2-Grupo-12/studybuddy/blob/develop/pesquisa/metricas/agentes/research/runner.py) sobre os **22 cenários** de `cenarios.json`.
 
 **Como reproduzir** (a partir de `pesquisa/`):
 

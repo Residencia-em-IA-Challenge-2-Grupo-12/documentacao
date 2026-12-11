@@ -33,8 +33,9 @@ Todos locais, no Ollama. Os padrões estão em `api/app/core/config.py` e podem 
 | Communication | `OLLAMA_COMMUNICATION_MODEL` | `qwen3:8b` | Incumbente; o relatório aponta `llama3.1:8b` como alternativa mais barata ([communication_relatorio.md](https://github.com/Residencia-em-IA-Challenge-2-Grupo-12/studybuddy/blob/develop/pesquisa/experimentos/modelos/communication_relatorio.md)) |
 | Multimodal (PDF, imagem) | `OLLAMA_MULTIMODAL_MODEL` | `qwen3.5:4b` (reserva `gemma4:e4b`) | 100% de acerto nos 8 documentos de teste com 3,1 GB ([multimodal.md](https://github.com/Residencia-em-IA-Challenge-2-Grupo-12/studybuddy/blob/develop/pesquisa/experimentos/modelos/multimodal.md)) |
 | Áudio | `OLLAMA_AUDIO_MODEL` | `gemma4:e4b` | Único da lista com entrada de áudio |
+| Maestro (intenção e rota) | `OLLAMA_MAESTRO_MODEL` | `qwen3:4b-q8_0` | Escolha sem relatório; na comparação, perde 6 de 8 mensagens de exaustão ([números](../pesquisa/escolha-de-modelos.md#maestro)) |
 
-O Maestro e o Validation não usam LLM.
+A orquestração do Maestro é código: o modelo só classifica o texto do pedido, e as regras assumem se ele falhar. O Validation não usa LLM. Os números de cada escolha estão em [Escolha de Modelos](../pesquisa/escolha-de-modelos.md).
 
 ## Portas
 
@@ -67,4 +68,5 @@ O arquivo de referência é `api/.env.example`. Segredos (tokens do Databricks e
 | `ARQUIVO_PDF_MAX_PAGINAS` | `50` | Limite do upload |
 | `AUDITORIA_RETENCAO_DIAS` | `90` | Retenção da auditoria das chamadas a LLM |
 | `NEXT_PUBLIC_API_URL` | `http://localhost:8000` | Endereço da API visto pelo navegador |
-| `NEXT_PUBLIC_API_MODE` | `mock` | `real` chama a API; `mock` usa as fixtures |
+| `NEXT_PUBLIC_API_MODE` | `real` | `real` chama a API; `mock` usa as fixtures |
+| `OLLAMA_MAESTRO_MODEL` | `qwen3:4b-q8_0` | Classificação da mensagem |

@@ -1,5 +1,8 @@
 # Pipeline de Ingestao de Dados
 
+!!! note "Registro da semana 2"
+    Esta página descreve o notebook da semana 2, com ChromaDB. A ingestão em uso, com Databricks e pgvector, está em [Ingestão](../plataforma/ingestao.md).
+
 Esta pagina detalha o fluxo de extracao, transformacao e carga (*ETL*) responsavel por converter os 20 documentos cientificos brutos em vetores semanticos indexados e auditaveis no banco vetorial.
 
 ---

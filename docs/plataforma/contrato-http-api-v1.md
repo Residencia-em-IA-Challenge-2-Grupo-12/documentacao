@@ -5,7 +5,7 @@
 
 A issue [#92](https://github.com/Residencia-em-IA-Challenge-2-Grupo-12/studybuddy/issues/92) define a fronteira HTTP da jornada. O OpenAPI em `/openapi.json` é a referência para os DTOs. A proposta original era que `/api/v1/*` substituísse `/fluxo/*`; essa troca não aconteceu. O perfil, o acervo, os check-ins e os planos têm recursos próprios. O Maestro recebe ações em `POST /api/v1/mentor/turnos`, onde pedidos de entrada, respostas, propostas e recusas têm tipos distintos. O upload equivalente a `/multimodal/extrair` é `/api/v1/materiais/extracoes`, com confirmação explícita após a revisão.
 
-Os dados ficam no PostgreSQL quando `DATABASE_URL` está definida; sem ela, em um arquivo SQLite local. Cada recurso privado é resolvido pela sessão do estudante. O login devolve `SessaoOut` com `token` opaco, `tipo: "Bearer"` e `estudante_id`. Envie `Authorization: Bearer <token>` nas rotas protegidas. Senhas são armazenadas como hashes com sal e a exportação contém apenas os dados da jornada. O logout invalida a sessão atual. O apagamento remove toda a conta e invalida todas as sessões associadas.
+Os dados ficam no PostgreSQL quando `DATABASE_URL` está definida; sem ela, em um arquivo SQLite local, usado só nos testes. Cada recurso privado é resolvido pela sessão do estudante. O login devolve `SessaoOut` com `token` opaco, `tipo: "Bearer"` e `estudante_id`. Envie `Authorization: Bearer <token>` nas rotas protegidas. Senhas são armazenadas como hashes com sal e a exportação contém apenas os dados da jornada. O logout invalida a sessão atual. O apagamento remove toda a conta e invalida todas as sessões associadas.
 
 ## Rotas
 
