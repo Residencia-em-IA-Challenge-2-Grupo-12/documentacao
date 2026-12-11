@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="440" viewBox="0 0 1180 440" font-family="Liberation Sans, Arial, Helvetica, sans-serif"><rect width="100%" height="100%" fill="#fff"/><rect x="10" y="10" width="1160" height="420" rx="0" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
+<path d="M10 10h336.8v16.5l-13.5 13.5H10Z" fill="#fff" stroke="#1A1A1A" stroke-width="1.2"/>
+<text x="22" y="30" font-size="14" fill="#1A1A1A"><tspan font-weight="bold">activity</tspan><tspan dx="5">Recuperação e geração fundamentada</tspan></text>
+<rect x="30" y="60" width="1120" height="130" rx="0" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<rect x="30" y="60" width="32" height="130" rx="0" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
+<text transform="translate(51 125.0) rotate(-90)" text-anchor="middle" font-size="13" font-weight="bold" fill="#1A1A1A">Indexação</text>
+<rect x="30" y="190" width="1120" height="200" rx="0" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<rect x="30" y="190" width="32" height="200" rx="0" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
+<text transform="translate(51 290.0) rotate(-90)" text-anchor="middle" font-size="13" font-weight="bold" fill="#1A1A1A">Consulta</text>
+<circle cx="85" cy="125" r="8" fill="#1A1A1A"/>
+<rect x="125.0" y="100.0" width="130" height="50" rx="12" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
+<text x="190" y="121.4" font-size="13" text-anchor="middle" fill="#1A1A1A">Carrega os</text>
+<text x="190" y="137.7" font-size="13" text-anchor="middle" fill="#1A1A1A">20 artigos</text>
+<rect x="280.0" y="100.0" width="160" height="50" rx="12" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
+<text x="360" y="121.4" font-size="13" text-anchor="middle" fill="#1A1A1A">Divide em trechos</text>
+<text x="360" y="137.7" font-size="13" text-anchor="middle" fill="#1A1A1A">(500, sobreposição 50)</text>
+<rect x="475.0" y="100.0" width="140" height="50" rx="12" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
+<text x="545" y="121.4" font-size="13" text-anchor="middle" fill="#1A1A1A">Gera embeddings</text>
+<text x="545" y="137.7" font-size="13" text-anchor="middle" fill="#1A1A1A">(bge-m3)</text>
+<rect x="660.0" y="100.0" width="140" height="50" rx="0" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
+<text x="730" y="121.4" font-size="13" text-anchor="middle" fill="#1A1A1A">«datastore»</text>
+<text x="730" y="137.7" font-size="13" text-anchor="middle" fill="#1A1A1A">rag.chunks</text>
+<circle cx="85" cy="250" r="8" fill="#1A1A1A"/>
+<rect x="125.0" y="225.0" width="130" height="50" rx="12" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
+<text x="190" y="246.4" font-size="13" text-anchor="middle" fill="#1A1A1A">Recebe a</text>
+<text x="190" y="262.7" font-size="13" text-anchor="middle" fill="#1A1A1A">pergunta</text>
+<rect x="280.0" y="225.0" width="160" height="50" rx="12" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
+<text x="360" y="246.4" font-size="13" text-anchor="middle" fill="#1A1A1A">Gera o embedding</text>
+<text x="360" y="262.7" font-size="13" text-anchor="middle" fill="#1A1A1A">da pergunta</text>
+<rect x="655.0" y="225.0" width="150" height="50" rx="12" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
+<text x="730" y="246.4" font-size="13" text-anchor="middle" fill="#1A1A1A">Busca os 5 trechos</text>
+<text x="730" y="262.7" font-size="13" text-anchor="middle" fill="#1A1A1A">mais próximos (L2)</text>
+<path d="M870 235L885 250L870 265L855 250Z" fill="#fff" stroke="#1A1A1A" stroke-width="1.2"/>
+<rect x="930.0" y="225.0" width="140" height="50" rx="12" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
+<text x="1000" y="246.4" font-size="13" text-anchor="middle" fill="#1A1A1A">Monta o prompt</text>
+<text x="1000" y="262.7" font-size="13" text-anchor="middle" fill="#1A1A1A">com as fontes</text>
+<rect x="930.0" y="315.0" width="140" height="50" rx="12" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
+<text x="1000" y="336.4" font-size="13" text-anchor="middle" fill="#1A1A1A">LLM local responde</text>
+<text x="1000" y="352.7" font-size="13" text-anchor="middle" fill="#1A1A1A">(temperatura 0)</text>
+<rect x="745.0" y="315.0" width="130" height="50" rx="12" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
+<text x="810" y="336.4" font-size="13" text-anchor="middle" fill="#1A1A1A">Confere as</text>
+<text x="810" y="352.7" font-size="13" text-anchor="middle" fill="#1A1A1A">citações</text>
+<circle cx="690" cy="340" r="11" fill="#fff" stroke="#1A1A1A" stroke-width="1.2"/><circle cx="690" cy="340" r="7" fill="#1A1A1A"/>
+<polyline points="93,125 125,125" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<polyline points="112.0,120.0 125,125 112.0,130.0" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<polyline points="255,125 280,125" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<polyline points="267.0,120.0 280,125 267.0,130.0" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<polyline points="440,125 475,125" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<polyline points="462.0,120.0 475,125 462.0,130.0" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<polyline points="615,125 660,125" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<polyline points="647.0,120.0 660,125 647.0,130.0" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<polyline points="93,250 125,250" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<polyline points="112.0,245.0 125,250 112.0,255.0" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<polyline points="255,250 280,250" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<polyline points="267.0,245.0 280,250 267.0,255.0" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<polyline points="440,250 655,250" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<polyline points="642.0,245.0 655,250 642.0,255.0" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<polyline points="730,150 730,225" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<polyline points="735.0,212.0 730,225 725.0,212.0" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<polyline points="805,250 855,250" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<polyline points="842.0,245.0 855,250 842.0,255.0" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<polyline points="885,250 930,250" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<polyline points="917.0,245.0 930,250 917.0,255.0" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<rect x="886.44" y="210.5" width="51.12" height="15.0" fill="#fff"/>
+<text x="912" y="222.2" font-size="12" text-anchor="middle" fill="#1A1A1A">[d1 ≤ τ]</text>
+<polyline points="870,235 870,212 545,212 545,340 510,340" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<polyline points="523.0,345.0 510,340 523.0,335.0" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<rect x="624.44" y="204.5" width="51.12" height="15.0" fill="#fff"/>
+<text x="650" y="216.2" font-size="12" text-anchor="middle" fill="#1A1A1A">[d1 &gt; τ]</text>
+<circle cx="499" cy="340" r="11" fill="#fff" stroke="#1A1A1A" stroke-width="1.2"/><circle cx="499" cy="340" r="7" fill="#1A1A1A"/>
+<text x="480" y="344.2" font-size="12" text-anchor="end" fill="#1A1A1A" font-style="italic">recusa sem chamar o LLM</text>
+<polyline points="1000,275 1000,315" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<polyline points="1005.0,302.0 1000,315 995.0,302.0" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<polyline points="930,340 875,340" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<polyline points="888.0,345.0 875,340 888.0,335.0" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<polyline points="745,340 701,340" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<polyline points="714.0,345.0 701,340 714.0,335.0" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<text x="40" y="416.2" font-size="12" text-anchor="start" fill="#1A1A1A" font-style="italic">Pipeline clássico. No pipeline de agentes, d1 &gt; τ só marca a resposta como sem evidência.</text></svg>

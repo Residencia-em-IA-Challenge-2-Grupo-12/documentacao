@@ -14,43 +14,9 @@ Este relatório reúne:
 
 O **Research Agent** é o ponto de entrada de dados e evidências do sistema multiagente: ele transforma os dados brutos do estudante (onboarding, banco acadêmico, check-in diário e eventos do Google Calendar) no contrato canônico `ContextoEstudante` consumido pelo **Analysis**, **Validation** e **Communication**, além de realizar a curadoria bibliotecária de evidências científicas no **ChromaDB**.
 
-```mermaid
-flowchart TD
-    subgraph Entrada ["1. Fontes de Dados do Estudante"]
-        ONB["Onboarding / Perfil (cronotipo, sono, refeições)"]
-        CHK["Check-in Diário (4 escalas UI / energia, sono, estresse)"]
-        MAT["Acervo Acadêmico (disciplinas, prazos, dificuldade)"]
-        GCAL["Google Calendar API v3 (ProvedorAgenda)"]
-    end
+[![Diagrama de componentes do Research Agent: entradas do estudante, núcleo em código, SQLite, ContextoEstudante, ChromaDB, porteiro, LLM e verificador de citações](../assets/diagramas/componentes-research.png)](../assets/diagramas/componentes-research.png)
 
-    subgraph NucleoResearch ["2. Núcleo Determinístico do Research Agent (0 chamadas LLM)"]
-        DB[("Banco do Estudante SQLite\n(banco.py - #40)")]
-        CIRC["Motor Circadiano & Capacidade\n(circadiano.py - #13)"]
-        AG["Leitor/Gravador de Agenda\n(agenda.py - #15)"]
-        AC["Classificador de Carga & Acervo\n(acervo.py - #14)"]
-    end
-
-    subgraph CuradoriaRAG ["3. Recuperação e Curadoria Bibliotecária"]
-        CHROMA[("ChromaDB: 20 Artigos / 49 Chunks\n(bge-m3, coleção residencia_ia_semana2)")]
-        PORT{"Porteiro de Distância L2\n(d1 <= 1,026?)"}
-        LLM["LLM Local Ollama (llama3.1:8b / qwen3.5:4b)\nformat=SaidaResearchLLM"]
-        VER["Verificador Determinístico de Citações\n(verificador.py)"]
-    end
-
-    ONB --> DB
-    MAT --> AC --> DB
-    CHK --> CIRC --> DB
-    GCAL --> AG
-    DB --> CTX["Contrato ContextoEstudante\n(extra='forbid')"]
-    CIRC --> CTX
-    AG --> CTX
-
-    CTX -->|"Consultas por cronotipo, estado e carga"| CHROMA
-    CHROMA --> PORT
-    PORT -- "Não (Fora de escopo)" --> FALL["Fallback determinístico (0 chamadas LLM)"]
-    PORT -- "Sim (Evidências aprovadas)" --> LLM
-    LLM --> VER --> REL["RelatoCuradoria + Citações Verificadas"]
-```
+*Research Agent na versão avaliada neste relatório, ainda com SQLite e ChromaDB.*
 
 ### Módulos Implementados (`api/app/modules/agentes/research/`)
 

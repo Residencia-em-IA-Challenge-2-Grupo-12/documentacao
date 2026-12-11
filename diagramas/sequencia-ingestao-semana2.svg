@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="685" viewBox="0 0 960 685" font-family="Liberation Sans, Arial, Helvetica, sans-serif"><rect width="100%" height="100%" fill="#fff"/><rect x="10" y="10" width="940" height="665" rx="0" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
+<path d="M10 10h188.0v16.5l-13.5 13.5H10Z" fill="#fff" stroke="#1A1A1A" stroke-width="1.2"/>
+<text x="22" y="30" font-size="14" fill="#1A1A1A"><tspan font-weight="bold">sd</tspan><tspan dx="5">Ingestão da semana 2</tspan></text>
+<path d="M100 118V663" stroke="#1A1A1A" stroke-dasharray="17 8" stroke-width="1.2"/>
+<rect x="44.0" y="62" width="112" height="56" rx="0" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
+<text x="100" y="86.4" font-size="13" text-anchor="middle" fill="#1A1A1A">«notebook»</text>
+<text x="100" y="102.7" font-size="13" text-anchor="middle" fill="#1A1A1A">:Pipeline</text>
+<path d="M290 118V663" stroke="#1A1A1A" stroke-dasharray="17 8" stroke-width="1.2"/>
+<rect x="234.0" y="62" width="112" height="56" rx="0" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
+<text x="290" y="86.4" font-size="13" text-anchor="middle" fill="#1A1A1A">«LangChain»</text>
+<text x="290" y="102.7" font-size="13" text-anchor="middle" fill="#1A1A1A">:Loader</text>
+<path d="M480 118V663" stroke="#1A1A1A" stroke-dasharray="17 8" stroke-width="1.2"/>
+<rect x="424.0" y="62" width="112" height="56" rx="0" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
+<text x="480" y="86.4" font-size="13" text-anchor="middle" fill="#1A1A1A">«LangChain»</text>
+<text x="480" y="102.7" font-size="13" text-anchor="middle" fill="#1A1A1A">:Splitter</text>
+<path d="M670 118V663" stroke="#1A1A1A" stroke-dasharray="17 8" stroke-width="1.2"/>
+<rect x="614.0" y="62" width="112" height="56" rx="0" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
+<text x="670" y="86.4" font-size="13" text-anchor="middle" fill="#1A1A1A">«Ollama»</text>
+<text x="670" y="102.7" font-size="13" text-anchor="middle" fill="#1A1A1A">:Embeddings</text>
+<path d="M860 118V663" stroke="#1A1A1A" stroke-dasharray="17 8" stroke-width="1.2"/>
+<rect x="804.0" y="62" width="112" height="56" rx="0" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
+<text x="860" y="86.4" font-size="13" text-anchor="middle" fill="#1A1A1A">«ChromaDB»</text>
+<text x="860" y="102.7" font-size="13" text-anchor="middle" fill="#1A1A1A">:Colecao</text>
+<rect x="94" y="126" width="12" height="513" fill="#E6E6E6" stroke="#1A1A1A" stroke-width="1.2"/>
+<rect x="854" y="596" width="12" height="27" fill="#E6E6E6" stroke="#1A1A1A" stroke-width="1.2"/>
+<rect x="854" y="521" width="12" height="27" fill="#E6E6E6" stroke="#1A1A1A" stroke-width="1.2"/>
+<rect x="664" y="446" width="12" height="27" fill="#E6E6E6" stroke="#1A1A1A" stroke-width="1.2"/>
+<rect x="474" y="371" width="12" height="27" fill="#E6E6E6" stroke="#1A1A1A" stroke-width="1.2"/>
+<rect x="284" y="228" width="12" height="75" fill="#E6E6E6" stroke="#1A1A1A" stroke-width="1.2"/>
+<path d="M106 228H272" stroke="#1A1A1A" stroke-width="1.2"/>
+<path d="M269 223L284 228L269 233Z" fill="#1A1A1A"/>
+<text x="195.0" y="219.6" font-size="13" text-anchor="middle" fill="#1A1A1A">load()</text>
+<rect x="290" y="274" width="12" height="18" fill="#E6E6E6" stroke="#1A1A1A" stroke-width="1.2"/><path d="M296 262H334V276" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<path d="M334 276H314" stroke="#1A1A1A" stroke-width="1.2"/>
+<path d="M317 271L302 276L317 281Z" fill="#1A1A1A"/>
+<rect x="339" y="260.875" width="103.75999999999999" height="16.25" fill="#fff"/>
+<text x="342" y="273.6" font-size="13" text-anchor="start" fill="#1A1A1A">normalizar texto</text>
+<path d="M284 303H106" stroke="#1A1A1A" stroke-width="1.2" stroke-dasharray="11 5"/>
+<path d="M121 298L106 303L121 308" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<text x="195.0" y="319.6" font-size="13" text-anchor="middle" fill="#1A1A1A">documento</text>
+<rect x="28" y="172" width="420" height="159" rx="0" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<path d="M28 172h80v15.400000000000002l-12.6 12.6H28Z" fill="#fff" stroke="#1A1A1A" stroke-width="1.2"/>
+<text x="64" y="190.6" font-size="13" text-anchor="middle" fill="#1A1A1A" font-weight="bold">loop</text>
+<rect x="117" y="179.875" width="152.64" height="16.25" fill="#fff"/>
+<text x="120" y="192.6" font-size="13" text-anchor="start" fill="#1A1A1A">[cada um dos 20 artigos]</text>
+<path d="M106 371H462" stroke="#1A1A1A" stroke-width="1.2"/>
+<path d="M459 366L474 371L459 376Z" fill="#1A1A1A"/>
+<text x="385.0" y="362.6" font-size="13" text-anchor="middle" fill="#1A1A1A">split_documents()</text>
+<path d="M474 398H106" stroke="#1A1A1A" stroke-width="1.2" stroke-dasharray="11 5"/>
+<path d="M121 393L106 398L121 403" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<text x="385.0" y="414.6" font-size="13" text-anchor="middle" fill="#1A1A1A">trechos e metadados</text>
+<path d="M480 384L560 399.0" stroke="#1A1A1A" stroke-dasharray="7 4"/><circle cx="480" cy="384" r="3.5" fill="none" stroke="#1A1A1A" stroke-width="1.2"/><path d="M560 384h207l13 13v17h-220Zm207 0v13h13" fill="#fff" stroke="#1A1A1A" stroke-width="1.2"/>
+<text x="570" y="403.2" font-size="12" text-anchor="start" fill="#1A1A1A">chunk_size = 500, overlap = 50</text>
+<path d="M106 446H652" stroke="#1A1A1A" stroke-width="1.2"/>
+<path d="M649 441L664 446L649 451Z" fill="#1A1A1A"/>
+<text x="575.0" y="437.6" font-size="13" text-anchor="middle" fill="#1A1A1A">embed_documents()</text>
+<path d="M664 473H106" stroke="#1A1A1A" stroke-width="1.2" stroke-dasharray="11 5"/>
+<path d="M121 468L106 473L121 478" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<text x="575.0" y="489.6" font-size="13" text-anchor="middle" fill="#1A1A1A">vetores</text>
+<path d="M106 521H842" stroke="#1A1A1A" stroke-width="1.2"/>
+<path d="M839 516L854 521L839 526Z" fill="#1A1A1A"/>
+<text x="765.0" y="512.5" font-size="13" text-anchor="middle" fill="#1A1A1A">apagar IDs antigos</text>
+<path d="M854 548H106" stroke="#1A1A1A" stroke-width="1.2" stroke-dasharray="11 5"/>
+<path d="M121 543L106 548L121 553" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<text x="765.0" y="564.5" font-size="13" text-anchor="middle" fill="#1A1A1A"></text>
+<path d="M106 596H842" stroke="#1A1A1A" stroke-width="1.2"/>
+<path d="M839 591L854 596L839 601Z" fill="#1A1A1A"/>
+<text x="765.0" y="587.5" font-size="13" text-anchor="middle" fill="#1A1A1A">gravar</text>
+<path d="M854 623H106" stroke="#1A1A1A" stroke-width="1.2" stroke-dasharray="11 5"/>
+<path d="M121 618L106 623L121 628" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<text x="765.0" y="639.5" font-size="13" text-anchor="middle" fill="#1A1A1A">total de itens</text></svg>

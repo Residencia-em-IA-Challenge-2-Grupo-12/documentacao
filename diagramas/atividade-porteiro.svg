@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="270" viewBox="0 0 920 270" font-family="Liberation Sans, Arial, Helvetica, sans-serif"><rect width="100%" height="100%" fill="#fff"/><rect x="10" y="10" width="900" height="250" rx="0" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
+<path d="M10 10h322.4v16.5l-13.5 13.5H10Z" fill="#fff" stroke="#1A1A1A" stroke-width="1.2"/>
+<text x="22" y="30" font-size="14" fill="#1A1A1A"><tspan font-weight="bold">activity</tspan><tspan dx="5">Porteiro de distância (semana 3)</tspan></text>
+<circle cx="50" cy="110" r="8" fill="#1A1A1A"/>
+<rect x="95.0" y="85.0" width="120" height="50" rx="12" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
+<text x="155" y="106.4" font-size="13" text-anchor="middle" fill="#1A1A1A">Recebe a</text>
+<text x="155" y="122.7" font-size="13" text-anchor="middle" fill="#1A1A1A">pergunta</text>
+<rect x="255.0" y="85.0" width="150" height="50" rx="12" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
+<text x="330" y="106.4" font-size="13" text-anchor="middle" fill="#1A1A1A">Busca os 5 trechos</text>
+<text x="330" y="122.7" font-size="13" text-anchor="middle" fill="#1A1A1A">mais próximos</text>
+<path d="M460 95L475 110L460 125L445 110Z" fill="#fff" stroke="#1A1A1A" stroke-width="1.2"/>
+<rect x="595.0" y="85.0" width="170" height="50" rx="12" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
+<text x="680" y="106.4" font-size="13" text-anchor="middle" fill="#1A1A1A">LLM lê os 5 trechos</text>
+<text x="680" y="122.7" font-size="13" text-anchor="middle" fill="#1A1A1A">e responde ou recusa</text>
+<circle cx="850" cy="110" r="11" fill="#fff" stroke="#1A1A1A" stroke-width="1.2"/><circle cx="850" cy="110" r="7" fill="#1A1A1A"/>
+<rect x="595.0" y="180.0" width="170" height="50" rx="12" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
+<text x="680" y="201.4" font-size="13" text-anchor="middle" fill="#1A1A1A">Recusa na hora,</text>
+<text x="680" y="217.7" font-size="13" text-anchor="middle" fill="#1A1A1A">sem chamar o LLM</text>
+<circle cx="850" cy="205" r="11" fill="#fff" stroke="#1A1A1A" stroke-width="1.2"/><circle cx="850" cy="205" r="7" fill="#1A1A1A"/>
+<polyline points="58,110 95,110" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<polyline points="82.0,105.0 95,110 82.0,115.0" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<polyline points="215,110 255,110" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<polyline points="242.0,105.0 255,110 242.0,115.0" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<polyline points="405,110 445,110" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<polyline points="432.0,105.0 445,110 432.0,115.0" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<polyline points="475,110 595,110" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<polyline points="582.0,105.0 595,110 582.0,115.0" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<rect x="496.16" y="89.5" width="73.67999999999999" height="15.0" fill="#fff"/>
+<text x="533" y="101.2" font-size="12" text-anchor="middle" fill="#1A1A1A">[d1 ≤ 1,026]</text>
+<polyline points="460,125 460,205 595,205" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<polyline points="582.0,200.0 595,205 582.0,210.0" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<rect x="486.16" y="184.5" width="73.67999999999999" height="15.0" fill="#fff"/>
+<text x="523" y="196.2" font-size="12" text-anchor="middle" fill="#1A1A1A">[d1 &gt; 1,026]</text>
+<polyline points="765,110 839,110" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<polyline points="826.0,105.0 839,110 826.0,115.0" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<polyline points="765,205 839,205" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<polyline points="826.0,200.0 839,205 826.0,210.0" fill="none" stroke="#1A1A1A" stroke-width="1.2"/></svg>

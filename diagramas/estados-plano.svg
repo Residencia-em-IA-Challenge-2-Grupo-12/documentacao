@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="500" viewBox="0 0 1120 500" font-family="Liberation Sans, Arial, Helvetica, sans-serif"><rect width="100%" height="100%" fill="#fff"/><rect x="10" y="10" width="1100" height="480" rx="0" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
+<path d="M10 10h160.0v16.5l-13.5 13.5H10Z" fill="#fff" stroke="#1A1A1A" stroke-width="1.2"/>
+<text x="22" y="30" font-size="14" fill="#1A1A1A"><tspan font-weight="bold">stm</tspan><tspan dx="5">Plano da semana</tspan></text>
+<circle cx="50" cy="250" r="8" fill="#1A1A1A"/>
+<path d="M105 235L120 250L105 265L90 250Z" fill="#fff" stroke="#1A1A1A" stroke-width="1.2"/>
+<rect x="175" y="222" width="160" height="56" rx="14" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
+<text x="255.0" y="246.6" font-size="13" text-anchor="middle" fill="#1A1A1A" font-weight="bold">Proposto</text>
+<text x="255.0" y="264.2" font-size="12" text-anchor="middle" fill="#1A1A1A">ainda não gravado</text>
+<rect x="175" y="90" width="160" height="56" rx="14" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
+<text x="255.0" y="114.5" font-size="13" text-anchor="middle" fill="#1A1A1A" font-weight="bold">Reprovado</text>
+<text x="255.0" y="132.2" font-size="12" text-anchor="middle" fill="#1A1A1A">explica o que impediu</text>
+<rect x="455" y="222" width="170" height="56" rx="14" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
+<text x="540.0" y="246.6" font-size="13" text-anchor="middle" fill="#1A1A1A" font-weight="bold">Confirmado</text>
+<text x="540.0" y="264.2" font-size="12" text-anchor="middle" fill="#1A1A1A">salvo no StudyBuddy</text>
+<path d="M770 235L785 250L770 265L755 250Z" fill="#fff" stroke="#1A1A1A" stroke-width="1.2"/>
+<rect x="860" y="85" width="180" height="56" rx="14" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
+<text x="950.0" y="109.5" font-size="13" text-anchor="middle" fill="#1A1A1A" font-weight="bold">sincronizado</text>
+<text x="950.0" y="127.2" font-size="12" text-anchor="middle" fill="#1A1A1A">eventos gravados</text>
+<rect x="860" y="170" width="180" height="56" rx="14" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
+<text x="950.0" y="194.6" font-size="13" text-anchor="middle" fill="#1A1A1A" font-weight="bold">conflito_versao</text>
+<text x="950.0" y="212.2" font-size="12" text-anchor="middle" fill="#1A1A1A">prévia mudou ou expirou</text>
+<rect x="860" y="275" width="180" height="56" rx="14" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
+<text x="950.0" y="299.6" font-size="13" text-anchor="middle" fill="#1A1A1A" font-weight="bold">falha_parcial</text>
+<text x="950.0" y="317.2" font-size="12" text-anchor="middle" fill="#1A1A1A">parte foi gravada</text>
+<rect x="860" y="360" width="180" height="56" rx="14" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
+<text x="950.0" y="384.6" font-size="13" text-anchor="middle" fill="#1A1A1A" font-weight="bold">erro</text>
+<text x="950.0" y="402.2" font-size="12" text-anchor="middle" fill="#1A1A1A">agenda não gravada</text>
+<polyline points="58,250 90,250" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<polyline points="77.0,245.0 90,250 77.0,255.0" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<polyline points="120,250 175,250" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<polyline points="162.0,245.0 175,250 162.0,255.0" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<rect x="118.8" y="198.5" width="62.4" height="15.0" fill="#fff"/>
+<text x="150" y="210.2" font-size="12" text-anchor="middle" fill="#1A1A1A">[aprovado]</text>
+<polyline points="105,235 105,118 175,118" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<polyline points="162.0,113.0 175,118 162.0,123.0" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<rect x="70.98" y="172.5" width="68.03999999999999" height="15.0" fill="#fff"/>
+<text x="105" y="184.2" font-size="12" text-anchor="middle" fill="#1A1A1A">[reprovado]</text>
+<polyline points="335,250 455,250" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<polyline points="442.0,245.0 455,250 442.0,255.0" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<rect x="364.62" y="229.5" width="56.76" height="15.0" fill="#fff"/>
+<text x="393" y="241.2" font-size="12" text-anchor="middle" fill="#1A1A1A">confirmar</text>
+<polyline points="625,250 755,250" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<polyline points="742.0,245.0 755,250 742.0,255.0" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<rect x="627.78" y="190.0" width="124.44" height="30.0" fill="#fff"/>
+<text x="690" y="201.7" font-size="12" text-anchor="middle" fill="#1A1A1A">sincronizar</text>
+<text x="690" y="216.7" font-size="12" text-anchor="middle" fill="#1A1A1A">[aprovação explícita]</text>
+<polyline points="770,235 770,113 860,113" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<polyline points="847.0,108.0 860,113 847.0,118.0" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<polyline points="785,250 815,250 815,198 860,198" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<polyline points="847.0,193.0 860,198 847.0,203.0" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<polyline points="770,265 770,303 860,303" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<polyline points="847.0,298.0 860,303 847.0,308.0" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<polyline points="770,265 770,388 860,388" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<polyline points="847.0,383.0 860,388 847.0,393.0" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<polyline points="1040,198 1075,198 1075,445 105,445 105,265" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<polyline points="100.0,278.0 105,265 110.0,278.0" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<rect x="448.8" y="437.5" width="62.4" height="15.0" fill="#fff"/>
+<text x="480" y="449.2" font-size="12" text-anchor="middle" fill="#1A1A1A">recalcular</text>
+<polyline points="1040,303 1075,303" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<polyline points="1040,388 1075,388" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<path d="M455 315h202l13 13v48h-215Zm202 0v13h13" fill="#fff" stroke="#1A1A1A" stroke-width="1.2"/>
+<text x="465" y="334.7" font-size="12" text-anchor="start" fill="#1A1A1A">Sem pedido de sincronização, o</text>
+<text x="465" y="349.7" font-size="12" text-anchor="start" fill="#1A1A1A">plano termina aqui, com status</text>
+<text x="465" y="364.7" font-size="12" text-anchor="start" fill="#1A1A1A">nao_solicitada.</text>
+<polyline points="540,315 540,278" fill="none" stroke="#1A1A1A" stroke-width="1.2" stroke-dasharray="8 4"/></svg>

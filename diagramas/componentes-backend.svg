@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="500" viewBox="0 0 1040 500" font-family="Liberation Sans, Arial, Helvetica, sans-serif"><rect width="100%" height="100%" fill="#fff"/><rect x="10" y="10" width="1020" height="480" rx="0" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
+<path d="M10 10h253.6v16.5l-13.5 13.5H10Z" fill="#fff" stroke="#1A1A1A" stroke-width="1.2"/>
+<text x="22" y="30" font-size="14" fill="#1A1A1A"><tspan font-weight="bold">cmp</tspan><tspan dx="5">Camadas do backend (api/app)</tspan></text>
+<rect x="50" y="110" width="220" height="80" rx="0" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
+<path d="M251 117h12v15h-12ZM247 120h8v3h-8ZM247 126h8v3h-8Z" fill="#fff" stroke="#1A1A1A"/>
+<text x="160.0" y="138.7" font-size="12" text-anchor="middle" fill="#1A1A1A">«component»</text>
+<text x="160.0" y="155.1" font-size="13" text-anchor="middle" fill="#1A1A1A" font-weight="bold">Apresentação</text>
+<text x="160.0" y="172.2" font-size="12" text-anchor="middle" fill="#1A1A1A">router.py e schemas HTTP</text>
+<rect x="400" y="110" width="220" height="80" rx="0" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
+<path d="M601 117h12v15h-12ZM597 120h8v3h-8ZM597 126h8v3h-8Z" fill="#fff" stroke="#1A1A1A"/>
+<text x="510.0" y="138.7" font-size="12" text-anchor="middle" fill="#1A1A1A">«component»</text>
+<text x="510.0" y="155.1" font-size="13" text-anchor="middle" fill="#1A1A1A" font-weight="bold">Aplicação</text>
+<text x="510.0" y="172.2" font-size="12" text-anchor="middle" fill="#1A1A1A">service.py (casos de uso)</text>
+<rect x="760" y="110" width="220" height="80" rx="0" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
+<path d="M961 117h12v15h-12ZM957 120h8v3h-8ZM957 126h8v3h-8Z" fill="#fff" stroke="#1A1A1A"/>
+<text x="870.0" y="138.7" font-size="12" text-anchor="middle" fill="#1A1A1A">«component»</text>
+<text x="870.0" y="155.1" font-size="13" text-anchor="middle" fill="#1A1A1A" font-weight="bold">Composição</text>
+<text x="870.0" y="172.2" font-size="12" text-anchor="middle" fill="#1A1A1A">dependencias.py</text>
+<rect x="400" y="310" width="220" height="90" rx="0" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
+<path d="M601 317h12v15h-12ZM597 320h8v3h-8ZM597 326h8v3h-8Z" fill="#fff" stroke="#1A1A1A"/>
+<text x="510.0" y="336.2" font-size="12" text-anchor="middle" fill="#1A1A1A">«component»</text>
+<text x="510.0" y="352.6" font-size="13" text-anchor="middle" fill="#1A1A1A" font-weight="bold">Domínio</text>
+<text x="510.0" y="369.7" font-size="12" text-anchor="middle" fill="#1A1A1A">agentes, guardrails,</text>
+<text x="510.0" y="384.7" font-size="12" text-anchor="middle" fill="#1A1A1A">contratos e regras</text>
+<rect x="760" y="310" width="220" height="90" rx="0" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
+<path d="M961 317h12v15h-12ZM957 320h8v3h-8ZM957 326h8v3h-8Z" fill="#fff" stroke="#1A1A1A"/>
+<text x="870.0" y="336.2" font-size="12" text-anchor="middle" fill="#1A1A1A">«component»</text>
+<text x="870.0" y="352.6" font-size="13" text-anchor="middle" fill="#1A1A1A" font-weight="bold">Infraestrutura</text>
+<text x="870.0" y="369.7" font-size="12" text-anchor="middle" fill="#1A1A1A">repositorio_pg, app/infra</text>
+<text x="870.0" y="384.7" font-size="12" text-anchor="middle" fill="#1A1A1A">(Ollama, Google, auditoria)</text>
+<polyline points="270,150 400,150" fill="none" stroke="#1A1A1A" stroke-width="1.2" stroke-dasharray="8 4"/>
+<polyline points="387.0,145.0 400,150 387.0,155.0" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<rect x="317.9" y="130.5" width="34.2" height="15.0" fill="#fff"/>
+<text x="335" y="142.2" font-size="12" text-anchor="middle" fill="#1A1A1A">«use»</text>
+<polyline points="510,190 510,310" fill="none" stroke="#1A1A1A" stroke-width="1.2" stroke-dasharray="8 4"/>
+<polyline points="515.0,297.0 510,310 505.0,297.0" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<rect x="492.9" y="237.5" width="34.2" height="15.0" fill="#fff"/>
+<text x="510" y="249.2" font-size="12" text-anchor="middle" fill="#1A1A1A">«use»</text>
+<polyline points="160,110 160,78 870,78 870,110" fill="none" stroke="#1A1A1A" stroke-width="1.2" stroke-dasharray="8 4"/>
+<polyline points="875.0,97.0 870,110 865.0,97.0" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<rect x="481.62" y="70.5" width="56.76" height="15.0" fill="#fff"/>
+<text x="510" y="82.2" font-size="12" text-anchor="middle" fill="#1A1A1A">Depends()</text>
+<polyline points="870,190 870,310" fill="none" stroke="#1A1A1A" stroke-width="1.2" stroke-dasharray="8 4"/>
+<polyline points="875.0,297.0 870,310 865.0,297.0" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<rect x="844.44" y="237.5" width="51.12" height="15.0" fill="#fff"/>
+<text x="870" y="249.2" font-size="12" text-anchor="middle" fill="#1A1A1A">«create»</text>
+<polyline points="620,355 678,355" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<polyline points="698,355 760,355" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<path d="M691 344a12 12 0 1 0 0 22" fill="none" stroke="#1A1A1A" stroke-width="1.2"/><circle cx="693" cy="355" r="6" fill="#fff" stroke="#1A1A1A" stroke-width="1.2"/>
+<text x="690" y="331.2" font-size="12" text-anchor="middle" fill="#1A1A1A">Protocol</text>
+<text x="690" y="388.7" font-size="12" text-anchor="middle" fill="#1A1A1A">RepositorioEstudante,</text>
+<text x="690" y="403.7" font-size="12" text-anchor="middle" fill="#1A1A1A">ProvedorAgenda...</text>
+<path d="M50 310h237l13 13v48h-250Zm237 0v13h13" fill="#fff" stroke="#1A1A1A" stroke-width="1.2"/>
+<text x="60" y="329.7" font-size="12" text-anchor="start" fill="#1A1A1A">O domínio não importa fastapi,</text>
+<text x="60" y="344.7" font-size="12" text-anchor="start" fill="#1A1A1A">psycopg nem app.infra. O lint-imports</text>
+<text x="60" y="359.7" font-size="12" text-anchor="start" fill="#1A1A1A">confere isso no CI (4 contratos).</text>
+<polyline points="300,345 400,345" fill="none" stroke="#1A1A1A" stroke-width="1.2" stroke-dasharray="8 4"/>
+<text x="40" y="466.2" font-size="12" text-anchor="start" fill="#1A1A1A" font-style="italic">main.py monta os routers. Só dependencias.py escolhe a implementação concreta: Postgres, memória ou dublê de teste.</text></svg>

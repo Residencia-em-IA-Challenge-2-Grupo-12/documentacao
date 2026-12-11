@@ -20,32 +20,9 @@ O sistema desacopla o processo de indexacao e preparacao de dados do processo de
 
 O diagrama abaixo ilustra o fluxo de dados entre os componentes do sistema:
 
-```mermaid
-flowchart TD
-    subgraph Ingestao ["1. Pipeline de Ingestao e Indexacao (Batch)"]
-        A["20 Artigos Cientificos em ./data"] --> B["Carregadores TextLoader e PyPDFLoader"]
-        B --> C["RecursiveCharacterTextSplitter (chunk_size=500, overlap=50)"]
-        C --> D["Enriquecimento de Metadados (source, chunk_id, topic)"]
-        D --> E["Modelo de Embeddings (bge-m3 no Ollama)"]
-        E --> F[("PostgreSQL + pgvector (rag.chunks)")]
-    end
+[![Diagrama de atividade com duas raias: indexação dos 20 artigos em rag.chunks e consulta com busca de 5 trechos, porteiro de distância, LLM e conferência das citações](../assets/diagramas/atividade-rag.png)](../assets/diagramas/atividade-rag.png)
 
-    subgraph Recuperacao ["2. Recuperacao e Geracao Fundamentada (Online)"]
-        G["Consulta da Persona (Lucas, Lisa, Bob)"] --> H["Geracao de Embedding da Consulta"]
-        H --> I["Retriever Top-K=3 (Similaridade L2)"]
-        F -.->|Busca Vetorial| I
-        I --> J["Chunks Relevantes + Metadados de Origem"]
-        J --> K["Prompt Estruturado com Restricao Estrita"]
-        G --> K
-        K --> L["LLM local (qwen3:8b no Ollama, temp=0.0)"]
-        L --> M["Resposta Sintetizada Fundamentada"]
-    end
-
-    subgraph Auditoria ["3. Camada de Rastreabilidade"]
-        I -.->|Extracao de Fontes| N["Evidencias: Artigos Citados e Chunks Auditados"]
-        M -.-> N
-    end
-```
+*Indexação em lote e consulta. `d1` é a distância do trecho mais próximo e `τ`, o corte do porteiro.*
 
 ---
 
