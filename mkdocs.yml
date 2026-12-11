@@ -87,7 +87,7 @@ nav:
       - ADR-0012 Autenticação e Isolamento: decisoes/0012-autenticacao-e-isolamento.md
       - ADR-0013 Arquitetura em Camadas: decisoes/0013-arquitetura-em-camadas.md
       - ADR-0014 Sessão e Agendador do Maestro: decisoes/0014-sessao-e-agendador-do-maestro.md
-      - ADR-0015 Corpus Padrão de Teste: decisoes/0015-corpus-padrao-de-teste.md
+      - ADR-0015 Corpus Equilibrado de Teste: decisoes/0015-corpus-equilibrado-de-teste.md
   - Contribuição:
       - Guia de Contribuição: contribuicao/guia-de-contribuicao.md
       - Convenções de Documentação: contribuicao/convencoes.md
