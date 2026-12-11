@@ -37,10 +37,10 @@ Vale para `main` e `develop`:
 | Pull request obrigatório | sim |
 | Aprovações exigidas | 0 |
 | Checks que bloqueiam o merge | os quatro jobs: `Backend (FastAPI)`, `Frontend (Next.js)`, `Ingestão (dados e imagens Docker)` e `Pesquisa (métricas e modelos)` |
-| Branch atualizada com a base antes do merge | sim |
+| Branch atualizada com a base antes do merge | sim na `develop`; não na `main` |
 | Conversas resolvidas | sim |
 
-A `main` só recebe PR da `develop`: um job próprio confere a origem e se o conteúdo das duas fica igual depois do merge. Uma correção urgente também passa pela `develop`. Criar ou renomear um job pede atualização da proteção: ver [Produção e CI/CD](../plataforma/producao-e-cicd.md#checks-obrigatorios).
+A `main` só recebe PR da `develop`: um job próprio confere a origem e se o conteúdo das duas fica igual depois do merge. Uma correção urgente também passa pela `develop`. A `main` não exige branch atualizada porque os commits de merge das publicações existem só nela, e a `develop` apareceria sempre como desatualizada. Criar ou renomear um job pede atualização da proteção: ver [Produção e CI/CD](../plataforma/producao-e-cicd.md#checks-obrigatorios).
 
 ## Commits
 
