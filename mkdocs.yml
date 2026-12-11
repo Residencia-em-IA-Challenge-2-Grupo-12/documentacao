@@ -24,6 +24,7 @@ nav:
       - Stack Tecnológica: plataforma/stack.md
       - Execução e Implantação: plataforma/execucao.md
       - Contrato da Jornada: plataforma/contrato-jornada.md
+      - Contrato HTTP /api/v1: plataforma/contrato-http-api-v1.md
       - Métricas e Relatórios: plataforma/metricas-e-relatorios.md
       - Demonstração: plataforma/demonstracao.md
       - Ensaio e Estabilidade: plataforma/ensaio-e-estabilidade.md
