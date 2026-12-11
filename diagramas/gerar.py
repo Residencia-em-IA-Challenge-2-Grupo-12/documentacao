@@ -59,8 +59,8 @@ def implantacao_cicd():
     d.no(35, 85, 190, 230, "external", "GitHub")
     d.comp(50, 140, 160, 64, "pull request", "", "artifact"); d.comp(50, 232, 160, 64, "develop / main", "", "artifact")
     d.no(310, 85, 520, 330, "executionEnvironment", "GitHub Actions")
-    js = [("Backend", "pytest com Postgres real,\nlint-imports e mocks"), ("Ingestao", "pytest, ruff e build das\nimagens api, web e ingestao"),
-          ("Pesquisa", "fórmulas das métricas\ne harness de modelos"), ("Frontend", "mocks, tsc e next build")]
+    js = [("Backend", "pytest com Postgres real,\nmigrações e lint-imports"), ("Ingestao", "pytest, ruff e build das\nimagens api, web e ingestao"),
+          ("Pesquisa", "fórmulas das métricas"), ("Frontend", "tsc e next build")]
     for i, (n, s) in enumerate(js):
         d.comp(328 + (i % 2) * 248, 138 + (i // 2) * 98, 234, 84, n, s, "job")
     d.comp(452, 340, 234, 62, "CI completo", "aguarda merge", "job", True)
@@ -186,7 +186,7 @@ def atividade_plano():
     d.linha([(255, 420), (255, y1), (305, y1)], rot="[bloqueado]", em=(255, 300)); d.fim(316, y1); d.txt(334, y1, "recebe a resposta fixa", 12, "start", ital=True)
     d.linha([(330, y3), (370, y3)], rot="[permitido]", em=(350, 406)); d.linha([(440, 420), (440, 260)])
     d.linha([(505, y2), (535, y2)]); d.linha([(665, y2), (695, y2)]); d.linha([(825, y2), (865, y2)])
-    d.linha([(880, 250), (880, 301)], rot="[reprovado,\naté 3 vezes]", em=(922, 277)); d.linha([(760, 301), (760, 260)])
+    d.linha([(880, 250), (880, 301)], rot="[reprovado,\naté 3 vezes]", em=(930, 277)); d.linha([(760, 301), (760, 260)])
     d.linha([(880, 220), (880, y1), (831, y1)], rot="[reprovado após 3]", em=(880, 160)); d.fim(820, y1); d.txt(802, y1, "recebe o que impediu", 12, "end", ital=True)
     d.linha([(895, y2), (985, y2), (985, 395), (910, 395), (910, 420)], rot="[aprovado]", em=(940, 222))
     d.linha([(975, y3), (1010, y3)]); d.linha([(1080, 420), (1080, 145)]); d.linha([(1145, y1), (1169, y1)])
@@ -221,7 +221,7 @@ def atividade_rag():
     d.acao(1000, y2, "Monta o prompt\ncom as fontes", 140); d.acao(1000, y3, "LLM local responde\n(temperatura 0)", 140); d.acao(810, y3, "Confere as\ncitações", 130); d.fim(690, y3)
     d.linha([(93, y1), (125, y1)]); d.linha([(255, y1), (280, y1)]); d.linha([(440, y1), (475, y1)]); d.linha([(615, y1), (660, y1)])
     d.linha([(93, y2), (125, y2)]); d.linha([(255, y2), (280, y2)]); d.linha([(440, y2), (655, y2)]); d.linha([(730, 150), (730, 225)]); d.linha([(805, y2), (855, y2)])
-    d.linha([(885, y2), (930, y2)], rot="[d1 ≤ τ]", em=(912, 218)); d.linha([(870, 235), (870, 212), (545, 212), (545, 340), (510, 340)], rot="[d1 > τ]", em=(650, 212))
+    d.linha([(885, y2), (930, y2)], rot="[d1 ≤ τ]", em=(912, 218)); d.linha([(870, 265), (870, 295), (560, 295), (560, 340), (510, 340)], rot="[d1 > τ]", em=(650, 295))
     d.fim(499, y3); d.txt(480, y3, "recusa sem chamar o LLM", 12, "end", ital=True)
     d.linha([(1000, 275), (1000, 315)]); d.linha([(930, y3), (875, y3)]); d.linha([(745, y3), (701, y3)])
     d.txt(40, 412, "Pipeline clássico. No pipeline de agentes, d1 > τ só marca a resposta como sem evidência.", 12, "start", ital=True)
@@ -296,10 +296,10 @@ def atividade_branches_pr():
     d.inicio(85, y1); d.acao(185, y1, "Cria a branch\na partir da develop", 145); d.acao(370, y1, "Commita\ntipo(escopo): texto", 150); d.acao(560, y1, "Abre o PR\npara a develop", 140)
     d.acao(560, y2, "Roda os 4 jobs\nem paralelo", 140); d.decisao(700, y2); d.acao(700, y3, "Merge commit\nna develop", 140); d.acao(905, y3, "PR de release\nda develop para a main", 180); d.fim(1080, y3)
     d.linha([(93, y1), (112, y1)]); d.linha([(258, y1), (295, y1)]); d.linha([(445, y1), (490, y1)]); d.linha([(560, 170), (560, 235)]); d.linha([(630, y2), (685, y2)])
-    d.linha([(700, 245), (700, 90), (370, 90), (370, 120)], rot="[falhou]", em=(700, 170)); d.linha([(700, 275), (700, 355)], rot="[passou]", em=(700, 312))
+    d.linha([(700, 245), (700, 90), (370, 90), (370, 120)], rot="[falhou]", em=(700, 170)); d.linha([(700, 275), (700, 355)], rot="[passou]", em=(700, 298))
     d.linha([(770, y3), (815, y3)]); d.linha([(995, y3), (1069, y3)])
     d.nota(850, 85, 285, "Regra do grupo: um assunto por PR, branch\natualizada com a develop e seções Resumo,\nArquivos modificados e Testes feitos.")
-    d.nota(850, 222, 285, "A proteção exige CI verde, branch atualizada\ne conversas resolvidas. O GitHub não exige\naprovação de outra pessoa.", [(715, 260), (850, 254)])
+    d.nota(850, 222, 285, "A proteção exige Backend e Frontend verdes,\nbranch atualizada e conversas resolvidas, sem\nexigir aprovação de outra pessoa.", [(715, 260), (850, 254)])
     return d
 
 
@@ -353,7 +353,7 @@ def sequencia_checkin():
     d.fecha_frag(); d.fecha_frag(); d.fecha("AG", d.y + 20)
     d.abre("E", d.y + 22); d.chama("E", "A", "abrir a página"); d.chama("A", "N", "pendentes"); d.volta("N", "A", "avisos"); d.volta("A", "E", "Como você está hoje?")
     d.abre_frag("opt", "responde", 460, 370); d.chama("E", "A", "enviar o check-in"); d.volta("A", "E", "pode recalcular o plano"); d.fecha_frag()
-    d.fecha("E", d.y + 16); d.nota(60, d.y - 60, 290, "Sem resposta, o plano do dia segue como estava.")
+    d.fecha("E", d.y + 16); d.nota(40, d.y - 60, 345, "Sem resposta, o plano do dia segue como estava.")
     return d
 
 

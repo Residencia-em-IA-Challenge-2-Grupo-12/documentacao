@@ -63,10 +63,10 @@
 <polyline points="917.0,245.0 930,250 917.0,255.0" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
 <rect x="886.44" y="210.5" width="51.12" height="15.0" fill="#fff"/>
 <text x="912" y="222.2" font-size="12" text-anchor="middle" fill="#1A1A1A">[d1 ≤ τ]</text>
-<polyline points="870,235 870,212 545,212 545,340 510,340" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
+<polyline points="870,265 870,295 560,295 560,340 510,340" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
 <polyline points="523.0,345.0 510,340 523.0,335.0" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
-<rect x="624.44" y="204.5" width="51.12" height="15.0" fill="#fff"/>
-<text x="650" y="216.2" font-size="12" text-anchor="middle" fill="#1A1A1A">[d1 &gt; τ]</text>
+<rect x="624.44" y="287.5" width="51.12" height="15.0" fill="#fff"/>
+<text x="650" y="299.2" font-size="12" text-anchor="middle" fill="#1A1A1A">[d1 &gt; τ]</text>
 <circle cx="499" cy="340" r="11" fill="#fff" stroke="#1A1A1A" stroke-width="1.2"/><circle cx="499" cy="340" r="7" fill="#1A1A1A"/>
 <text x="480" y="344.2" font-size="12" text-anchor="end" fill="#1A1A1A" font-style="italic">recusa sem chamar o LLM</text>
 <polyline points="1000,275 1000,315" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>

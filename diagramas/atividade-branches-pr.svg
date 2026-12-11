@@ -47,8 +47,8 @@
 <text x="700" y="174.2" font-size="12" text-anchor="middle" fill="#1A1A1A">[falhou]</text>
 <polyline points="700,275 700,355" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
 <polyline points="705.0,342.0 700,355 695.0,342.0" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
-<rect x="674.44" y="304.5" width="51.12" height="15.0" fill="#fff"/>
-<text x="700" y="316.2" font-size="12" text-anchor="middle" fill="#1A1A1A">[passou]</text>
+<rect x="674.44" y="290.5" width="51.12" height="15.0" fill="#fff"/>
+<text x="700" y="302.2" font-size="12" text-anchor="middle" fill="#1A1A1A">[passou]</text>
 <polyline points="770,380 815,380" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
 <polyline points="802.0,375.0 815,380 802.0,385.0" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
 <polyline points="995,380 1069,380" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
@@ -58,7 +58,7 @@
 <text x="860" y="119.7" font-size="12" text-anchor="start" fill="#1A1A1A">atualizada com a develop e seções Resumo,</text>
 <text x="860" y="134.7" font-size="12" text-anchor="start" fill="#1A1A1A">Arquivos modificados e Testes feitos.</text>
 <path d="M850 222h272l13 13v48h-285Zm272 0v13h13" fill="#fff" stroke="#1A1A1A" stroke-width="1.2"/>
-<text x="860" y="241.7" font-size="12" text-anchor="start" fill="#1A1A1A">A proteção exige CI verde, branch atualizada</text>
-<text x="860" y="256.7" font-size="12" text-anchor="start" fill="#1A1A1A">e conversas resolvidas. O GitHub não exige</text>
-<text x="860" y="271.7" font-size="12" text-anchor="start" fill="#1A1A1A">aprovação de outra pessoa.</text>
+<text x="860" y="241.7" font-size="12" text-anchor="start" fill="#1A1A1A">A proteção exige Backend e Frontend verdes,</text>
+<text x="860" y="256.7" font-size="12" text-anchor="start" fill="#1A1A1A">branch atualizada e conversas resolvidas, sem</text>
+<text x="860" y="271.7" font-size="12" text-anchor="start" fill="#1A1A1A">exigir aprovação de outra pessoa.</text>
 <polyline points="715,260 850,254" fill="none" stroke="#1A1A1A" stroke-width="1.2" stroke-dasharray="8 4"/></svg>

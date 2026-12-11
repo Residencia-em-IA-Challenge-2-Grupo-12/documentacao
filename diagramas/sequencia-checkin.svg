@@ -77,5 +77,5 @@
 <text x="496" y="699.5" font-size="13" text-anchor="middle" fill="#1A1A1A" font-weight="bold">opt</text>
 <rect x="549" y="688.875" width="67.1" height="16.25" fill="#fff"/>
 <text x="552" y="701.5" font-size="13" text-anchor="start" fill="#1A1A1A">[responde]</text>
-<path d="M60 724h277l13 13v18h-290Zm277 0v13h13" fill="#fff" stroke="#1A1A1A" stroke-width="1.2"/>
-<text x="70" y="743.7" font-size="12" text-anchor="start" fill="#1A1A1A">Sem resposta, o plano do dia segue como estava.</text></svg>
+<path d="M40 724h332l13 13v18h-345Zm332 0v13h13" fill="#fff" stroke="#1A1A1A" stroke-width="1.2"/>
+<text x="50" y="743.7" font-size="12" text-anchor="start" fill="#1A1A1A">Sem resposta, o plano do dia segue como estava.</text></svg>

@@ -65,9 +65,9 @@
 <polyline points="852.0,230.0 865,235 852.0,240.0" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
 <polyline points="880,250 880,301" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
 <polyline points="885.0,288.0 880,301 875.0,288.0" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
-<rect x="885.16" y="262.0" width="73.67999999999999" height="30.0" fill="#fff"/>
-<text x="922" y="273.7" font-size="12" text-anchor="middle" fill="#1A1A1A">[reprovado,</text>
-<text x="922" y="288.7" font-size="12" text-anchor="middle" fill="#1A1A1A">até 3 vezes]</text>
+<rect x="893.16" y="262.0" width="73.67999999999999" height="30.0" fill="#fff"/>
+<text x="930" y="273.7" font-size="12" text-anchor="middle" fill="#1A1A1A">[reprovado,</text>
+<text x="930" y="288.7" font-size="12" text-anchor="middle" fill="#1A1A1A">até 3 vezes]</text>
 <polyline points="760,301 760,260" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
 <polyline points="755.0,273.0 760,260 765.0,273.0" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
 <polyline points="880,220 880,120 831,120" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>

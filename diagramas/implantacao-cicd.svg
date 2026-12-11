@@ -21,21 +21,20 @@
 <text x="445.0" y="161.2" font-size="12" text-anchor="middle" fill="#1A1A1A">«job»</text>
 <text x="445.0" y="177.6" font-size="13" text-anchor="middle" fill="#1A1A1A" font-weight="bold">Backend</text>
 <text x="445.0" y="194.7" font-size="12" text-anchor="middle" fill="#1A1A1A">pytest com Postgres real,</text>
-<text x="445.0" y="209.7" font-size="12" text-anchor="middle" fill="#1A1A1A">lint-imports e mocks</text>
+<text x="445.0" y="209.7" font-size="12" text-anchor="middle" fill="#1A1A1A">migrações e lint-imports</text>
 <rect x="576" y="138" width="234" height="84" rx="0" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
 <text x="693.0" y="161.2" font-size="12" text-anchor="middle" fill="#1A1A1A">«job»</text>
 <text x="693.0" y="177.6" font-size="13" text-anchor="middle" fill="#1A1A1A" font-weight="bold">Ingestao</text>
 <text x="693.0" y="194.7" font-size="12" text-anchor="middle" fill="#1A1A1A">pytest, ruff e build das</text>
 <text x="693.0" y="209.7" font-size="12" text-anchor="middle" fill="#1A1A1A">imagens api, web e ingestao</text>
 <rect x="328" y="236" width="234" height="84" rx="0" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
-<text x="445.0" y="259.2" font-size="12" text-anchor="middle" fill="#1A1A1A">«job»</text>
-<text x="445.0" y="275.6" font-size="13" text-anchor="middle" fill="#1A1A1A" font-weight="bold">Pesquisa</text>
-<text x="445.0" y="292.7" font-size="12" text-anchor="middle" fill="#1A1A1A">fórmulas das métricas</text>
-<text x="445.0" y="307.7" font-size="12" text-anchor="middle" fill="#1A1A1A">e harness de modelos</text>
+<text x="445.0" y="266.7" font-size="12" text-anchor="middle" fill="#1A1A1A">«job»</text>
+<text x="445.0" y="283.1" font-size="13" text-anchor="middle" fill="#1A1A1A" font-weight="bold">Pesquisa</text>
+<text x="445.0" y="300.2" font-size="12" text-anchor="middle" fill="#1A1A1A">fórmulas das métricas</text>
 <rect x="576" y="236" width="234" height="84" rx="0" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
 <text x="693.0" y="266.7" font-size="12" text-anchor="middle" fill="#1A1A1A">«job»</text>
 <text x="693.0" y="283.1" font-size="13" text-anchor="middle" fill="#1A1A1A" font-weight="bold">Frontend</text>
-<text x="693.0" y="300.2" font-size="12" text-anchor="middle" fill="#1A1A1A">mocks, tsc e next build</text>
+<text x="693.0" y="300.2" font-size="12" text-anchor="middle" fill="#1A1A1A">tsc e next build</text>
 <rect x="452" y="340" width="234" height="62" rx="0" fill="#FFFFFF" stroke="#8C8C8C" stroke-width="1.2" stroke-dasharray="6 4"/>
 <text x="569.0" y="359.7" font-size="12" text-anchor="middle" fill="#1A1A1A">«job»</text>
 <text x="569.0" y="376.1" font-size="13" text-anchor="middle" fill="#1A1A1A" font-weight="bold">CI completo</text>
