@@ -50,12 +50,15 @@ nav:
       - Padrões e Manutenibilidade: engenharia/padroes-e-manutenibilidade.md
   - Design:
       - Visão Geral: design/README.md
-      - Protótipo do Épico 9: design/prototipo/guia.md
-      - Alterações do Protótipo: design/prototipo/ALTERACOES.md
-      - Marca: design/prototipo/marca/README.md
-      - Fontes: design/prototipo/fontes/README.md
-      - Plano do Épico 9: design/plano-epico-9.md
+      - Design System: design/design-system.md
+      - Telas e Estados: design/telas-e-estados.md
       - Teste com Personas: design/teste-personas.md
+      - Histórico:
+          - Plano do Épico 9: design/plano-epico-9.md
+          - Protótipo em HTML: design/prototipo/guia.md
+          - Alterações do Protótipo: design/prototipo/ALTERACOES.md
+          - Marca: design/prototipo/marca/README.md
+          - Fontes: design/prototipo/fontes/README.md
   - Mecanismo RAG:
       - Visão Geral: mecanismo-rag/index.md
       - Arquitetura da Solução: mecanismo-rag/arquitetura.md
