@@ -40,7 +40,7 @@ No StudyBuddy, o "Model" junta coisas muito diferentes: agentes com LLM, Postgre
 
 Quatro camadas, com a dependência apontando só para baixo:
 
-```
+```text
 apresentação   router.py, schemas HTTP, middlewares       recebe HTTP, valida, chama o service, traduz erro em status
      ↓
 aplicação      service.py                                 casos de uso: orquestra domínio e repositórios
@@ -69,7 +69,7 @@ As regras são verificadas no CI pelo `import-linter`, com os contratos em `api/
 
 **Estrutura resultante:**
 
-```
+```text
 api/app/
   main.py          middlewares e include_router
   dependencias.py  único container de injeção
@@ -94,11 +94,11 @@ O SQLite saiu da API. O schema oficial são as migrações de `scripts/sql/` (`r
 ## Consequências
 
 - **Positivas:**
-  - o domínio é testado sem banco nem Ollama (repositórios em memória e portas trocadas nos testes), e o mesmo teste de contrato garante que a versão em memória se comporta como o Postgres;
-  - acabam a tradução de SQL por regex e a DDL em tempo de execução: o código fala o mesmo SQL das migrações;
-  - quem chega sabe onde cada coisa mora, e o CI acusa quando a regra é quebrada.
+    - o domínio é testado sem banco nem Ollama (repositórios em memória e portas trocadas nos testes), e o mesmo teste de contrato garante que a versão em memória se comporta como o Postgres;
+    - acabam a tradução de SQL por regex e a DDL em tempo de execução: o código fala o mesmo SQL das migrações;
+    - quem chega sabe onde cada coisa mora, e o CI acusa quando a regra é quebrada.
 - **Negativas e custos:**
-  - toda mudança de repositório é feita em duas implementações e no teste de contrato;
-  - as portas usam registro em tempo de importação: um script que chame um agente com LLM sem importar `app.dependencias` (ou `app.infra.llm`) recebe um erro explícito pedindo o registro;
-  - o `import-linter` depende de uma biblioteca nativa (`grimp`) que o Controle de Aplicativo do Windows pode bloquear; nesse caso, rodar no Docker ou confiar no CI.
+    - toda mudança de repositório é feita em duas implementações e no teste de contrato;
+    - as portas usam registro em tempo de importação: um script que chame um agente com LLM sem importar `app.dependencias` (ou `app.infra.llm`) recebe um erro explícito pedindo o registro;
+    - o `import-linter` depende de uma biblioteca nativa (`grimp`) que o Controle de Aplicativo do Windows pode bloquear; nesse caso, rodar no Docker ou confiar no CI.
 - **Pendências:** o repositório vetorial dos materiais (`RepositorioMateriaisPgvector`) ainda não tem interface nem versão em memória; isso está registrado no épico 19 do repositório studybuddy.
