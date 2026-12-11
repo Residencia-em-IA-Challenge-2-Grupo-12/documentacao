@@ -3,7 +3,7 @@
 O que o CI verifica, como a aplicação é empacotada e qual é a estratégia de deploy proposta. O passo a passo para subir na sua máquina está em [Execução e Implantação](execucao.md); as regras de branch e pull request, em [Fluxo de Desenvolvimento](../engenharia/fluxo-de-desenvolvimento.md).
 
 !!! info "Estado"
-    - **Implementado:** CI com quatro jobs, imagens Docker, `docker-compose.yml` com healthchecks, publicação automática deste site.
+    - **Implementado:** CI com quatro jobs e conferência de origem na `main`, imagens Docker, `docker-compose.yml` com healthchecks, publicação automática deste site.
     - **Planejado:** entrega contínua (CD), registro de imagens, ambiente de homologação e hospedagem. A aplicação roda hoje em uma máquina local.
 
 ## Visão geral
@@ -33,15 +33,16 @@ Nas 90 execuções registradas até 2026-12-11, 89 terminaram com sucesso. Nenhu
 | `Frontend (Next.js)` | sim | sim |
 | `Ingestão (dados e imagens Docker)` | sim | sim |
 | `Pesquisa (métricas e modelos)` | sim | sim |
+| `Origem (só a develop entra na main)` | só em PR para a `main` | sim, na `main` |
 
-Vale para a `develop` e a `main`, desde 2026-12-11. Até essa data, só `Backend` e `Frontend` bloqueavam o merge.
+Os quatro primeiros valem para a `develop` e a `main`, desde 2026-12-11. Até essa data, só `Backend` e `Frontend` bloqueavam o merge.
 
-Um segundo workflow, `main.yml`, roda só em PR para a `main`, com o job `Origem (só a develop entra na main)`. Ele reprova o PR se:
+O job `Origem` fica em um workflow separado, `main.yml`, e reprova o PR se:
 
 - a origem não for a `develop` deste repositório;
 - a `main`, depois do merge, ficar com algum conteúdo diferente da `develop`.
 
-Quem decide isso é a proteção da branch, no GitHub, e não o `ci.yml`. Ela identifica o check pelo nome do job. Ao criar ou renomear um job, é preciso atualizar a proteção: sem isso, o job novo não bloqueia o merge, e um job renomeado deixa os PRs à espera de um check que não existe mais.
+Quem decide o que bloqueia é a proteção da branch, no GitHub, e não o `ci.yml`. Ela identifica o check pelo nome do job. Ao criar ou renomear um job, é preciso atualizar a proteção: sem isso, o job novo não bloqueia o merge, e um job renomeado deixa os PRs à espera de um check que não existe mais.
 
 ### CI/CD desta documentação
 

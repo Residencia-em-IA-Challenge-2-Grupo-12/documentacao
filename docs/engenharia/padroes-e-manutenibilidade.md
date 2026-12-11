@@ -47,6 +47,8 @@ Uma regra que o CI verifica não depende de alguém lembrar dela na revisão.
 | Migrações aplicam do zero em um Postgres 17 | `psql` com `ON_ERROR_STOP` | Backend, Ingestão |
 | Sem erro de sintaxe ou nome indefinido na ingestão | `ruff` (`E9`, `F`) | Ingestão |
 | As três imagens constroem | `docker build` e `docker compose build` | Ingestão |
+| Mocks da web seguem os contratos da API | `validar-mocks.py`, `sincronizar-mocks.mjs` | Backend, Frontend |
+| Só a `develop` entra na `main`, e as duas ficam com o mesmo conteúdo | `main.yml` | Origem |
 | Tipos do frontend corretos e build de produção | `tsc`, `next build` | Frontend |
 
 Os quatro contratos de import ficam em `api/.importlinter`. Regra nova entra como contrato novo.
