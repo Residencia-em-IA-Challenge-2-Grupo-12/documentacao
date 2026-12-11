@@ -1,6 +1,6 @@
 # Requisitos
 
-Os requisitos abaixo vêm do [pacote de definição do projeto](../definicao-do-projeto/index.md). Quando a [elicitação](../elicitacao/entrevista.md) (entrevistas e workshop) for realizada, cada requisito poderá ser rastreado até a técnica que o originou.
+Os requisitos abaixo vêm do [pacote de definição do projeto](../definicao-do-projeto/index.md). Parte deles corresponde a necessidades levantadas em duas [entrevistas](../elicitacao/entrevista.md); a relação está na [tabela de rastreabilidade](../elicitacao/entrevista.md#rastreabilidade).
 
 | Página | Conteúdo |
 |:---|:---|
@@ -9,8 +9,8 @@ Os requisitos abaixo vêm do [pacote de definição do projeto](../definicao-do-
 
 ## Legenda de Rastreabilidade
 
-- ENx: requisito levantado na Entrevista número x;
-- WSx: requisito levantado no Workshop número x.
+- ENx: necessidade de número x, levantada nas entrevistas;
+- WSx: necessidade de número x, levantada em workshop. Nenhuma até agora.
 
 !!! warning "Pendente"
-    Entrevistas e workshop ainda não foram registrados; por isso a coluna de técnicas de elicitação não está presente nas tabelas.
+    Os requisitos sem correspondência na tabela de rastreabilidade não têm origem registrada. O [workshop](../elicitacao/workshop.md) não foi registrado.

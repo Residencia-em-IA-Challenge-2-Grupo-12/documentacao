@@ -45,10 +45,11 @@ Dessa forma, identifica-se a necessidade de uma solução que facilite a organiz
 - Os requisitos funcionais definidos para o projeto contemplam a necessidade de organizar ciclos semanais de estudos, distribuir sessões, acompanhar provas e entregas e recalcular automaticamente a rotina quando houver atividades não cumpridas.
 - A proposta prevê considerar o cronotipo e os indicadores de humor e energia para adequar a distribuição das atividades ao ritmo individual.
 - O mapeamento de stakeholders identifica como necessidades do estudante a flexibilidade do planejamento, a adaptação aos imprevistos, a privacidade dos dados e a redução do atrito na organização diária.
+- Duas entrevistas com estudantes levantaram 41 necessidades, com falas sobre priorização, prazos esquecidos, culpa ao atrasar e horários de maior rendimento ([Entrevista](../elicitacao/entrevista.md)).
 
 ### Lacunas Identificadas
 
 - Ainda não há dados quantitativos que dimensionem a frequência com que estudantes enfrentam dificuldades na organização da rotina de estudos.
-- Não foram apresentadas entrevistas ou pesquisas com estudantes que comprovem quais são as principais dificuldades e necessidades desse público.
+- As duas entrevistas não têm perfil nem data registrados, e a amostra é pequena demais para comprovar quais dificuldades são as mais comuns.
 - É necessário validar se a consideração do cronotipo e dos indicadores de energia realmente contribui para uma melhor organização da rotina na percepção dos usuários.
 - Ainda é necessário investigar quais funcionalidades são consideradas prioritárias pelos estudantes e quais ferramentas utilizam atualmente para organizar seus estudos.
