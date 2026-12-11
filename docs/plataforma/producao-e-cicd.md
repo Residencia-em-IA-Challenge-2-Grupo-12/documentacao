@@ -34,7 +34,12 @@ Nas 90 execuções registradas até 2026-12-11, 89 terminaram com sucesso. Nenhu
 | `Ingestão (dados e imagens Docker)` | sim | sim |
 | `Pesquisa (métricas e modelos)` | sim | sim |
 
-Vale para a `develop`, desde 2026-12-11. Até essa data, só `Backend` e `Frontend` bloqueavam o merge. A `main` ainda exige só esses dois, porque o workflow dela tem os nomes antigos; os outros entram quando ela receber a `develop`.
+Vale para a `develop` e a `main`, desde 2026-12-11. Até essa data, só `Backend` e `Frontend` bloqueavam o merge.
+
+Um segundo workflow, `main.yml`, roda só em PR para a `main`, com o job `Origem (só a develop entra na main)`. Ele reprova o PR se:
+
+- a origem não for a `develop` deste repositório;
+- a `main`, depois do merge, ficar com algum conteúdo diferente da `develop`.
 
 Quem decide isso é a proteção da branch, no GitHub, e não o `ci.yml`. Ela identifica o check pelo nome do job. Ao criar ou renomear um job, é preciso atualizar a proteção: sem isso, o job novo não bloqueia o merge, e um job renomeado deixa os PRs à espera de um check que não existe mais.
 

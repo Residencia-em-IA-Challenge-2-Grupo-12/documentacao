@@ -72,7 +72,7 @@ def implantacao_cicd():
     d.linha([(842, 160), (920, 160)], "plano", "publica", (880, 148)); d.linha([(1025, 215), (1025, 298)], "plano", "CD", (1025, 255))
     d.no(310, 470, 520, 90, "device", "Máquina local (hoje)", "make up, make migrate e make indice, à mão")
     d.linha([(130, 315), (130, 515), (310, 515)], "dep", "git pull", (215, 515))
-    d.txt(40, 584, "Cinza tracejado: ainda não existe. Os quatro jobs são exigidos para o merge na develop.", 12, "start", ital=True)
+    d.txt(40, 584, "Cinza tracejado: ainda não existe. Os quatro jobs são exigidos para o merge na develop e na main.", 12, "start", ital=True)
     return d
 
 

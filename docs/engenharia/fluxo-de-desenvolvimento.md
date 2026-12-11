@@ -40,7 +40,7 @@ Vale para `main` e `develop`:
 | Branch atualizada com a base antes do merge | sim |
 | Conversas resolvidas | sim |
 
-Na `main`, só `Backend` e `Frontend` são exigidos, até ela receber a `develop`. Criar ou renomear um job pede atualização da proteção: ver [Produção e CI/CD](../plataforma/producao-e-cicd.md#checks-obrigatorios).
+A `main` só recebe PR da `develop`: um job próprio confere a origem e se o conteúdo das duas fica igual depois do merge. Uma correção urgente também passa pela `develop`. Criar ou renomear um job pede atualização da proteção: ver [Produção e CI/CD](../plataforma/producao-e-cicd.md#checks-obrigatorios).
 
 ## Commits
 

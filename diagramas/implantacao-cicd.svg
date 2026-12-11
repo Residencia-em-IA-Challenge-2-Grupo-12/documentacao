@@ -80,4 +80,4 @@
 <polyline points="297.0,510.0 310,515 297.0,520.0" fill="none" stroke="#1A1A1A" stroke-width="1.2"/>
 <rect x="189.44" y="507.5" width="51.12" height="15.0" fill="#fff"/>
 <text x="215" y="519.2" font-size="12" text-anchor="middle" fill="#1A1A1A">git pull</text>
-<text x="40" y="588.2" font-size="12" text-anchor="start" fill="#1A1A1A" font-style="italic">Cinza tracejado: ainda não existe. Os quatro jobs são exigidos para o merge na develop.</text></svg>
+<text x="40" y="588.2" font-size="12" text-anchor="start" fill="#1A1A1A" font-style="italic">Cinza tracejado: ainda não existe. Os quatro jobs são exigidos para o merge na develop e na main.</text></svg>
