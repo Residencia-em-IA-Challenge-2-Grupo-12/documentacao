@@ -4,8 +4,8 @@ Como pôr o MVP no ar a partir da máquina do grupo, com um link público, sem c
 
 !!! info "Estado"
     - **Decidido em 2026-12-13:** orçamento zero, até 5 pessoas, tudo rodando localmente com os modelos no Ollama. Nenhum dado de estudante sai para um provedor de IA, então o [ADR-0009](../decisoes/0009-modelos-locais-no-ollama.md) e o termo de consentimento continuam valendo.
-    - **Implementado na branch `feat/prod` da `plataform`:** `compose.prod.yml`, `scripts/prod.sh`, limite de tentativas no login, recusa de segredos de desenvolvimento e backup cifrado.
-    - **Testado na máquina local:** subida limpa, cadastro e login pelo proxy, limite de tentativas com IP forjado, https vindo do Funnel, backup, rotação, restauração e cópia da base científica. Nenhum túnel público foi aberto.
+    - **Implementado na branch `feat/prod` da `plataform`:** `compose.prod.yml`, `scripts/prod.sh`, limite de tentativas no login, recusa de segredos de desenvolvimento, cadastro por convite, cota e fila do LLM e backup cifrado.
+    - **Testado na máquina local:** subida limpa, cadastro e login pelo proxy, limite de tentativas com IP forjado, convite, cota do LLM e limite de upload atrás do `/api`, https vindo do Funnel, backup, rotação, restauração e cópia da base científica. Nenhum túnel público foi aberto.
 
 ## Recorte do MVP {: #recorte }
 
@@ -13,7 +13,8 @@ Como pôr o MVP no ar a partir da máquina do grupo, com um link público, sem c
 | :-- | :-- |
 | Usuários | até 5 pessoas, maiores de 18 anos, convidadas pelo grupo |
 | Orçamento | zero |
-| Onde roda | a máquina do grupo, com GPU e Ollama |
+| Onde roda | um Mac Apple Silicon da residência, com o Ollama usando a GPU pelo Metal ([por quê](#host-mac)) |
+| Uso do LLM | até 2 pedidos simultâneos e 40 por hora por pessoa; até 4 simultâneos no total |
 | Modelos | os mesmos de hoje, todos locais. A API do Gemini foi descartada: só cobriria os papéis de texto e, no plano gratuito, o Google usa o conteúdo enviado |
 | Endereço | sem domínio próprio: [Tailscale Funnel](#funnel), com endereço fixo `*.ts.net`, ou túnel rápido da Cloudflare (`*.trycloudflare.com`), que muda a cada reinício |
 | Login | e-mail e senha. Login Google e agenda só com endereço fixo (Funnel ou túnel com domínio), porque o Google exige um endereço de retorno estável |
@@ -46,13 +47,42 @@ navegador → Tailscale Funnel (https) → tailscale ┴→ Caddy :80 ─┬─ 
 
 Os impeditivos 5 e 6 só valiam para LLM remoto.
 
-O limite fica na memória do processo: serve porque a API roda com um único worker. Ao reiniciar, a contagem zera.
+Além dos impeditivos, três controles para um link público com uma GPU só:
+
+| Controle | Como funciona |
+| :-- | :-- |
+| Cadastro só por convite | `CADASTRO_CONVITES` lista os e-mails, ou domínios inteiros (`@exemplo.com`), que podem criar conta. Vale para o cadastro por senha (`/conta` e `/api/v1/auth`) e para o login Google, que também cria conta. Quem não está na lista recebe `403`. Em produção a lista é obrigatória: o link pode vazar sem que um estranho use a GPU do grupo |
+| Cota de LLM por pessoa | 40 pedidos por hora por estudante (`LLM_LIMITE_POR_HORA`) nas rotas que chamam modelo: assistente, plano e recálculo, extração de material, check-in por voz e transcrição. Acima disso, `429` com `Retry-After` |
+| Até 2 simultâneos por pessoa e fila | cada estudante tem no máximo 2 pedidos ao LLM em andamento (`LLM_CONCORRENCIA_POR_ESTUDANTE`), e o app inteiro, 4 (`LLM_CONCORRENCIA`). O pedido que não acha vaga espera até 20 s; depois recebe `429`, que a web já mostra como "ocupado, tente de novo em instantes" |
+
+A fila evita que vários pedidos juntos dividam a GPU, fiquem todos lentos e passem dos 125 s do túnel. O teto por pessoa impede que uma aba esquecida ou um script com o token de alguém ocupe todas as vagas.
+
+Os limites ficam na memória do processo: serve porque a API roda com um único worker. Ao reiniciar, as contagens zeram.
+
+**Correção no caminho das rotas.** Com o `--root-path /api`, o Uvicorn põe o prefixo no caminho da requisição. As regras que comparam caminhos (limite de upload, bloqueio por consentimento LGPD pendente e sessão da jornada) passavam a não reconhecer `/api/multimodal/...` e deixavam de valer atrás do proxy. Agora elas usam o caminho sem o prefixo. Há testes simulando o proxy.
+
+## Por que um Mac da residência {: #host-mac }
+
+- **A GPU já está lá.** No Apple Silicon a memória é unificada: os modelos do projeto (até `llama3.1:8b`, com `bge-m3` e os de 4B) cabem juntos na memória que a GPU usa. Um PC equivalente precisaria de uma placa de vídeo com pelo menos 12 GB.
+- **Custo zero.** A máquina é da residência. Nenhum provedor de nuvem, nenhum LLM pago, nenhum dado de estudante saindo para terceiros, e o ADR-0009 continua valendo.
+- **Já medido.** O projeto foi desenvolvido e medido em Mac: uma pergunta leva cerca de 42 s no M4. Os modelos foram escolhidos por experimento nesse hardware.
+- **Silencioso e econômico.** Pode ficar ligado o dia todo com baixo consumo, o que um túnel exige.
+- **Docker Desktop.** O `host.docker.internal` chega no Ollama do Mac sem mudar o `OLLAMA_HOST`, e o Ollama continua escutando só em `127.0.0.1`.
+
+**Por que o limite de 2 por pessoa torna isso viável.** A GPU atende bem poucos pedidos ao mesmo tempo. Com 5 pessoas e 2 pedidos por pessoa, a fila geral de 4 mantém o tempo de resposta perto do medido. O pior caso é esperar até 20 s por vaga e tentar de novo, em vez de todos ficarem lentos juntos. Para uma versão limitada, de piloto, é suficiente. Para mais gente, o caminho é o [cenário C ou D](estudo-de-producao.md#cenarios).
+
+**Cuidados no Mac.**
+
+- Desligar o repouso: `sudo pmset -a sleep 0 disksleep 0` (ou **Ajustes > Bateria/Energia > Evitar repouso automático**), e ligar **Iniciar automaticamente após falta de energia**.
+- Abrir o Docker Desktop e o Ollama no login do usuário.
+- `brew install gnupg` para o backup. O `scripts/prod.sh` funciona com o `bash` 3.2 do macOS.
+- Combinar com a residência quem pode reiniciar a máquina e onde ela fica.
 
 ## Passo a passo {: #passo-a-passo }
 
 Na pasta da `plataform`, na branch com o `compose.prod.yml`:
 
-1. **Ollama.** Com os modelos de `api/.env.example` baixados. No Linux, faça o Ollama escutar só na ponte do Docker (`OLLAMA_HOST=172.17.0.1:11434`), e não em `0.0.0.0`, que o expõe para a rede local.
+1. **Ollama.** Com os modelos de `api/.env.example` baixados. No Mac, nada a ajustar. No Linux, faça o Ollama escutar só na ponte do Docker (`OLLAMA_HOST=172.17.0.1:11434`), e não em `0.0.0.0`, que o expõe para a rede local.
 2. **Segredos.** `cp .env.prod.example .env.prod` e preencha. Gere cada valor com `python3 -c "import secrets; print(secrets.token_urlsafe(32))"`. Guarde a `BACKUP_SENHA` fora da máquina: sem ela, nenhum backup abre.
 3. **Testar localmente.** `scripts/prod.sh subir local` sobe o banco, aplica as migrações e as senhas, e sobe a API, a web e o Caddy. Abra `http://127.0.0.1:8080`.
 4. **Base científica.** Com o banco de desenvolvimento ligado (`make db`), `scripts/prod.sh copiar-base` copia só o schema `rag`. Contas e dados de dev não vão junto.
@@ -105,7 +135,8 @@ Exige um domínio próprio, que custa. Só faz sentido se o Funnel não servir.
 
 ## Lista de abertura {: #lista-de-abertura }
 
-- [ ] `.env.prod` preenchido, sem nenhum valor de exemplo.
+- [ ] `.env.prod` preenchido, sem nenhum valor de exemplo, com os 5 e-mails em `CADASTRO_CONVITES`.
+- [ ] Repouso do Mac desligado e religamento automático após falta de energia.
 - [ ] Ollama escutando só na ponte do Docker.
 - [ ] `subir local` testado: cadastro, login, plano e uma pergunta ao assistente.
 - [ ] Base científica copiada (`/api/health` com `indice.existe: true`).
