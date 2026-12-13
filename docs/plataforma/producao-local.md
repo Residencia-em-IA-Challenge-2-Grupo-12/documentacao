@@ -5,7 +5,7 @@ Como pôr o MVP no ar a partir da máquina do grupo, com um link público, sem c
 !!! info "Estado"
     - **Decidido em 2026-12-13:** orçamento zero, até 5 pessoas, tudo rodando localmente com os modelos no Ollama. Nenhum dado de estudante sai para um provedor de IA, então o [ADR-0009](../decisoes/0009-modelos-locais-no-ollama.md) e o termo de consentimento continuam valendo.
     - **Implementado na branch `feat/prod` da `plataform`:** `compose.prod.yml`, `scripts/prod.sh`, limite de tentativas no login, recusa de segredos de desenvolvimento e backup cifrado.
-    - **Testado na máquina local:** subida limpa, cadastro e login pelo proxy, limite de tentativas com IP forjado, backup, rotação, restauração e cópia da base científica. O túnel público ainda não foi aberto.
+    - **Testado na máquina local:** subida limpa, cadastro e login pelo proxy, limite de tentativas com IP forjado, https vindo do Funnel, backup, rotação, restauração e cópia da base científica. Nenhum túnel público foi aberto.
 
 ## Recorte do MVP {: #recorte }
 
@@ -15,8 +15,8 @@ Como pôr o MVP no ar a partir da máquina do grupo, com um link público, sem c
 | Orçamento | zero |
 | Onde roda | a máquina do grupo, com GPU e Ollama |
 | Modelos | os mesmos de hoje, todos locais. A API do Gemini foi descartada: só cobriria os papéis de texto e, no plano gratuito, o Google usa o conteúdo enviado |
-| Endereço | túnel rápido da Cloudflare (`*.trycloudflare.com`), que muda a cada reinício. O túnel fixo exige um domínio |
-| Login | e-mail e senha. Login Google e agenda só com o túnel fixo, porque o Google exige um endereço de retorno estável |
+| Endereço | sem domínio próprio: [Tailscale Funnel](#funnel), com endereço fixo `*.ts.net`, ou túnel rápido da Cloudflare (`*.trycloudflare.com`), que muda a cada reinício |
+| Login | e-mail e senha. Login Google e agenda só com endereço fixo (Funnel ou túnel com domínio), porque o Google exige um endereço de retorno estável |
 | Disponibilidade | enquanto a máquina, a energia e a internet estiverem ligadas |
 
 As issues #233 a #237 (hospedagem gratuita e modelos remotos) deixam de ser necessárias neste recorte.
@@ -24,8 +24,9 @@ As issues #233 a #237 (hospedagem gratuita e modelos remotos) deixam de ser nece
 ## Como funciona {: #arquitetura }
 
 ```text
-navegador → Cloudflare (https) → cloudflared → Caddy :80 ─┬─ /api/* → API :8000 (sem o prefixo)
-                                                           └─ /*     → web :3000
+navegador → Cloudflare (https) → cloudflared ────┐
+navegador → Tailscale Funnel (https) → tailscale ┴→ Caddy :80 ─┬─ /api/* → API :8000 (sem o prefixo)
+                                                    └─ /*     → web :3000
                                          API → Ollama no host, Postgres na rede interna
 ```
 
@@ -67,9 +68,29 @@ Na pasta da `plataform`, na branch com o `compose.prod.yml`:
 
 Outros comandos: `scripts/prod.sh status`, `logs [serviço]` e `descer`.
 
-## Túnel fixo {: #tunel-fixo }
+## Tailscale Funnel {: #funnel }
 
-Só é necessário para o login Google e a agenda.
+Dá um endereço fixo e gratuito, `https://studybuddy.<sua-tailnet>.ts.net`, sem domínio próprio. O plano Personal do Tailscale é gratuito para uso não comercial. Roda como um container do Compose (`tailscale/tailscale`), sem instalar nada na máquina.
+
+1. Criar uma conta no Tailscale.
+2. Em **Access controls**, liberar o Funnel na política da tailnet: o atributo `funnel` em `nodeAttrs`. Sem ele, o container entra na tailnet, mas o site só abre para quem está nela.
+3. Em **Settings > Keys**, gerar uma chave de autenticação e pôr em `TS_AUTHKEY` no `.env.prod`. `TS_HOSTNAME` define o começo do endereço (padrão `studybuddy`).
+4. `scripts/prod.sh subir funnel` (ou `make prod-subir-funnel`). O endereço aparece no fim e em `make prod-url`.
+5. Copiar o endereço para `URL_PUBLICA` e rodar `subir funnel` de novo, para a API aceitar o endereço nos redirects.
+
+A identidade do nó fica no volume `tailscale-estado`. Por isso o endereço não muda ao reiniciar.
+
+Diferenças em relação à Cloudflare:
+
+- **IP do visitante.** Não confirmamos se o Funnel substitui um `X-Forwarded-For` forjado, então o Caddy não confia nele para o IP. Pelo Funnel, as 5 pessoas aparecem com o mesmo IP e dividem o limite de 10 tentativas de login a cada 5 minutos. O limite de 5 falhas por conta continua individual.
+- **https.** O Caddy avisa a API que o acesso foi por https só quando o pedido vem do IP fixo do container do Funnel. Testado com um container nesse IP e com outro tentando forjar o cabeçalho.
+- **Banda.** O Tailscale limita a banda do Funnel e não divulga quanto.
+
+O container do Funnel não foi testado com uma conta real: falta a chave.
+
+## Túnel fixo da Cloudflare {: #tunel-fixo }
+
+Exige um domínio próprio, que custa. Só faz sentido se o Funnel não servir.
 
 1. Ter um domínio na conta Cloudflare.
 2. No painel Zero Trust, criar um túnel, copiar o token para `TUNNEL_TOKEN` e apontar o hostname público para `http://caddy:80`.
@@ -79,7 +100,7 @@ Só é necessário para o login Google e a agenda.
 ## Limites conhecidos {: #limites }
 
 - A Cloudflare corta respostas que passam de 125 s. Uma pergunta leva cerca de 42 s, mas a leitura de um PDF grande, ou várias pessoas ao mesmo tempo dividindo a GPU, pode passar disso.
-- O túnel rápido não tem garantia de disponibilidade e serve para teste. O endereço muda a cada reinício e precisa ser reenviado às pessoas.
+- O Funnel e o túnel rápido não têm garantia de disponibilidade. O túnel rápido serve para teste, e o endereço dele muda a cada reinício e precisa ser reenviado às pessoas.
 - Ninguém é avisado se a máquina cair. Com 5 pessoas convidadas, o combinado é avisar no grupo.
 
 ## Lista de abertura {: #lista-de-abertura }
