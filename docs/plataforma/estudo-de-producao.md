@@ -9,6 +9,9 @@ Como levar o projeto atual do `make up` local para um endereço público: o que 
     - **Consultado em 2026-12-11:** preços e limites, nas páginas oficiais listadas em [Fontes](#fontes). Sem impostos nem câmbio.
     - **Não avaliado:** qualidade e latência de qualquer modelo remoto neste projeto.
 
+!!! success "Decisão de 2026-12-13"
+    Orçamento zero e até 5 pessoas: o grupo escolheu o **cenário A**, com tudo rodando na máquina do grupo e os modelos locais. O passo a passo está em [Produção Local](producao-local.md). A recomendação abaixo continua valendo se o piloto crescer.
+
 O estudo serve de base para o épico [#243](https://github.com/Residencia-em-IA-Challenge-2-Grupo-12/studybuddy/issues/243) e as issues #232 a #242.
 
 ## Resposta curta
